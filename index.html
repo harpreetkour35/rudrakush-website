@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudra Kush</title>
+<meta name="claude:search" content="An artist website and sample pack shop for a melodic techno and progressive house producer and DJ. Visitors can buy sample packs, listen to new releases, watch YouTube DJ sets and tutorials, see brand collaborations and send a booking request. Dark red rave style with heavy condensed type and red light beams.">
+<meta name="description" content="Rudra Kush — melodic techno and progressive house producer. Sample packs, new releases, DJ sets, tutorials and bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Red Rave theme. Change colours here. */
+:root{color-scheme:dark;--bg:#050505;--card:#120606;--line:#2a0d0d;--ink:#f5f0f0;--dim:#b9a3a3;--red:#ff2a2a;--orange:#ff7a1a;--on:#0a0000;--head:'Anton',Impact,'Arial Narrow',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.95}
+h2{font-size:clamp(40px,7vw,64px)}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:800;text-decoration:none;border:1.5px solid var(--red);color:var(--red);background:transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.solid{background:var(--red);color:var(--on)}
+.btn:hover{border-color:var(--orange)}.btn.solid:hover{background:var(--orange)}
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:0;color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tag{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{font-family:var(--head);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:1px}
+.links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--dim);text-decoration:none;font-weight:600;flex:none;padding:10px 0;font-size:15px}
+.links a:hover,.links a.hot{color:var(--red)}
+@media(max-width:760px){.bar{height:auto;flex-wrap:wrap;padding:10px 20px 0;gap:4px}.links{width:100%;gap:18px;padding-bottom:4px}}
+</style>
+<nav>
+  <div class="wrap bar">
+    <a class="logo" href="#top">RUDRA KUSH</a>
+    <div class="links">
+      <a class="hot" href="#packs">Sample packs</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#brands">Brands</a><a href="#book">Booking</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;padding:64px 0 64px;overflow:hidden;border:0}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%}
+.hero .kick{color:var(--red);font-weight:700;margin:0 0 12px}
+.hero h1{font-size:clamp(96px,19vw,220px);text-shadow:0 0 40px rgba(255,42,42,.55)}
+.hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
+@keyframes flicker{from{opacity:.55}to{opacity:1}}
+.bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Dark red tint over the video so the name stays readable. Adjust the numbers to make it lighter or darker. */
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.45) 0%,rgba(5,5,5,.62) 55%,#050505 100%),rgba(120,0,0,.25);mix-blend-mode:normal}
+</style>
+<header class="hero" id="top">
+  <!-- Stage-light art. Later you can swap this for a full-screen photo of him. -->
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#050505" stop-opacity="0"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
+    <rect width="1200" height="800" fill="#050505"/>
+    <polygon class="beam" points="0,0 260,0 1200,800 900,800" fill="#ff2a2a" opacity=".3"/>
+    <polygon class="beam b" points="1200,0 940,0 0,800 300,800" fill="#ff2a2a" opacity=".2"/>
+    <polygon class="beam" points="560,0 640,0 760,800 440,800" fill="#ff7a1a" opacity=".14"/>
+    <circle cx="600" cy="40" r="150" fill="#ff2a2a" opacity=".35"/>
+    <g stroke="#ff2a2a" opacity=".22"><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="400" x2="1200" y2="400"/></g>
+    <rect width="1200" height="800" fill="url(#fd)"/>
+  </svg>
+  <!-- Background video or GIF: set HERO_MEDIA in the script at the bottom -->
+  <video id="heroVid" class="bgm" muted loop playsinline autoplay preload="metadata" hidden></video>
+  <img id="heroGif" class="bgm" alt="" hidden>
+  <div class="shade" id="heroShade" hidden></div>
+  <div class="wrap">
+    <p class="kick">Producer · DJ · Sound designer</p>
+    <h1>Rudra<br>Kush</h1>
+    <p class="lede">Melodic techno and progressive house. Sounds made in his studio, ready for yours.</p>
+    <div class="cta">
+      <a class="btn solid" href="#packs">Shop sample packs</a>
+      <a class="btn" href="#releases">New release</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SAMPLE PACKS ============ -->
+<style>
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+@media(max-width:560px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
+.cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
+.pack .info{padding:12px 14px 14px}
+.pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
+.pack .what{color:var(--dim);font-size:14px}
+.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.pack .price{font-weight:800;font-size:18px}
+.pack .btn{min-height:44px;padding:0 16px;font-size:14px}
+.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;color:var(--dim);font-size:14px}
+.perks span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:1px}
+</style>
+<section id="packs">
+  <div class="wrap">
+    <div class="head"><h2>Sample packs</h2><p>Loops, one-shots, MIDI and presets.</p></div>
+    <div class="packs" id="packList"></div>
+    <div class="perks"><span>Instant download after checkout</span><span>Royalty-free</span><span>Secure checkout</span></div>
+    <p class="note" style="font-size:13px;color:var(--dim);margin-top:14px">Sample packs and prices. Edit the <code>PACKS</code> list in the script.</p>
+  </div>
+</section>
+
+<!-- ============ RELEASES ============ -->
+<style>
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.rel{display:flex;gap:16px;align-items:center;padding:14px}
+.art{width:110px;height:110px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}
+.art img{width:100%;height:100%;object-fit:cover}
+.rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
+.rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
+.rel .where{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700}
+.rel .where a{text-decoration:none}
+</style>
+<section id="releases">
+  <div class="wrap">
+    <div class="head"><h2>New releases</h2><p>Out now on all platforms.</p></div>
+    <div class="rels" id="relList"></div>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<style>
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.sub h3{font-size:30px;color:var(--red)}
+.sub span{color:var(--dim);font-size:14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
+.frame{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#3a0606,#0a0000)}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.yt{width:64px;height:44px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.vid h4{margin:0;padding:12px 16px 16px;font-size:16px;line-height:1.3}
+</style>
+<section id="videos">
+  <div class="wrap">
+    <div class="head"><h2>On YouTube</h2><a class="btn" id="ytBtn" href="#">Subscribe</a></div>
+    <div class="sub"><h3>DJ sets</h3><span>Full live sets</span></div>
+    <div class="vids" id="setList"></div>
+    <div class="sub"><h3>Tutorials</h3><span>Production tips and walkthroughs</span></div>
+    <div class="vids" id="tutList" style="margin-bottom:0"></div>
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<style>
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 24px}
+.brand{height:72px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;padding:10px;color:var(--dim);font-weight:700;text-align:center;background:var(--card)}
+.brand img{max-width:100%;max-height:44px;object-fit:contain}
+</style>
+<section id="brands">
+  <div class="wrap">
+    <div class="head"><h2>Brands</h2><p>Sponsored videos, product demos and sound design for music brands.</p></div>
+    <div class="brands" id="brandList"></div>
+    <a class="btn" href="#book">Work with Rudra</a>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<style>
+.book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.book p{color:var(--dim)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.full{grid-column:1/-1}
+input,textarea,select{font:16px 'Inter',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+#formMsg{min-height:1.4em;margin:0;color:var(--orange)}
+@media(max-width:760px){.book{grid-template-columns:1fr;gap:20px}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+</style>
+<section id="book">
+  <div class="wrap book">
+    <div>
+      <h2>Booking</h2>
+      <p>DJ sets, events, brand deals and collaborations. Send the details and you'll hear back soon.</p>
+      <p>Or email: <a id="mail" href="#"></a></p>
+    </div>
+    <form id="bookForm">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">What is it about?
+        <select name="type"><option>DJ booking</option><option>Brand deal</option><option>Collaboration</option><option>Sample pack question</option><option>Other</option></select>
+      </label>
+      <label class="full">Message<textarea name="message" required></textarea></label>
+      <div class="full"><button class="btn solid" type="submit">Send request</button></div>
+      <p id="formMsg" class="full" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{border-top:1px solid var(--line);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.social{display:flex;flex-wrap:wrap;gap:18px}
+.social a{color:var(--dim);text-decoration:none;font-weight:600}
+.social a:hover{color:var(--red)}
+footer small{color:var(--dim)}
+</style>
+<footer>
+  <div class="wrap">
+    <span class="logo">RUDRA KUSH</span>
+    <div class="social" id="social"></div>
+    <small>© <span id="yr"></span> Rudra Kush</small>
+  </div>
+</footer>
+
+<script>
+{
+/* ======================= EDIT YOUR CONTENT HERE ======================= */
+
+// HERO BACKGROUND: a video (.mp4 / .webm) or a .gif behind his name.
+// Put the file in the same folder as index.html and write its name here, e.g. 'hero.mp4' or 'hero.gif'.
+// Leave '' to keep the red light beams.
+const HERO_MEDIA = 'hero.mp4';
+// Optional still image shown while the video loads (and to visitors who turn off motion), e.g. 'hero.jpg'
+const HERO_POSTER = 'hero.jpg';
+
+// Contact email shown in the Booking section
+const EMAIL = 'bookings@yourdomain.com';
+
+// SAMPLE PACKS
+// buy:   the product link from Payhip (or Gumroad), e.g. 'https://payhip.com/b/AbCd'
+// image: optional cover image file, e.g. 'covers/melodic.jpg' (leave '' for a coloured cover)
+// cover: text printed on the coloured cover (\n = new line)
+const PACKS = [
+  { name: 'Melodic Techno Essentials', info: 'Loops · one-shots · MIDI', price: '$5',  tag: 'NEW',        cover: 'Melodic\nEssentials', image: '', buy: 'https://payhip.com/b/Tgmjy' },
+  { name: 'Progressive House Toolkit', info: 'Loops · presets',         price: '$29', tag: 'BESTSELLER', cover: 'Prog\nToolkit',       image: '', buy: '#' },
+  { name: 'Analog Basslines',          info: 'Bass loops · MIDI',       price: '$19', tag: '',           cover: 'Analog\nBass',        image: '', buy: '#' },
+  { name: 'Atmospheres Vol. 1',        info: 'Pads · textures',         price: '$15', tag: '',           cover: 'Atmos\nVol. 1',       image: '', buy: '#' },
+];
+
+// NEW RELEASES (newest first). Leave a link '' to hide that platform.
+const RELEASES = [
+  { title: 'Afterglow',     type: 'Single · Melodic techno',   label: 'OUT NOW', image: '', spotify: '#', apple: '#', beatport: '#', youtube: '' },
+  { title: 'Monsoon Drift', type: 'Single · Progressive house', label: 'EARLIER', image: '', spotify: '#', apple: '#', beatport: '',  youtube: '' },
+];
+
+// YOUTUBE: the id is the part after "watch?v=" in the video link. Empty id = placeholder.
+const YOUTUBE_CHANNEL = 'https://youtube.com/';
+const DJ_SETS = [
+  { title: 'Melodic Techno Sunset Set',        id: '' },
+  { title: 'Progressive House Journey Vol. 2', id: '' },
+  { title: 'Late Night Rooftop Mix',           id: '' },
+];
+const TUTORIALS = [
+  { title: 'How I build a melodic techno lead',          id: '' },
+  { title: 'Layering atmospheres for progressive house', id: '' },
+  { title: 'Using the sample pack in a full track',      id: '' },
+];
+
+// BRANDS he has worked with: name, and optional logo image file
+const BRANDS = [
+  { name: 'Brand name', logo: '' },
+  { name: 'Brand name', logo: '' },
+  { name: 'Brand name', logo: '' },
+  { name: 'Brand name', logo: '' },
+];
+
+const SOCIAL = [
+  ['YouTube', 'https://youtube.com/'],
+  ['Instagram', 'https://instagram.com/'],
+  ['Spotify', 'https://open.spotify.com/'],
+  ['SoundCloud', 'https://soundcloud.com/'],
+];
+
+// Booking form: free form at formspree.io → paste its URL, e.g. 'https://formspree.io/f/abcdwxyz'
+const FORM_ENDPOINT = '';
+
+/* ===================================================================== */
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const covers = ['linear-gradient(160deg,#ff2a2a,#3a0000)','linear-gradient(160deg,#ff7a1a,#3a0a00)','linear-gradient(200deg,#7a0000,#120000)','linear-gradient(160deg,#2a0606,#ff2a2a)'];
+const play = fill => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="${fill}"/></svg>`;
+
+// Hero background video / GIF
+if (HERO_MEDIA) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/\.gif$/i.test(HERO_MEDIA)) {
+    const g = $('heroGif'); g.src = (still && HERO_POSTER) ? HERO_POSTER : HERO_MEDIA; g.hidden = false;
+  } else {
+    const v = $('heroVid');
+    if (HERO_POSTER) v.poster = HERO_POSTER;
+    v.src = HERO_MEDIA; v.hidden = false;
+    if (still) { v.removeAttribute('autoplay'); v.pause(); }
+    else v.play().catch(() => {});
+  }
+  $('heroShade').hidden = false;
+  document.querySelector('.hero svg').style.display = 'none';
+}
+
+// Packs
+$('packList').innerHTML = PACKS.map((p, i) => `
+  <article class="card pack">
+    <div class="cover" style="background:${covers[i % covers.length]}">
+      ${p.image ? `<img src="${esc(p.image)}" alt="">` : `<b>${esc(p.cover)}</b>`}
+      ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
+    </div>
+    <div class="info">
+      <h3>${esc(p.name)}</h3>
+      <div class="what">${esc(p.info)}</div>
+      <div class="row"><span class="price">${esc(p.price)}</span><a class="btn solid" href="${esc(p.buy)}">Buy</a></div>
+    </div>
+  </article>`).join('');
+
+// Releases
+const plat = [['spotify','Spotify'],['apple','Apple Music'],['beatport','Beatport'],['youtube','YouTube']];
+$('relList').innerHTML = RELEASES.map(r => `
+  <article class="card rel">
+    <div class="art">${r.image ? `<img src="${esc(r.image)}" alt="">` : ''}</div>
+    <div>
+      <div class="tag">${esc(r.label)}</div>
+      <h3>${esc(r.title)}</h3>
+      <div class="what">${esc(r.type)}</div>
+      <div class="where">${plat.filter(([k]) => r[k]).map(([k, n]) => `<a href="${esc(r[k])}">${n}</a>`).join('')}</div>
+    </div>
+  </article>`).join('');
+
+// Videos
+const vid = v => `
+  <article class="card vid">
+    <div class="frame">${v.id
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" loading="lazy" allowfullscreen title="${esc(v.title)}"></iframe>`
+      : `<div class="yt">${play('#0a0000')}</div>`}</div>
+    <h4>${esc(v.title)}</h4>
+  </article>`;
+$('setList').innerHTML = DJ_SETS.map(vid).join('');
+$('tutList').innerHTML = TUTORIALS.map(vid).join('');
+$('ytBtn').href = YOUTUBE_CHANNEL;
+
+// Brands
+$('brandList').innerHTML = BRANDS.map(b => `<div class="brand">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}">` : esc(b.name)}</div>`).join('');
+
+// Contact, social, year
+$('mail').href = 'mailto:' + EMAIL; $('mail').textContent = EMAIL;
+$('social').innerHTML = SOCIAL.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+$('yr').textContent = new Date().getFullYear();
+
+// Booking form
+const form = $('bookForm'), msg = $('formMsg');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!FORM_ENDPOINT) { msg.textContent = 'Form not connected yet. Add a Formspree URL in the script. Nothing was sent.'; return; }
+  msg.textContent = 'Sending…';
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error();
+    form.reset(); msg.textContent = 'Thanks! Your request was sent.';
+  } catch { msg.textContent = 'Something went wrong. Please email instead.'; }
+});
+}
+</script>
+</body>
+</html>
