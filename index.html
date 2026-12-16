@@ -255,17 +255,18 @@ const RELEASES = [
   { title: 'Arrival',     type: 'Single · 2026', label: '2026',    image: '', spotify: '', apple: 'https://music.apple.com/us/album/arrival-single/6798816836',     beatport: '', youtube: '' },
 ];
 
-// YOUTUBE: the id is the part after "watch?v=" in the video link. Empty id = placeholder.
+// YOUTUBE: the id is the part after "youtu.be/" or "watch?v=" in the video link. Empty id = placeholder.
+// title is optional: YouTube's player already shows the video's own title.
 const YOUTUBE_CHANNEL = 'https://www.youtube.com/@rudrakush09';
 const DJ_SETS = [
-  { title: 'Latest DJ set',                    id: '3eO5BqVvz70' },
-  { title: 'Progressive House Journey Vol. 2', id: '' },
-  { title: 'Late Night Rooftop Mix',           id: '' },
+  { title: '', id: '3eO5BqVvz70' },
+  { title: '', id: 'qrqJZytOpp8' },
+  { title: '', id: 'NOLG0QyGv_4' },
 ];
 const TUTORIALS = [
-  { title: 'How I build a melodic techno lead',          id: '' },
-  { title: 'Layering atmospheres for progressive house', id: '' },
-  { title: 'Using the sample pack in a full track',      id: '' },
+  { title: '', id: 'MlcFHPgqkd8' },
+  { title: '', id: 'cqQbsRKvQlg' },
+  { title: '', id: 'dmGcs1pHzVs' },
 ];
 
 // BRANDS he has worked with: name, and optional logo image file
@@ -342,9 +343,9 @@ $('relList').innerHTML = RELEASES.map(r => `
 const vid = v => `
   <article class="card vid">
     <div class="frame">${v.id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" loading="lazy" allowfullscreen title="${esc(v.title)}"></iframe>`
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" loading="lazy" allowfullscreen title="${esc(v.title || 'YouTube video')}"></iframe>`
       : `<div class="yt">${play('#0a0000')}</div>`}</div>
-    <h4>${esc(v.title)}</h4>
+    ${v.title ? `<h4>${esc(v.title)}</h4>` : ''}
   </article>`;
 $('setList').innerHTML = DJ_SETS.map(vid).join('');
 $('tutList').innerHTML = TUTORIALS.map(vid).join('');
