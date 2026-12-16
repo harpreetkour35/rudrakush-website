@@ -210,9 +210,10 @@ textarea{min-height:130px;resize:vertical}
 <style>
 footer{border-top:1px solid var(--line);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-.social{display:flex;flex-wrap:wrap;gap:18px}
-.social a{color:var(--dim);text-decoration:none;font-weight:600}
-.social a:hover{color:var(--red)}
+.social{display:flex;flex-wrap:wrap;gap:6px}
+.social a{color:var(--dim);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #4a1a1a;transition:color .2s,border-color .2s}
+.social a:hover{color:var(--red);border-color:var(--red)}
+.social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer small{color:var(--dim)}
 </style>
 <footer>
@@ -355,7 +356,18 @@ $('brandList').innerHTML = BRANDS.map(b => `<div class="brand">${b.logo ? `<img 
 
 // Contact, social, year
 $('mail').href = 'mailto:' + EMAIL; $('mail').textContent = EMAIL;
-$('social').innerHTML = SOCIAL.map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+// Simple line icons for each platform (matched by the name in the SOCIAL list)
+const ICONS = {
+  'YouTube': '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>',
+  'Instagram': '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
+  'Spotify': '<circle cx="12" cy="12" r="9.5"/><path d="M7 9.4c3.4-1 7.2-.7 10.2.9M7.6 12.6c2.8-.8 5.8-.5 8.3.8M8.2 15.6c2.1-.5 4.3-.3 6.2.6"/>',
+  'SoundCloud': '<path d="M9 17.5h9a3.5 3.5 0 0 0 .4-7A5.5 5.5 0 0 0 9 8.6z"/><path d="M6.5 10.5v7M4 12.5v5M1.8 14.5v3"/>',
+  'Beatport': '<circle cx="12" cy="12" r="9.5"/><path d="M9 6.5v7.8"/><circle cx="12.3" cy="14.4" r="3.3"/>',
+  'Apple Music': '<path d="M9 18V6.5l10-2v11"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="15.5" r="2.4"/>'
+};
+const fallbackIcon = '<circle cx="12" cy="12" r="9.5"/><path d="M8 12h8M12 8l4 4-4 4"/>';
+$('social').innerHTML = SOCIAL.map(([n, u]) =>
+  `<a href="${esc(u)}" aria-label="${esc(n)}" title="${esc(n)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || fallbackIcon}</svg></a>`).join('');
 $('yr').textContent = new Date().getFullYear();
 
 // Booking form
