@@ -278,9 +278,9 @@ const STORE_URL = 'https://rudrakush.gumroad.com/';
 
 // NEW RELEASES (newest first). Leave a link '' to hide that platform.
 const RELEASES = [
-  { title: 'Apocalyptic', type: 'Single · 2026', label: 'OUT NOW', image: '', spotify: '', apple: 'https://music.apple.com/us/album/apocalyptic-single/6817184582', beatport: '', youtube: '' },
-  { title: 'Obsidian',    type: 'Single · 2026', label: '2026',    image: '', spotify: '', apple: 'https://music.apple.com/us/album/obsidian-single/6827768220',    beatport: '', youtube: '' },
-  { title: 'Arrival',     type: 'Single · 2026', label: '2026',    image: '', spotify: '', apple: 'https://music.apple.com/us/album/arrival-single/6798816836',     beatport: '', youtube: '' },
+  { title: 'Apocalyptic', type: 'Single · Techno · Nov 2026', label: 'OUT NOW', image: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ac/4b/27/ac4b2706-cc08-a396-b8a4-02b50836bcdb/cover.jpg/600x600bb.jpg', spotify: '', apple: 'https://music.apple.com/us/album/apocalyptic-single/6817184582', beatport: '', youtube: '' },
+  { title: 'Obsidian',    type: 'Single · 2026', label: '2026',    image: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/28/30/5b/28305b7a-91dc-42fe-c23a-e5d0502f6c7d/612891289794.jpg/600x600bb.jpg', spotify: '', apple: 'https://music.apple.com/us/album/obsidian-single/6827768220',    beatport: '', youtube: '' },
+  { title: 'Arrival',     type: 'Single · 2026', label: '2026',    image: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/85/21/07/85210710-954a-a8ad-a880-ba4e78bb64ef/612891177916.jpg/600x600bb.jpg', spotify: '', apple: 'https://music.apple.com/us/album/arrival-single/6798816836',     beatport: '', youtube: '' },
 ];
 
 // YOUTUBE: the id is the part after "youtu.be/" or "watch?v=" in the video link. Empty id = placeholder.
@@ -361,7 +361,7 @@ $('packList').innerHTML = PACKS.map((p, i) => `
 const plat = [['spotify','Spotify'],['apple','Apple Music'],['beatport','Beatport'],['youtube','YouTube']];
 $('relList').innerHTML = RELEASES.map(r => `
   <article class="card rel">
-    <div class="art">${r.image ? `<img src="${esc(r.image)}" alt="">` : ''}</div>
+    <div class="art">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</div>
     <div>
       <div class="tag">${esc(r.label)}</div>
       <h3>${esc(r.title)}</h3>
