@@ -150,6 +150,8 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
 .rel{display:flex;gap:16px;align-items:center;padding:14px}
 .art{width:110px;height:110px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}
 .art img{width:100%;height:100%;object-fit:cover}
+.art{display:block;transition:transform .2s}.art:hover{transform:scale(1.04)}
+.song{color:var(--ink);text-decoration:none}.song:hover{color:var(--red);text-decoration:underline}
 .rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
 .rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
 .rel .where{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700}
@@ -359,14 +361,16 @@ $('packList').innerHTML = PACKS.map((p, i) => `
 
 // Releases
 const plat = [['spotify','Spotify'],['apple','Apple Music'],['beatport','Beatport'],['youtube','YouTube']];
+// Cover and song name open the first link the release has
+const main = r => r.spotify || r.apple || r.beatport || r.youtube || '#';
 $('relList').innerHTML = RELEASES.map(r => `
   <article class="card rel">
-    <div class="art">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</div>
+    <a class="art" href="${esc(main(r))}" target="_blank" rel="noopener" aria-label="Listen to ${esc(r.title)}">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</a>
     <div>
       <div class="tag">${esc(r.label)}</div>
-      <h3>${esc(r.title)}</h3>
+      <h3><a class="song" href="${esc(main(r))}" target="_blank" rel="noopener">${esc(r.title)}</a></h3>
       <div class="what">${esc(r.type)}</div>
-      <div class="where">${plat.filter(([k]) => r[k]).map(([k, n]) => `<a href="${esc(r[k])}">${n}</a>`).join('')}</div>
+      <div class="where">${plat.filter(([k]) => r[k]).map(([k, n]) => `<a href="${esc(r[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
     </div>
   </article>`).join('');
 
