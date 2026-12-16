@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links">
-      <a class="hot" href="#packs">Shop</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
+      <a class="hot" href="#packs">Shop</a><a href="#about">About</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
     </div>
   </div>
 </nav>
@@ -116,6 +116,31 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
     <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
     <div class="packs" id="packList"></div>
     <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.about.nophoto{grid-template-columns:minmax(0,1fr)}
+.about.nophoto .bio{max-width:760px}
+.pic{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.bio h2{margin-bottom:24px}
+.bio p{color:var(--dim);font-size:18px;margin:0 0 16px}
+.bio p:first-of-type{color:var(--ink);font-size:21px;line-height:1.5}
+.bio p strong{color:var(--red);font-weight:700}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:28px}.pic{max-width:420px}.bio p{font-size:17px}.bio p:first-of-type{font-size:19px}}
+</style>
+<section id="about">
+  <div class="wrap about nophoto" id="aboutWrap">
+    <div class="pic" id="aboutPic" hidden><img id="aboutImg" alt="Rudra Kush"></div>
+    <div class="bio">
+      <h2>About</h2>
+      <p><strong>Rudra Kush</strong> is a Toronto-based music producer and DJ known for his melancholic melodies and emotionally driven sound in the realms of melodic techno and progressive house.</p>
+      <p>Rudra began his journey into music at an early age, experimenting with various instruments and genres. However, it was the allure of melodic techno that truly resonated with his artistic vision, leading him to hone his craft and develop a unique sonic identity.</p>
+      <p>Drawing inspiration from the underground rave scene, his sound blends emotive melodies, pulsating rhythms, and immersive atmospheric textures. His journey is an ongoing narrative of his boundless passion for ever-evolving electronic music. Rudra invites listeners to join him on an unforgettable journey through sound.</p>
+    </div>
   </div>
 </section>
 
@@ -234,6 +259,9 @@ const HERO_MEDIA = 'hero.mp4';
 // Optional still image shown while the video loads (and to visitors who turn off motion), e.g. 'hero.jpg'
 const HERO_POSTER = 'hero.jpg';
 
+// ABOUT photo: put the image in the same folder and write its name, e.g. 'rudra.jpg'. Leave '' for text only.
+const ABOUT_PHOTO = '';
+
 // Contact email shown in the Booking section
 const EMAIL = 'bookings@yourdomain.com';
 
@@ -311,6 +339,9 @@ if (HERO_MEDIA) {
   $('heroShade').hidden = false;
   document.querySelector('.hero svg').style.display = 'none';
 }
+
+// About photo
+if (ABOUT_PHOTO) { $('aboutImg').src = ABOUT_PHOTO; $('aboutPic').hidden = false; $('aboutWrap').classList.remove('nophoto'); }
 
 // Packs
 $('packList').innerHTML = PACKS.map((p, i) => `
