@@ -263,7 +263,7 @@ const HERO_POSTER = 'hero.jpg';
 const ABOUT_PHOTO = '';
 
 // Contact email shown in the Booking section
-const EMAIL = 'bookings@yourdomain.com';
+const EMAIL = 'rudrakush09@gmail.com';
 
 // SAMPLE PACKS
 // buy:   the product link from Payhip (or Gumroad), e.g. 'https://payhip.com/b/AbCd'
@@ -406,7 +406,15 @@ $('yr').textContent = new Date().getFullYear();
 const form = $('bookForm'), msg = $('formMsg');
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!FORM_ENDPOINT) { msg.textContent = 'Form not connected yet. Add a Formspree URL in the script. Nothing was sent.'; return; }
+  if (!FORM_ENDPOINT) {
+    // No form service yet: open the visitor's email app with the details filled in
+    const d = new FormData(form);
+    const subject = `${d.get('type')} request from ${d.get('name')}`;
+    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nAbout: ${d.get('type')}\n\n${d.get('message')}`;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = `Your email app should open with the message ready to send. If it doesn't, email ${EMAIL}.`;
+    return;
+  }
   msg.textContent = 'Sending…';
   try {
     const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
