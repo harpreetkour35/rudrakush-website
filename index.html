@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rudra Kush</title>
-<meta name="claude:search" content="An artist website and sample pack shop for a melodic techno and progressive house producer and DJ. Visitors can buy sample packs, listen to new releases, watch YouTube DJ sets and tutorials, see brands he has worked with and send a booking request. Dark red rave style with heavy condensed type and red light beams.">
+<meta name="claude:search" content="An artist website and sample pack shop for a melodic techno and progressive house producer and DJ. Visitors can buy Ableton project templates and sample packs, listen to new releases, watch YouTube DJ sets and tutorials, see brands he has worked with and send a booking request. Dark red rave style with heavy condensed type and red light beams.">
 <meta name="description" content="Rudra Kush — melodic techno and progressive house producer. Sample packs, new releases, DJ sets, tutorials and bookings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links">
-      <a class="hot" href="#packs">Sample packs</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
+      <a class="hot" href="#packs">Shop</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
     </div>
   </div>
 </nav>
@@ -88,7 +88,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
     <h1>Rudra<br>Kush</h1>
     <p class="lede">Melodic techno and progressive house. Sounds made in his studio, ready for yours.</p>
     <div class="cta">
-      <a class="btn solid" href="#packs">Shop sample packs</a>
+      <a class="btn solid" href="#packs">Shop templates</a>
       <a class="btn" href="#releases">New release</a>
     </div>
   </div>
@@ -97,7 +97,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
 <!-- ============ SAMPLE PACKS ============ -->
 <style>
 .packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
-@media(max-width:560px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:560px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pack .row{flex-direction:column;align-items:stretch;gap:8px}.pack .btn{width:100%}.pack .price{text-align:left}.pack .info{padding:10px 10px 12px}}
 .cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
@@ -113,10 +113,9 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
 </style>
 <section id="packs">
   <div class="wrap">
-    <div class="head"><h2>Sample packs</h2><p>Loops, one-shots, MIDI and presets.</p></div>
+    <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
     <div class="packs" id="packList"></div>
-    <div class="perks"><span>Instant download after checkout</span><span>Royalty-free</span><span>Secure checkout</span></div>
-    <p class="note" style="font-size:13px;color:var(--dim);margin-top:14px">Sample packs and prices. Edit the <code>PACKS</code> list in the script.</p>
+    <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
   </div>
 </section>
 
@@ -243,11 +242,11 @@ const EMAIL = 'bookings@yourdomain.com';
 // image: optional cover image file, e.g. 'covers/melodic.jpg' (leave '' for a coloured cover)
 // cover: text printed on the coloured cover (\n = new line)
 const PACKS = [
-  { name: 'Melodic Techno Essentials', info: 'Loops · one-shots · MIDI', price: '$5',  tag: 'NEW',        cover: 'Melodic\nEssentials', image: '', buy: 'https://payhip.com/b/Tgmjy' },
-  { name: 'Progressive House Toolkit', info: 'Loops · presets',         price: '$29', tag: 'BESTSELLER', cover: 'Prog\nToolkit',       image: '', buy: '#' },
-  { name: 'Analog Basslines',          info: 'Bass loops · MIDI',       price: '$19', tag: '',           cover: 'Analog\nBass',        image: '', buy: '#' },
-  { name: 'Atmospheres Vol. 1',        info: 'Pads · textures',         price: '$15', tag: '',           cover: 'Atmos\nVol. 1',       image: '', buy: '#' },
+  { name: 'Deep Progressive House Template 02', info: 'Ableton Live 12 · in the style of Hernan Cattaneo & Guy J', price: 'CA$29.99', tag: 'NEW', cover: 'Deep Prog\nTemplate 02', image: '', buy: 'https://rudrakush.gumroad.com/l/qqltke' },
+  { name: 'Melodic Techno Template 01',         info: 'Ableton Live 12 · in the style of MRAK / Afterlife 2025',   price: 'CA$29.99', tag: '',    cover: 'Melodic\nTemplate 01', image: '', buy: 'https://rudrakush.gumroad.com/l/qcidq' },
+  { name: 'Melodic Techno Template (Afterlife style)', info: 'Ableton Live 12 · 2024',                             price: 'CA$14.99', tag: '',    cover: 'Afterlife\nStyle',     image: '', buy: 'https://rudrakush.gumroad.com/l/dtnzlj' },
 ];
+const STORE_URL = 'https://rudrakush.gumroad.com/';
 
 // NEW RELEASES (newest first). Leave a link '' to hide that platform.
 const RELEASES = [
@@ -350,6 +349,7 @@ const vid = v => `
 $('setList').innerHTML = DJ_SETS.map(vid).join('');
 $('tutList').innerHTML = TUTORIALS.map(vid).join('');
 $('ytBtn').href = YOUTUBE_CHANNEL;
+$('storeBtn').href = STORE_URL;
 
 // Brands
 $('brandList').innerHTML = BRANDS.map(b => `<div class="brand">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}">` : esc(b.name)}</div>`).join('');
