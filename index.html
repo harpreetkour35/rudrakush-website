@@ -13,6 +13,7 @@
 /* Red Rave theme. Change colours here. */
 :root{color-scheme:dark;--bg:#050505;--card:#120606;--line:#2a0d0d;--ink:#f5f0f0;--dim:#b9a3a3;--red:#ff2a2a;--orange:#ff7a1a;--on:#0a0000;--head:'Anton',Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.95}
@@ -47,7 +48,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links">
-      <a class="hot" href="#packs">Shop</a><a href="#about">About</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="#book">Booking</a>
+      <a href="#releases">Music</a><a href="#about">About</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="#packs">Shop</a><a href="#book">Booking</a>
     </div>
   </div>
 </nav>
@@ -85,40 +86,45 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <img id="heroGif" class="bgm" alt="" hidden>
   <div class="shade" id="heroShade" hidden></div>
   <div class="wrap">
-    <p class="kick">Producer · DJ · Sound designer</p>
+    <p class="kick">Producer · DJ · Toronto</p>
     <h1>Rudra<br>Kush</h1>
-    <p class="lede">Melodic techno and progressive house. Sounds made in his studio, ready for yours.</p>
+    <p class="lede">Melancholic melodies and emotionally driven melodic techno and progressive house.</p>
     <div class="cta">
-      <a class="btn solid" href="#packs">Shop templates</a>
-      <a class="btn" href="#releases">New release</a>
+      <a class="btn solid" id="heroListen" href="#releases">Listen to the new release</a>
+      <a class="btn" href="#book">Book Rudra</a>
     </div>
   </div>
 </header>
 
-<!-- ============ SAMPLE PACKS ============ -->
+<!-- ============ RELEASES ============ -->
 <style>
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr);gap:16px}}
-.cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px;text-decoration:none;overflow:hidden}
-.cover.wide{aspect-ratio:16/9;padding:0}
-.cover img{transition:transform .25s}.cover:hover img{transform:scale(1.05)}.cover:hover{filter:brightness(1.1)}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
-.cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
-.pack{display:flex;flex-direction:column}.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
-.pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
-.pack .what{color:var(--dim);font-size:14px}
-.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.pack .price{font-weight:800;font-size:18px}
-.pack .btn{min-height:44px;padding:0 16px;font-size:14px}
-.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;color:var(--dim);font-size:14px}
-.perks span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:1px}
+.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.rel{display:flex;gap:16px;align-items:center;padding:14px}
+.art{width:110px;height:110px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}
+.art img{width:100%;height:100%;object-fit:cover}
+.song{color:var(--ink);text-decoration:none}.song:hover{color:var(--red);text-decoration:underline}
+a.rel{text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
+a.rel:hover{border-color:var(--red);background:#1c0808}
+.art{display:block;transition:transform .2s}a.rel:hover .art{transform:scale(1.04)}
+.rtxt{flex:1;display:flex;flex-direction:column}.rel .tag{display:block}
+.listen{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #4a1a1a;display:grid;place-items:center;color:var(--dim);transition:all .2s}
+.listen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on)}
+.rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
+.moreRow{margin-top:20px;text-align:center}
+.rels .rel.feature{grid-column:1/-1;padding:20px;gap:28px;background:linear-gradient(90deg,#1c0606,var(--card))}
+.rel.feature .art{width:min(220px,38vw);height:min(220px,38vw);box-shadow:0 18px 50px rgba(255,42,42,.25)}
+.rel.feature h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,6vw,64px);line-height:.95;margin:4px 0 6px}
+.rel.feature .listen{width:56px;height:56px;background:var(--red);border-color:var(--red);color:var(--on)}
+@media(max-width:560px){.rels .rel.feature{flex-direction:column;align-items:flex-start;gap:16px}.rel.feature .art{width:100%;height:auto;aspect-ratio:1}.rel.feature .listen{display:none}}
+.rels .rel.extra{display:none}.rels.all .rel.extra{display:flex}
+.rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
 </style>
-<section id="packs">
+<section id="releases">
   <div class="wrap">
-    <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
-    <div class="packs" id="packList"></div>
-    <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
+    <div class="head"><h2>Music</h2><p>Out now on all platforms.</p></div>
+    <div class="rels" id="relList"></div>
+    <div class="moreRow"><button class="btn" type="button" id="relMore" hidden></button></div>
   </div>
 </section>
 
@@ -144,33 +150,6 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
       <p>Rudra began his journey into music at an early age, exploring a wide range of genres. However, it was the allure of melodic techno that truly resonated with his artistic vision, leading him to hone his craft and develop a unique sonic identity.</p>
       <p>Drawing inspiration from the underground rave scene, his sound blends emotive melodies, pulsating rhythms, and immersive atmospheric textures. His journey is an ongoing narrative of his boundless passion for ever-evolving electronic music. Rudra invites listeners to join him on an unforgettable journey through sound.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ RELEASES ============ -->
-<style>
-.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.rel{display:flex;gap:16px;align-items:center;padding:14px}
-.art{width:110px;height:110px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}
-.art img{width:100%;height:100%;object-fit:cover}
-.song{color:var(--ink);text-decoration:none}.song:hover{color:var(--red);text-decoration:underline}
-a.rel{text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
-a.rel:hover{border-color:var(--red);background:#1c0808}
-.art{display:block;transition:transform .2s}a.rel:hover .art{transform:scale(1.04)}
-.rtxt{flex:1;display:flex;flex-direction:column}.rel .tag{display:block}
-.listen{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #4a1a1a;display:grid;place-items:center;color:var(--dim);transition:all .2s}
-.listen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on)}
-.rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
-.moreRow{margin-top:20px;text-align:center}
-.rels .rel.extra{display:none}.rels.all .rel.extra{display:flex}
-.rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
-</style>
-<section id="releases">
-  <div class="wrap">
-    <div class="head"><h2>New releases</h2><p>Out now on all platforms.</p></div>
-    <div class="rels" id="relList"></div>
-    <div class="moreRow"><button class="btn" type="button" id="relMore" hidden></button></div>
   </div>
 </section>
 
@@ -214,6 +193,33 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
     <div class="gal" id="galList"></div>
   </div>
   <dialog class="lb" id="lb"><button class="lbx" id="lbx" type="button" aria-label="Close">&times;</button><img id="lbImg" alt=""></dialog>
+</section>
+
+<!-- ============ SAMPLE PACKS ============ -->
+<style>
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr);gap:16px}}
+.cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px;text-decoration:none;overflow:hidden}
+.cover.wide{aspect-ratio:16/9;padding:0}
+.cover img{transition:transform .25s}.cover:hover img{transform:scale(1.05)}.cover:hover{filter:brightness(1.1)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
+.cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
+.pack{display:flex;flex-direction:column}.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
+.pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
+.pack .what{color:var(--dim);font-size:14px}
+.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.pack .price{font-weight:800;font-size:18px}
+.pack .btn{min-height:44px;padding:0 16px;font-size:14px}
+.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;color:var(--dim);font-size:14px}
+.perks span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:1px}
+</style>
+<section id="packs">
+  <div class="wrap">
+    <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
+    <div class="packs" id="packList"></div>
+    <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
+  </div>
 </section>
 
 <!-- ============ BRANDS ============ -->
@@ -413,9 +419,9 @@ lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
 // Releases: each card opens that song's own page (releases/<slug>/)
 const RELEASES = window.RELEASES || [];
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const SHOW_FIRST = 3; // how many releases show before "Show all"
+const SHOW_FIRST = 4; // newest one large, then 3 more before "Show all"
 $('relList').innerHTML = RELEASES.map((r, i) => `
-  <a class="card rel${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/">
+  <a class="card rel${i === 0 ? ' feature' : ''}${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/">
     <span class="art">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</span>
     <span class="rtxt">
       <span class="tag">${esc(r.label)}</span>
@@ -424,6 +430,7 @@ $('relList').innerHTML = RELEASES.map((r, i) => `
     </span>
     <span class="listen" aria-hidden="true">${arrow}</span>
   </a>`).join('');
+if (RELEASES[0]) $('heroListen').href = `releases/${encodeURIComponent(RELEASES[0].slug)}/`;
 if (RELEASES.length > SHOW_FIRST) {
   const mb = $('relMore'), list = $('relList');
   const label = () => mb.textContent = list.classList.contains('all') ? 'Show less' : `Show all releases (${RELEASES.length})`;
