@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links">
-      <a class="hot" href="#packs">Shop</a><a href="#about">About</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
+      <a class="hot" href="#packs">Shop</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#releases">Releases</a><a href="#videos">Videos</a><a href="#book">Booking</a>
     </div>
   </div>
 </nav>
@@ -145,6 +145,27 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
       <p>Drawing inspiration from the underground rave scene, his sound blends emotive melodies, pulsating rhythms, and immersive atmospheric textures. His journey is an ongoing narrative of his boundless passion for ever-evolving electronic music. Rudra invites listeners to join him on an unforgettable journey through sound.</p>
     </div>
   </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.shot{display:block;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--card);cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.shot:hover img{transform:scale(1.04)}
+.shot:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+dialog.lb{padding:0;border:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh}
+dialog.lb::backdrop{background:rgba(0,0,0,.88)}
+dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:auto;margin:0 auto;border-radius:4px}
+.lbx{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #4a1a1a;background:#050505;color:var(--ink);font:700 22px Inter,sans-serif;cursor:pointer}
+.lbx:hover{border-color:var(--red);color:var(--red)}
+</style>
+<section id="gallery">
+  <div class="wrap">
+    <div class="head"><h2>Gallery</h2></div>
+    <div class="gal" id="galList"></div>
+  </div>
+  <dialog class="lb" id="lb"><button class="lbx" id="lbx" type="button" aria-label="Close">&times;</button><img id="lbImg" alt=""></dialog>
 </section>
 
 <!-- ============ RELEASES ============ -->
@@ -293,6 +314,12 @@ const PACKS = [
 ];
 const STORE_URL = 'https://rudrakush.gumroad.com/';
 
+// GALLERY photos: put image files in the gallery folder, add a line per photo
+const GALLERY = [
+  { src: 'gallery/rudra-portrait-1.jpg', alt: 'Rudra Kush portrait in a black bomber jacket' },
+  { src: 'gallery/rudra-portrait-2.jpg', alt: 'Rudra Kush portrait against a red background' },
+];
+
 // NEW RELEASES live in releases.js (one place for the home page and the song pages)
 
 // YOUTUBE: the id is the part after "youtu.be/" or "watch?v=" in the video link. Empty id = placeholder.
@@ -368,6 +395,17 @@ $('packList').innerHTML = PACKS.map((p, i) => `
       <div class="row"><span class="price">${esc(p.price)}</span><a class="btn solid" href="${esc(p.buy)}" target="_blank" rel="noopener">Buy</a></div>
     </div>
   </article>`).join('');
+
+// Gallery with full-size view
+$('galList').innerHTML = GALLERY.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="View photo: ${esc(g.alt)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></button>`).join('');
+const lb = $('lb');
+$('galList').addEventListener('click', ev => {
+  const b = ev.target.closest('.shot'); if (!b) return;
+  const g = GALLERY[+b.dataset.i]; $('lbImg').src = g.src; $('lbImg').alt = g.alt;
+  if (lb.showModal) lb.showModal(); else window.open(g.src, '_blank');
+});
+$('lbx').addEventListener('click', () => lb.close());
+lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
 
 // Releases: each card opens that song's own page (releases/<slug>/)
 const RELEASES = window.RELEASES || [];
