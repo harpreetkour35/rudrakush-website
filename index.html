@@ -183,12 +183,15 @@ a.rel:hover{border-color:var(--red);background:#1c0808}
 .listen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on)}
 .rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
+.moreRow{margin-top:20px;text-align:center}
+.rels .rel.extra{display:none}.rels.all .rel.extra{display:flex}
 .rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
 </style>
 <section id="releases">
   <div class="wrap">
     <div class="head"><h2>New releases</h2><p>Out now on all platforms.</p></div>
     <div class="rels" id="relList"></div>
+    <div class="moreRow"><button class="btn" type="button" id="relMore" hidden></button></div>
   </div>
 </section>
 
@@ -410,8 +413,9 @@ lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
 // Releases: each card opens that song's own page (releases/<slug>/)
 const RELEASES = window.RELEASES || [];
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-$('relList').innerHTML = RELEASES.map(r => `
-  <a class="card rel" href="releases/${encodeURIComponent(r.slug)}/">
+const SHOW_FIRST = 3; // how many releases show before "Show all"
+$('relList').innerHTML = RELEASES.map((r, i) => `
+  <a class="card rel${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/">
     <span class="art">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</span>
     <span class="rtxt">
       <span class="tag">${esc(r.label)}</span>
@@ -420,6 +424,15 @@ $('relList').innerHTML = RELEASES.map(r => `
     </span>
     <span class="listen" aria-hidden="true">${arrow}</span>
   </a>`).join('');
+if (RELEASES.length > SHOW_FIRST) {
+  const mb = $('relMore'), list = $('relList');
+  const label = () => mb.textContent = list.classList.contains('all') ? 'Show less' : `Show all releases (${RELEASES.length})`;
+  mb.hidden = false; label();
+  mb.addEventListener('click', () => {
+    list.classList.toggle('all'); label();
+    if (!list.classList.contains('all')) document.getElementById('releases').scrollIntoView({ behavior: 'smooth' });
+  });
+}
 
 // Videos
 const vid = v => `
