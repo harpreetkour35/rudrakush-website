@@ -65,7 +65,8 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
 @keyframes flicker{from{opacity:.55}to{opacity:1}}
 .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Dark red tint over the video so the name stays readable. Adjust the numbers to make it lighter or darker. */
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.45) 0%,rgba(5,5,5,.62) 55%,#050505 100%),rgba(120,0,0,.25);mix-blend-mode:normal}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 55%,#050505 100%),linear-gradient(90deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.45) 45%,rgba(5,5,5,.12) 100%)}
+@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(5,5,5,.15) 0%,rgba(5,5,5,.35) 35%,rgba(5,5,5,.8) 70%,#050505 100%)}}
 </style>
 <header class="hero" id="top">
   <!-- Stage-light art. Later you can swap this for a full-screen photo of him. -->
