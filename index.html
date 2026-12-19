@@ -48,7 +48,7 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links">
-      <a href="#releases">Music</a><a href="#about">About</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="#packs">Shop</a><a href="#book">Booking</a>
+      <a href="#releases">Music</a><a href="#sets">Sets</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#tutorials">Tutorials</a><a href="#packs">Shop</a><a href="#book">Booking</a>
     </div>
   </div>
 </nav>
@@ -128,6 +128,24 @@ a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on
   </div>
 </section>
 
+<!-- ============ DJ SETS (video styles shared with Tutorials) ============ -->
+<style>
+.sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
+.sub h3{font-size:30px;color:var(--red)}
+.sub span{color:var(--dim);font-size:14px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
+.frame{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#3a0606,#0a0000)}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.yt{width:64px;height:44px;border-radius:10px;background:var(--red);display:grid;place-items:center}
+.vid h4{margin:0;padding:12px 16px 16px;font-size:16px;line-height:1.3}
+</style>
+<section id="sets">
+  <div class="wrap">
+    <div class="head"><h2>DJ sets</h2><a class="btn" id="ytBtn" href="#">More on YouTube</a></div>
+    <div class="vids" id="setList" style="margin-bottom:0"></div>
+  </div>
+</section>
+
 <!-- ============ ABOUT ============ -->
 <style>
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
@@ -153,27 +171,6 @@ a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on
   </div>
 </section>
 
-<!-- ============ VIDEOS ============ -->
-<style>
-.sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 16px}
-.sub h3{font-size:30px;color:var(--red)}
-.sub span{color:var(--dim);font-size:14px}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
-.frame{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#3a0606,#0a0000)}
-.frame iframe{display:block;width:100%;height:100%;border:0}
-.yt{width:64px;height:44px;border-radius:10px;background:var(--red);display:grid;place-items:center}
-.vid h4{margin:0;padding:12px 16px 16px;font-size:16px;line-height:1.3}
-</style>
-<section id="videos">
-  <div class="wrap">
-    <div class="head"><h2>On YouTube</h2><a class="btn" id="ytBtn" href="#">Subscribe</a></div>
-    <div class="sub"><h3>DJ sets</h3><span>Full live sets</span></div>
-    <div class="vids" id="setList"></div>
-    <div class="sub"><h3>Tutorials</h3><span>Production tips and walkthroughs</span></div>
-    <div class="vids" id="tutList" style="margin-bottom:0"></div>
-  </div>
-</section>
-
 <!-- ============ GALLERY ============ -->
 <style>
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
@@ -193,6 +190,36 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
     <div class="gal" id="galList"></div>
   </div>
   <dialog class="lb" id="lb"><button class="lbx" id="lbx" type="button" aria-label="Close">&times;</button><img id="lbImg" alt=""></dialog>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<style>
+.brands{position:relative;overflow:hidden;margin:0 0 28px;border-block:1px solid var(--line);padding:26px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.btrack{display:flex;width:max-content;animation:marquee var(--dur,24s) linear infinite}
+.brands:hover .btrack,.brands:focus-within .btrack{animation-play-state:paused}
+.bset{display:flex;align-items:center;flex:none}
+.brand{flex:none;display:flex;align-items:center;gap:56px;padding-right:56px;font-family:Inter,system-ui,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(13px,1.6vw,16px);line-height:1;color:var(--dim);white-space:nowrap}
+.brand::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--red)}
+.brand img{height:clamp(22px,3vw,30px);width:auto;object-fit:contain;opacity:.8}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.btrack{animation:none;flex-wrap:wrap;width:auto}.bset+.bset{display:none}.brands{-webkit-mask-image:none;mask-image:none}}
+</style>
+<section id="brands">
+  <div class="wrap">
+    <div class="head"><h2>Brands I've worked with</h2></div>
+    <div class="brands" id="brandList" aria-label="Brands I've worked with"></div>
+    <a class="btn" href="#book">Work with Rudra</a>
+  </div>
+</section>
+
+<!-- ============ TUTORIALS ============ -->
+<section id="tutorials">
+  <div class="wrap">
+    <div class="head"><h2>Tutorials</h2><p>Production tips and walkthroughs on YouTube.</p></div>
+    <div class="vids" id="tutList" style="margin-bottom:0"></div>
+    <div class="moreRow"><a class="btn" id="ytBtn2" href="#">Subscribe on YouTube</a></div>
+  </div>
 </section>
 
 <!-- ============ SAMPLE PACKS ============ -->
@@ -219,27 +246,6 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
     <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
     <div class="packs" id="packList"></div>
     <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
-  </div>
-</section>
-
-<!-- ============ BRANDS ============ -->
-<style>
-.brands{position:relative;overflow:hidden;margin:0 0 28px;border-block:1px solid var(--line);padding:26px 0;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.btrack{display:flex;width:max-content;animation:marquee var(--dur,24s) linear infinite}
-.brands:hover .btrack,.brands:focus-within .btrack{animation-play-state:paused}
-.bset{display:flex;align-items:center;flex:none}
-.brand{flex:none;display:flex;align-items:center;gap:56px;padding-right:56px;font-family:Inter,system-ui,sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(13px,1.6vw,16px);line-height:1;color:var(--dim);white-space:nowrap}
-.brand::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--red)}
-.brand img{height:clamp(22px,3vw,30px);width:auto;object-fit:contain;opacity:.8}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.btrack{animation:none;flex-wrap:wrap;width:auto}.bset+.bset{display:none}.brands{-webkit-mask-image:none;mask-image:none}}
-</style>
-<section id="brands">
-  <div class="wrap">
-    <div class="head"><h2>Brands I've worked with</h2></div>
-    <div class="brands" id="brandList" aria-label="Brands I've worked with"></div>
-    <a class="btn" href="#book">Work with Rudra</a>
   </div>
 </section>
 
@@ -451,7 +457,7 @@ const vid = v => `
   </article>`;
 $('setList').innerHTML = DJ_SETS.map(vid).join('');
 $('tutList').innerHTML = TUTORIALS.map(vid).join('');
-$('ytBtn').href = YOUTUBE_CHANNEL;
+$('ytBtn').href = YOUTUBE_CHANNEL; $('ytBtn2').href = YOUTUBE_CHANNEL;
 $('storeBtn').href = STORE_URL;
 
 // Brands
