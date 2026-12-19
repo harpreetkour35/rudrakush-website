@@ -97,14 +97,15 @@ nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(1
 
 <!-- ============ SAMPLE PACKS ============ -->
 <style>
-.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
-@media(max-width:560px){.packs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pack .row{flex-direction:column;align-items:stretch;gap:8px}.pack .btn{width:100%}.pack .price{text-align:left}.pack .info{padding:10px 10px 12px}}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr);gap:16px}}
 .cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px;text-decoration:none;overflow:hidden}
+.cover.wide{aspect-ratio:16/9;padding:0}
 .cover img{transition:transform .25s}.cover:hover img{transform:scale(1.05)}.cover:hover{filter:brightness(1.1)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
 .cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
-.pack .info{padding:12px 14px 14px}
+.pack{display:flex;flex-direction:column}.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
 .pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
 .pack .what{color:var(--dim);font-size:14px}
 .pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
@@ -274,9 +275,9 @@ const EMAIL = 'rudrakush09@gmail.com';
 // image: optional cover image file, e.g. 'covers/melodic.jpg' (leave '' for a coloured cover)
 // cover: text printed on the coloured cover (\n = new line)
 const PACKS = [
-  { name: 'Deep Progressive House Template 02', info: 'Ableton Live 12 · in the style of Hernan Cattaneo & Guy J', price: 'CA$29.99', tag: 'NEW', cover: 'Deep Prog\nTemplate 02', image: '', buy: 'https://rudrakush.gumroad.com/l/qqltke' },
-  { name: 'Melodic Techno Template 01',         info: 'Ableton Live 12 · in the style of MRAK / Afterlife 2025',   price: 'CA$29.99', tag: '',    cover: 'Melodic\nTemplate 01', image: '', buy: 'https://rudrakush.gumroad.com/l/qcidq' },
-  { name: 'Melodic Techno Template (Afterlife style)', info: 'Ableton Live 12 · 2024',                             price: 'CA$14.99', tag: '',    cover: 'Afterlife\nStyle',     image: '', buy: 'https://rudrakush.gumroad.com/l/dtnzlj' },
+  { name: 'Deep Progressive House Template 02', info: 'Ableton Live 12 · in the style of Hernan Cattaneo & Guy J', price: 'CA$29.99', tag: 'NEW', cover: 'Deep Prog\nTemplate 02', image: 'covers/deep-prog-02.jpg', buy: 'https://rudrakush.gumroad.com/l/qqltke' },
+  { name: 'Melodic Techno Template 01',         info: 'Ableton Live 12 · in the style of MRAK / Afterlife 2025',   price: 'CA$29.99', tag: '',    cover: 'Melodic\nTemplate 01', image: 'covers/melodic-mrak-01.jpg', buy: 'https://rudrakush.gumroad.com/l/qcidq' },
+  { name: 'Melodic Techno Template (Afterlife style)', info: 'Ableton Live 12 · 2024',                             price: 'CA$14.99', tag: '',    cover: 'Afterlife\nStyle',     image: 'covers/melodic-afterlife.jpg', buy: 'https://rudrakush.gumroad.com/l/dtnzlj' },
 ];
 const STORE_URL = 'https://rudrakush.gumroad.com/';
 
@@ -350,7 +351,7 @@ if (ABOUT_PHOTO) { $('aboutImg').src = ABOUT_PHOTO; $('aboutPic').hidden = false
 // Packs
 $('packList').innerHTML = PACKS.map((p, i) => `
   <article class="card pack">
-    <a class="cover" href="${esc(p.buy)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}" style="background:${covers[i % covers.length]}">
+    <a class="cover${p.image ? ' wide' : ''}" href="${esc(p.buy)}" target="_blank" rel="noopener" aria-label="${esc(p.name)}" style="background:${covers[i % covers.length]}">
       ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : `<b>${esc(p.cover)}</b>`}
       ${p.tag ? `<span class="badge">${esc(p.tag)}</span>` : ''}
     </a>
