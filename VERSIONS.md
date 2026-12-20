@@ -22,3 +22,10 @@ Mood taken from the press kit PDF: warm charcoal background, rust-red glow, film
 torn paper corner, wide heavy headings (Unbounded, self-hosted in fonts/), Roboto body text,
 deep red accent #b3121f, black-and-white hero video. The theme layer is the
 `<style id="presskit">` block at the end of index.html. To undo everything, restore version 1.0.
+
+### Press kit test, round 2 (20 Dec 2026, not final)
+
+Dots in the role line (DJ · Producer · Sound designer), sized to end where KUSH ends; lighter, smaller
+hero paragraph; torn paper strip (inline SVG `.tear`) at the top of the hero; "Also plays" removed
+from Booking; booking form now sends directly through FormSubmit (formsubmit.co) to rudrakush09@gmail.com
+and shows a success message, then clears.
