@@ -140,9 +140,14 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 <!-- ============ RELEASES ============ -->
 <style>
 /* Releases: artwork gallery. Hover shows a play button; each tile opens the song page */
-.rels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-@media(max-width:900px){.rels{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.rels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.rels{overflow:hidden;padding:12px 0 6px;margin:-12px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rtrack{display:flex;width:max-content;animation:relslide var(--dur,60s) linear infinite}
+.rels:hover .rtrack,.rels:focus-within .rtrack,.rels.hold .rtrack{animation-play-state:paused}
+.rset{display:flex;gap:22px;padding-right:22px}
+.rset .tile{width:260px;flex:none}
+@keyframes relslide{from{transform:translateX(calc(-1 * var(--shift,0px)))}to{transform:translateX(0)}}
+@media(max-width:600px){.rset{gap:14px;padding-right:14px}.rset .tile{width:180px}}
+@media (prefers-reduced-motion:reduce){.rels{overflow-x:auto}.rtrack{animation:none}}
 .tile{display:block;text-decoration:none;color:var(--ink)}
 .tart{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease,box-shadow .35s ease}
 .tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .35s}
@@ -161,13 +166,11 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .tcap small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 @media(hover:none){.play{opacity:1;transform:scale(.7);left:auto;top:auto;right:8px;bottom:8px;margin:0}}
 .moreRow{margin-top:24px;text-align:center}
-.rels .tile.extra{display:none}.rels.all .tile.extra{display:block}
 </style>
 <section id="releases">
   <div class="wrap">
-    <div class="head"><h2>Latest releases</h2><p>Tap a cover to listen on any platform.</p></div>
+    <div class="head"><h2>Latest releases</h2><p>Tap a cover to listen on any platform. Hover or touch to pause.</p></div>
     <div class="rels" id="relList"></div>
-    <div class="moreRow"><button class="btn" type="button" id="relMore" hidden></button></div>
   </div>
 </section>
 
@@ -497,29 +500,41 @@ lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
 // Releases: each card opens that song's own page (releases/<slug>/)
 const RELEASES = window.RELEASES || [];
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const SHOW_FIRST = 8; // how many releases show before "Show all"
 const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
-$('relList').innerHTML = RELEASES.map((r, i) => `
-  <a class="tile${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/" aria-label="${esc(r.title)}: listen">
+const relTiles = (copy) => RELEASES.map((r, i) => `
+  <a class="tile" href="releases/${encodeURIComponent(r.slug)}/" ${copy ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(r.title)}: listen"`}>
     <span class="tart">
-      ${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}
+      ${r.image ? `<img src="${esc(r.image)}" alt="${copy ? '' : esc(r.title) + ' cover'}" loading="lazy" onerror="this.remove()">` : ''}
       ${i === 0 ? '<span class="badge2">NEW</span>' : ''}
       <span class="play">${playIcon}</span>
     </span>
     <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
+// Releases slide slowly left to right, forever. Speed in pixels per second:
+const REL_SPEED = 30;
+function buildRels() {
+  const list = $('relList');
+  if (!RELEASES.length) { list.innerHTML = ''; return; }
+  list.innerHTML = `<div class="rtrack"><div class="rset">${relTiles(false)}</div></div>`;
+  const track = list.firstChild, set = track.firstChild;
+  const w = set.getBoundingClientRect().width;
+  // repeat the set so the strip always fills the screen
+  let html = set.outerHTML;
+  const copies = Math.max(1, Math.ceil(list.clientWidth / w)) + 1;
+  for (let k = 0; k < copies; k++) html += `<div class="rset" aria-hidden="true">${relTiles(true)}</div>`;
+  track.innerHTML = html;
+  track.style.setProperty('--shift', w + 'px');
+  track.style.setProperty('--dur', (w / REL_SPEED) + 's');
+}
+buildRels();
+let relW = innerWidth;
+addEventListener('resize', () => { if (Math.abs(innerWidth - relW) > 40) { relW = innerWidth; buildRels(); } });
+// on phones: pause while a finger is on it
+$('relList').addEventListener('touchstart', () => $('relList').classList.add('hold'), { passive: true });
+addEventListener('touchend', () => $('relList').classList.remove('hold'), { passive: true });
 if (RELEASES[0]) {
   const r0 = RELEASES[0];
   $('heroListen').href = `releases/${encodeURIComponent(r0.slug)}/`;
-}
-if (RELEASES.length > SHOW_FIRST) {
-  const mb = $('relMore'), list = $('relList');
-  const label = () => mb.textContent = list.classList.contains('all') ? 'Show less' : `Show all releases (${RELEASES.length})`;
-  mb.hidden = false; label();
-  mb.addEventListener('click', () => {
-    list.classList.toggle('all'); label();
-    if (!list.classList.contains('all')) document.getElementById('releases').scrollIntoView({ behavior: 'smooth' });
-  });
 }
 
 // Videos
