@@ -398,7 +398,8 @@ const PACKS = [
 const STORE_URL = 'https://rudrakush.gumroad.com/';
 
 // "All releases" button next to Latest releases
-const ALL_RELEASES_URL = 'https://open.spotify.com/artist/2EPdU5MCgn3RY2vnLAAjYG/discography/all';
+// Leave '' to open the newest song's page, which lists every release.
+const ALL_RELEASES_URL = '';
 
 // LABELS he has released on (shown under the bio)
 const LABELS = ['Addictive Sounds', 'Déjà Vu Culture', 'Infinite Resistance', 'Progressive Vibes Music', 'Lamia Recordings', 'Segment Music'];
@@ -519,7 +520,7 @@ const relTiles = (copy) => RELEASES.map((r, i) => `
       ${i === 0 ? '<span class="badge2">NEW</span>' : ''}
       <span class="play">${playIcon}</span>
     </span>
-    <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
+    <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.recordLabel, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
 // Releases slide slowly right to left, forever. Speed in pixels per second:
 const REL_SPEED = 45;
@@ -559,7 +560,8 @@ const vid = v => `
 $('setList').innerHTML = DJ_SETS.map(vid).join('');
 $('tutList').innerHTML = TUTORIALS.map(vid).join('');
 $('ytBtn').href = YOUTUBE_CHANNEL; $('ytBtn2').href = YOUTUBE_CHANNEL;
-$('storeBtn').href = STORE_URL; $('allRelBtn').href = ALL_RELEASES_URL;
+$('storeBtn').href = STORE_URL; $('allRelBtn').href = ALL_RELEASES_URL || (RELEASES[0] ? `releases/${encodeURIComponent(RELEASES[0].slug)}/` : '#');
+if (!ALL_RELEASES_URL) $('allRelBtn').removeAttribute('target');
 
 // Brands
 // Brands carousel: the list is shown twice so the scroll loops without a gap

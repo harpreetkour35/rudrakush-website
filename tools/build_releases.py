@@ -48,41 +48,41 @@ def icon(paths, cls="ic"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
 
 
-def rows(r):
+def plat_links(r):
     out = []
     for key, name, verb in PLATFORMS:
         own = (r.get("links") or {}).get(key, "")
         url = own or artist.get(key, "")
         if not url:
             continue
-        action = verb if own else "Profile"
-        note = "" if own else '<small>Rudra Kush on ' + name + "</small>"
-        out.append(
-            f'<a class="plat" href="{e(url)}" target="_blank" rel="noopener">'
-            f'{icon(ICONS[key])}<span class="pn">{name}{note}</span>'
-            f'<span class="go{"" if own else " soft"}">{action}</span></a>'
-        )
-    return "\n      ".join(out)
+        tip = f"{verb} on {name}" if own else f"Rudra Kush on {name}"
+        out.append(f'<a class="pl{"" if own else " soft"}" href="{e(url)}" target="_blank" rel="noopener" title="{e(tip)}" aria-label="{e(tip)}">{icon(ICONS[key])}<span>{name}</span></a>')
+    return "".join(out)
 
 
-def page(r, others):
+def meta_line(r):
+    return " · ".join(x for x in [r.get("type"), r.get("recordLabel"), r.get("date")] if x)
+
+
+def page(r, all_rel):
     title = e(r["title"])
-    meta = " · ".join(x for x in [r.get("type"), r.get("genre"), r.get("date")] if x)
     img = e(r.get("image"))
     url = f"{SITE}/releases/{r['slug']}/"
-    more = "".join(
-        f'<a class="mini" href="../{e(o["slug"])}/"><span class="mart">'
-        + (f'<img src="{e(o["image"])}" alt="" loading="lazy" onerror="this.remove()">' if o.get("image") else "")
-        + f'</span><span>{e(o["title"])}</span></a>'
-        for o in others
+    items = "".join(
+        f'<a class="it{" on" if o["slug"] == r["slug"] else ""}" href="../{e(o["slug"])}/" data-slug="{e(o["slug"])}">'
+        f'<span class="th"><img src="{e(o.get("thumb") or o.get("image"))}" alt="" loading="lazy" onerror="this.remove()"></span>'
+        f'<span class="tx"><b>{e(o["title"])}</b><small>{e(" · ".join(x for x in [o.get("recordLabel"), o.get("date")] if x))}</small></span>'
+        f'<span class="pp"><span class="np">Now playing</span><span class="go">Play</span></span></a>'
+        for o in all_rel
     )
+    data = json.dumps([{**o, "meta": meta_line(o), "plats": plat_links(o)} for o in all_rel], ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Rudra Kush</title>
-<meta name="description" content="Listen to {title} by Rudra Kush on Spotify, Apple Music, Beatport, SoundCloud and more.">
+<meta name="description" content="Listen to {title} by Rudra Kush, plus every Rudra Kush release, on Spotify, Apple Music, Beatport, SoundCloud and more.">
 <meta property="og:type" content="music.song">
 <meta property="og:title" content="{title} · Rudra Kush">
 <meta property="og:description" content="Listen now on your favourite platform.">
@@ -103,75 +103,109 @@ def page(r, others):
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;overflow-x:clip}}
 a{{color:inherit}}
-a:focus-visible{{outline:2px solid var(--orange);outline-offset:3px}}
-.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 50% 0,#22300c,transparent 60%),var(--bg)}}
-.bg img{{width:100%;height:100%;object-fit:cover;filter:blur(40px) saturate(1.3);opacity:.45;transform:scale(1.1)}}
-.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.35),rgba(7,7,7,.85) 60%,#070707)}}
-nav{{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
+a:focus-visible,button:focus-visible{{outline:2px solid var(--orange);outline-offset:3px}}
+.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 30% 0,#1d3a1c,transparent 60%),var(--bg)}}
+.bg img{{width:100%;height:100%;object-fit:cover;filter:blur(60px) saturate(1.3);opacity:.35;transform:scale(1.15)}}
+.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.3),rgba(7,7,7,.85) 65%,#070707)}}
+nav{{max-width:1240px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
 .logo{{font-family:var(--head);font-size:22px;letter-spacing:1px;text-decoration:none}}
-.back{{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}}
+.back{{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}}
 .back:hover{{color:var(--red)}}
 .back svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}}
-main{{max-width:1100px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}}
-.cover{{aspect-ratio:1;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);box-shadow:0 30px 80px rgba(80,217,93,.25),0 10px 30px rgba(0,0,0,.6)}}
+main{{max-width:1240px;margin:0 auto;padding:16px 20px 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}}
+.cover{{aspect-ratio:1;max-width:460px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);box-shadow:0 30px 80px rgba(80,217,93,.22),0 10px 30px rgba(0,0,0,.6)}}
 .cover img{{width:100%;height:100%;object-fit:cover;display:block}}
-.tag{{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.04em}}
-h1{{margin:6px 0 4px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(52px,8vw,96px);line-height:.95;text-shadow:0 0 36px rgba(80,217,93,.45)}}
-.by{{font-weight:700;font-size:18px}}
-.meta{{color:var(--dim);margin:2px 0 26px}}
-.plats{{display:grid;gap:10px}}
-.plat{{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 12px 10px 16px;background:rgba(16,16,16,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;transition:border-color .2s,background .2s}}
-.plat:hover{{border-color:var(--red);background:rgba(28,34,18,.9)}}
-.ic{{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
-.pn{{flex:1;font-weight:700;display:flex;flex-direction:column;line-height:1.25}}
-.pn small{{color:var(--dim);font-weight:500;font-size:13px}}
-.go{{flex:none;min-width:86px;text-align:center;padding:9px 14px;border-radius:4px;background:var(--red);color:var(--on);font-weight:800;font-size:14px}}
-.go.soft{{background:transparent;border:1.5px solid #2a3a2c;color:var(--dim)}}
-.plat:hover .go.soft{{border-color:var(--red);color:var(--red)}}
-.share{{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:14px}}
-.share button{{font:700 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1.5px solid #2a3a2c;border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}}
-.share button:hover{{border-color:var(--red);color:var(--red)}}
-.more{{max-width:1100px;margin:0 auto;padding:0 20px 56px}}
-.more h2{{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 14px}}
-.minis{{display:flex;gap:14px;flex-wrap:wrap}}
-.mini{{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:rgba(16,16,16,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}}
-.mini:hover{{border-color:var(--red)}}
-.mart{{width:52px;height:52px;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%)}}
-.mart img{{width:100%;height:100%;object-fit:cover}}
+.tag{{display:block;margin-top:26px;color:var(--red);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}}
+h1{{margin:6px 0 6px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(48px,6.5vw,88px);line-height:.95}}
+.meta{{color:var(--dim);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0}}
+.note{{color:var(--dim);font-size:15px;margin:4px 0 0}}
+.player{{margin:22px 0 0;max-width:560px;min-height:152px;border-radius:12px;overflow:hidden;background:var(--card)}}
+.player iframe{{display:block;width:100%;height:152px;border:0}}
+.plats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}
+.pl{{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid #2a3a2c;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);background:rgba(16,16,16,.7);transition:border-color .2s,color .2s,transform .2s}}
+.pl:hover{{border-color:var(--red);color:var(--red);transform:translateY(-2px)}}
+.pl.soft{{color:var(--dim)}}
+.ic{{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
+.share{{margin-top:10px;display:flex;gap:10px;align-items:center;color:var(--dim);font-size:14px}}
+.share button{{font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:transparent;border:0;min-height:44px;padding:0;cursor:pointer}}
+.share button:hover{{color:var(--red)}}
+.list h2{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,48px);line-height:1}}
+.list h2 small{{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.16em;color:var(--dim)}}
+.its{{border-top:1px solid var(--line)}}
+.it{{display:flex;align-items:center;gap:16px;padding:12px 14px 12px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}}
+.it:hover{{background:rgba(80,217,93,.07)}}
+.it.on{{background:rgba(80,217,93,.12)}}
+.th{{width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%)}}
+.th img{{width:100%;height:100%;object-fit:cover;display:block}}
+.tx{{flex:1;display:flex;flex-direction:column;line-height:1.3}}
+.tx b{{font-size:17px;font-weight:700}}
+.tx small{{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}}
+.pp{{flex:none;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}}
+.it:hover .go{{color:var(--red)}}
+.np{{display:none;color:var(--red)}}
+.it.on .np{{display:inline}}.it.on .go{{display:none}}
 footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
-@media(max-width:800px){{main{{grid-template-columns:1fr;gap:28px;padding-top:8px}}.cover{{max-width:380px;width:100%;margin:0 auto}}.info{{text-align:center}}.plat{{text-align:left}}.share{{justify-content:center}}}}
+@media(max-width:900px){{main{{grid-template-columns:1fr;gap:44px}}.cover{{max-width:420px}}}}
+@media(max-width:480px){{.pp{{display:none}}.th{{width:56px;height:56px}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true">{f'<img src="{img}" alt="" onerror="this.remove()">' if img else ''}</div>
+<div class="bg" aria-hidden="true"><img id="bgImg" src="{img}" alt="" onerror="this.remove()"></div>
 <nav>
   <a class="logo" href="../../">RUDRA KUSH</a>
-  <a class="back" href="../../#releases">{icon(ARROW, '')}All releases</a>
+  <a class="back" href="../../#releases">{icon(ARROW, '')}Back to site</a>
 </nav>
 <main>
-  <div class="cover">{f'<img src="{img}" alt="{title} cover art" onerror="this.remove()">' if img else ''}</div>
-  <div class="info">
-    <div class="tag">{e(r.get('label'))}</div>
-    <h1>{title}</h1>
-    <div class="by">Rudra Kush</div>
-    <div class="meta">{e(meta)}</div>
-    <div class="plats">
-      {rows(r)}
-    </div>
+  <div class="now">
+    <div class="cover"><img id="cov" src="{img}" alt="{title} cover art" onerror="this.remove()"></div>
+    <span class="tag" id="tag">{e(r.get('label'))}</span>
+    <h1 id="ttl">{title}</h1>
+    <p class="meta" id="meta">{e(meta_line(r))}</p>
+    <p class="note" id="note"{'' if r.get('note') else ' hidden'}>{e(r.get('note'))}</p>
+    <div class="player"><div id="sp"><iframe src="https://open.spotify.com/embed/{e(r['spotify'])}?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Play {title} on Spotify"></iframe></div></div>
+    <div class="plats" id="plats">{plat_links(r)}</div>
     <div class="share"><button type="button" id="copy">Copy link</button><span id="msg" role="status"></span></div>
   </div>
+  <aside class="list">
+    <h2>All releases <small>{len(all_rel)} releases</small></h2>
+    <div class="its" id="its">{items}</div>
+  </aside>
 </main>
-<section class="more">
-  <h2>More releases</h2>
-  <div class="minis">{more}</div>
-</section>
 <footer>© <span id="yr"></span> Rudra Kush · <a href="../../">rudrakush.com</a></footer>
 <script>
 {{
-document.getElementById('yr').textContent = new Date().getFullYear();
-const msg = document.getElementById('msg');
-document.getElementById('copy').addEventListener('click', async () => {{
+const REL = {data};
+const $ = id => document.getElementById(id);
+const uri = r => 'spotify:' + r.spotify.replace('/', ':');
+let cur = {json.dumps(r['slug'])}, ctl = null;
+$('yr').textContent = new Date().getFullYear();
+// Spotify player: once its script is ready, picking a song in the list plays it right here
+window.onSpotifyIframeApiReady = api => {{
+  api.createController($('sp'), {{ uri: uri(REL.find(x => x.slug === cur)), width: '100%', height: 152 }}, c => {{ ctl = c; }});
+}};
+const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; document.body.appendChild(s);
+function show(slug, push) {{
+  const r = REL.find(x => x.slug === slug); if (!r) return;
+  cur = slug;
+  for (const id of ['cov', 'bgImg']) {{ const im = $(id); if (im) im.src = r.image; }}
+  if ($('cov')) $('cov').alt = r.title + ' cover art';
+  $('tag').textContent = r.label; $('ttl').textContent = r.title; $('meta').textContent = r.meta;
+  $('note').textContent = r.note || ''; $('note').hidden = !r.note;
+  $('plats').innerHTML = r.plats;
+  document.title = r.title + ' · Rudra Kush';
+  document.querySelectorAll('.it').forEach(a => a.classList.toggle('on', a.dataset.slug === slug));
+  if (push) history.pushState({{ slug }}, '', '../' + slug + '/');
+  if (ctl) {{ ctl.loadUri(uri(r)); if (push) setTimeout(() => ctl.play(), 500); }}
+}}
+$('its').addEventListener('click', ev => {{
+  const a = ev.target.closest('.it'); if (!a || ev.metaKey || ev.ctrlKey || !ctl) return;
+  ev.preventDefault(); show(a.dataset.slug, true);
+  if (innerWidth < 900) document.querySelector('.now').scrollIntoView({{ behavior: 'smooth' }});
+}});
+addEventListener('popstate', () => {{ const m = location.pathname.match(/releases[/]([^/]+)/); if (m) show(m[1], false); }});
+const msg = $('msg');
+$('copy').addEventListener('click', async () => {{
   try {{ await navigator.clipboard.writeText(location.href); msg.textContent = 'Link copied'; }}
   catch {{ msg.textContent = location.href; }}
 }});
@@ -183,9 +217,8 @@ document.getElementById('copy').addEventListener('click', async () => {{
 
 
 for r in releases:
-    others = [o for o in releases if o["slug"] != r["slug"]]
     d = os.path.join(ROOT, "releases", r["slug"])
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page(r, others))
+        f.write(page(r, releases))
     print("built releases/%s/" % r["slug"])
