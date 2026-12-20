@@ -88,26 +88,13 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;width:100%}
 .hero .kick{color:var(--red);font-weight:700;margin:0 0 12px}
-.hero h1{font-size:clamp(64px,10.5vw,170px);line-height:.86;color:var(--ink);text-shadow:none;display:flex;flex-direction:column;align-items:flex-start;letter-spacing:-.01em}
-.hero h1 .hl{background:var(--red);color:var(--on);padding:.02em .12em 0 .06em;margin-top:.04em;margin-left:-.06em}
+.hero h1{font-size:clamp(64px,10.5vw,170px);line-height:.92;color:var(--ink);text-shadow:none;display:flex;flex-direction:column;align-items:flex-start;letter-spacing:-.01em}
 .hero .wrap > *{max-width:min(620px,100%)}
-.hero .lede{font-size:clamp(17px,1.6vw,21px)!important;color:var(--ink)!important;line-height:1.55;margin:26px 0 30px!important}
+.hero .lede{font-size:clamp(17px,1.6vw,21px)!important;color:var(--dim)!important;line-height:1.55;margin:26px 0 30px!important}
+.hero .cta{margin-bottom:30px}
 .tagline{margin:0 0 22px!important;font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:14px}
 .tagline::before{content:"";width:34px;height:2px;background:var(--red);flex:none}
-.hero mark{background:var(--red);color:var(--on);padding:0 .25em;font-weight:600}
-.now{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:var(--ink);margin-bottom:28px}
-.ncov{position:relative;z-index:1;width:76px;height:76px;flex:none;border-radius:50%;border:3px solid var(--red);overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#e4ffa8,#c2f65c 40%,#0e1404 78%);transition:transform .4s}
-.ncov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:spin 12s linear infinite}
-.ncov svg{position:relative;width:22px;height:22px;fill:#fff;margin-left:3px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
-@keyframes spin{to{transform:rotate(360deg)}}
-.ntxt{display:flex;align-items:baseline;gap:12px;margin-left:-14px;padding:14px 22px 14px 30px;border:1.5px solid var(--ink);border-left:0;font-weight:800;transition:border-color .3s,background .3s}
-.ntxt small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:600}
-.now:hover .ncov{transform:scale(1.08) rotate(-8deg)}
-.now:hover .ntxt{border-color:var(--red);background:rgba(194,246,92,.08)}
-.tags{display:flex;flex-wrap:wrap;gap:10px 44px}
-@media(max-width:560px){.ntxt{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px 12px 28px}}
-.tags span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:500}
-.hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
+.now:hover .now:hover .hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
 @keyframes flicker{from{opacity:.55}to{opacity:1}}
@@ -139,13 +126,12 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   <div class="shade" id="heroShade" hidden></div>
   <div class="wrap">
     <p class="tagline">On an endless journey through sound</p>
-    <h1><span>Rudra</span><span class="hl">Kush.</span></h1>
-    <p class="lede">Toronto-based producer and DJ. Melancholic melodies and emotionally driven <mark>melodic techno</mark> and <mark>progressive house</mark>, inspired by the underground rave scene.</p>
-    <a class="now" id="heroListen" href="#releases">
-      <span class="ncov"><img id="nowImg" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-      <span class="ntxt"><b id="nowTitle">Latest release</b><small>Out now</small></span>
-    </a>
-    <div class="tags"><span>Producer</span><span>DJ</span><span>Toronto</span></div>
+    <h1><span>Rudra</span><span>Kush</span></h1>
+    <p class="lede">Toronto-based producer and DJ. Melancholic melodies and emotionally driven melodic techno and progressive house, inspired by the underground rave scene.</p>
+    <div class="cta">
+      <a class="btn solid" id="heroListen" href="#releases">Listen to the new release</a>
+      <a class="btn" href="#book">Book Rudra</a>
+    </div>
   </div>
 </header>
 
@@ -523,8 +509,6 @@ $('relList').innerHTML = RELEASES.map((r, i) => `
 if (RELEASES[0]) {
   const r0 = RELEASES[0];
   $('heroListen').href = `releases/${encodeURIComponent(r0.slug)}/`;
-  $('nowTitle').textContent = `Rudra Kush - ${r0.title}`;
-  if (r0.image) { const im = $('nowImg'); im.src = r0.image; im.hidden = false; im.onerror = () => im.remove(); }
 }
 if (RELEASES.length > SHOW_FIRST) {
   const mb = $('relMore'), list = $('relList');
