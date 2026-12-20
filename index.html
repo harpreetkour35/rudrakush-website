@@ -78,7 +78,7 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   <div class="wrap bar">
     <a class="logo" href="#top">RUDRA KUSH</a>
     <div class="links" id="navLinks">
-      <a href="#releases">Music</a><a href="#sets">Sets</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#tutorials">Tutorials</a><a href="#packs">Shop</a><a href="#book">Booking</a>
+      <a href="#releases">Music</a><a href="#sets">Sets</a><a href="#about">Biography</a><a href="#packs">Shop</a><a href="#tutorials">Tutorials</a><a href="#gallery">Gallery</a><a href="#book">Booking</a>
     </div>
     <a class="btn solid navbook" href="#book">Book now</a>
   </div>
@@ -95,7 +95,7 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .hero .wrap > *{max-width:min(620px,100%)}
 .hero .lede{font-size:clamp(17px,1.6vw,21px)!important;color:var(--dim)!important;line-height:1.55;margin:26px 0 30px!important}
 .hero .cta{margin-bottom:30px}
-.hero h1 .hl{background:var(--red);color:var(--on);padding:.09em .07em .1em;margin:.08em 0 0;line-height:1;text-box:trim-both cap alphabetic}
+.hero h1 .hl{background:var(--red);color:var(--on);padding:.09em .07em .1em;margin:.08em 0 0 .038em;line-height:1;text-box:trim-both cap alphabetic}
 .hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
@@ -166,10 +166,12 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .tcap small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
 @media(hover:none){.play{opacity:1;transform:scale(.7);left:auto;top:auto;right:8px;bottom:8px;margin:0}}
 .moreRow{margin-top:24px;text-align:center}
+.btn .arr{width:18px;height:18px;margin-left:10px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
 </style>
 <section id="releases">
   <div class="wrap">
-    <div class="head"><h2>Latest releases</h2><p>Tap a cover to listen on any platform. Hover or touch to pause.</p></div>
+    <div class="head"><h2>Latest releases</h2><a class="btn" id="allRelBtn" href="#" target="_blank" rel="noopener">All releases <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="rels" id="relList"></div>
   </div>
 </section>
@@ -203,22 +205,65 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bio p{color:var(--dim);font-size:18px;margin:0 0 16px}
 .bio p:first-of-type{color:var(--ink);font-size:21px;line-height:1.5}
 .bio p strong{color:var(--red);font-weight:700}
-.labels{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.ltitle{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
-.labels ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
-.labels li{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:var(--ink)}
+/* Released on: label names centred, wrapping onto rows */
+.labels{list-style:none;margin:32px auto 0;padding:0;max-width:980px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 44px;text-align:center}
+.labels li{font-size:clamp(14px,1.6vw,17px);letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:var(--ink)}
 @media(max-width:760px){.about{grid-template-columns:1fr;gap:28px}.pic{max-width:420px}.bio p{font-size:17px}.bio p:first-of-type{font-size:19px}}
 </style>
 <section id="about">
   <div class="wrap about nophoto" id="aboutWrap">
     <div class="pic" id="aboutPic" hidden><img id="aboutImg" alt="Rudra Kush"></div>
     <div class="bio">
-      <h2>About</h2>
+      <h2>Biography</h2>
       <p><strong>Rudra Kush</strong> is a Toronto-based music producer and DJ known for his melancholic melodies and emotionally driven sound in the realms of melodic techno and progressive house.</p>
       <p>Rudra began his journey into music at an early age, exploring a wide range of genres. However, it was the allure of melodic techno that truly resonated with his artistic vision, leading him to hone his craft and develop a unique sonic identity.</p>
       <p>Drawing inspiration from the underground rave scene, his sound blends emotive melodies, pulsating rhythms, and immersive atmospheric textures. His journey is an ongoing narrative of his boundless passion for ever-evolving electronic music. Rudra invites listeners to join him on an unforgettable journey through sound.</p>
-      <div class="labels"><span class="ltitle">Released on</span><ul id="labelList"></ul></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ RELEASED ON (labels) ============ -->
+<section id="labels">
+  <div class="wrap">
+    <h2>Released on</h2>
+    <ul class="labels" id="labelList"></ul>
+  </div>
+</section>
+
+<!-- ============ SAMPLE PACKS ============ -->
+<style>
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr);gap:16px}}
+.cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px;text-decoration:none;overflow:hidden}
+.cover.wide{aspect-ratio:16/9;padding:0}
+.cover img{transition:transform .25s}.cover:hover img{transform:scale(1.05)}.cover:hover{filter:brightness(1.1)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
+.cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
+.pack{display:flex;flex-direction:column}.song{color:var(--ink);text-decoration:none;transition:color .25s}.song:hover{color:var(--red)}
+.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
+.pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
+.pack .what{color:var(--dim);font-size:14px}
+.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.pack .price{font-weight:800;font-size:18px}
+.pack .btn{min-height:44px;padding:0 16px;font-size:14px}
+.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;color:var(--dim);font-size:14px}
+.perks span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:1px}
+</style>
+<section id="packs">
+  <div class="wrap">
+    <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
+    <div class="packs" id="packList"></div>
+    <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
+  </div>
+</section>
+
+<!-- ============ TUTORIALS ============ -->
+<section id="tutorials">
+  <div class="wrap">
+    <div class="head"><h2>Tutorials</h2><p>Production tips and walkthroughs on YouTube.</p></div>
+    <div class="vids" id="tutList" style="margin-bottom:0"></div>
+    <div class="moreRow"><a class="btn" id="ytBtn2" href="#">Subscribe on YouTube</a></div>
   </div>
 </section>
 
@@ -262,43 +307,6 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
     <div class="head"><h2>Brands I've worked with</h2></div>
     <div class="brands" id="brandList" aria-label="Brands I've worked with"></div>
     <a class="btn" href="#book">Work with Rudra</a>
-  </div>
-</section>
-
-<!-- ============ TUTORIALS ============ -->
-<section id="tutorials">
-  <div class="wrap">
-    <div class="head"><h2>Tutorials</h2><p>Production tips and walkthroughs on YouTube.</p></div>
-    <div class="vids" id="tutList" style="margin-bottom:0"></div>
-    <div class="moreRow"><a class="btn" id="ytBtn2" href="#">Subscribe on YouTube</a></div>
-  </div>
-</section>
-
-<!-- ============ SAMPLE PACKS ============ -->
-<style>
-.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
-@media(max-width:560px){.packs{grid-template-columns:minmax(0,1fr);gap:16px}}
-.cover{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:14px;text-decoration:none;overflow:hidden}
-.cover.wide{aspect-ratio:16/9;padding:0}
-.cover img{transition:transform .25s}.cover:hover img{transform:scale(1.05)}.cover:hover{filter:brightness(1.1)}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
-.cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
-.pack{display:flex;flex-direction:column}.song{color:var(--ink);text-decoration:none;transition:color .25s}.song:hover{color:var(--red)}
-.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
-.pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
-.pack .what{color:var(--dim);font-size:14px}
-.pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.pack .price{font-weight:800;font-size:18px}
-.pack .btn{min-height:44px;padding:0 16px;font-size:14px}
-.perks{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;color:var(--dim);font-size:14px}
-.perks span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px;vertical-align:1px}
-</style>
-<section id="packs">
-  <div class="wrap">
-    <div class="head"><h2>Shop</h2><a class="btn" id="storeBtn" href="#">See all products</a></div>
-    <div class="packs" id="packList"></div>
-    <div class="perks"><span>Ableton Live 12 project templates</span><span>Instant download after checkout</span><span>Secure checkout</span></div>
   </div>
 </section>
 
@@ -388,6 +396,9 @@ const PACKS = [
   { name: 'Melodic Techno Template (Afterlife style)', info: 'Ableton Live 12 · 2024',                             price: 'CA$14.99', tag: '',    cover: 'Afterlife\nStyle',     image: 'covers/melodic-afterlife.jpg', buy: 'https://rudrakush.gumroad.com/l/dtnzlj' },
 ];
 const STORE_URL = 'https://rudrakush.gumroad.com/';
+
+// "All releases" button next to Latest releases
+const ALL_RELEASES_URL = 'https://open.spotify.com/artist/2EPdU5MCgn3RY2vnLAAjYG/discography/all';
 
 // LABELS he has released on (shown under the bio)
 const LABELS = ['Addictive Sounds', 'Déjà Vu Culture', 'Infinite Resistance', 'Progressive Vibes Music'];
@@ -511,7 +522,7 @@ const relTiles = (copy) => RELEASES.map((r, i) => `
     <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
 // Releases slide slowly right to left, forever. Speed in pixels per second:
-const REL_SPEED = 30;
+const REL_SPEED = 45;
 function buildRels() {
   const list = $('relList');
   if (!RELEASES.length) { list.innerHTML = ''; return; }
@@ -548,7 +559,7 @@ const vid = v => `
 $('setList').innerHTML = DJ_SETS.map(vid).join('');
 $('tutList').innerHTML = TUTORIALS.map(vid).join('');
 $('ytBtn').href = YOUTUBE_CHANNEL; $('ytBtn2').href = YOUTUBE_CHANNEL;
-$('storeBtn').href = STORE_URL;
+$('storeBtn').href = STORE_URL; $('allRelBtn').href = ALL_RELEASES_URL;
 
 // Brands
 // Brands carousel: the list is shown twice so the scroll loops without a gap
