@@ -61,9 +61,9 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,se
 nav{position:sticky;top:0;z-index:10;background:#070707e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
 nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:68px}
-.logo{display:inline-block;font-family:var(--head);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:1px;justify-self:start;transition:letter-spacing .35s,color .25s}
-.logo:hover{letter-spacing:3px;color:var(--red);animation:nudge .5s ease}
-@keyframes nudge{0%{transform:translateX(0)}30%{transform:translateX(3px) skewX(-6deg)}60%{transform:translateX(-2px) skewX(3deg)}100%{transform:none}}
+.logo{display:inline-block;font-family:var(--head);font-size:24px;line-height:1;color:var(--ink);text-decoration:none;letter-spacing:1px;justify-self:start}
+.logo .lk{display:inline-block;padding:.12em .12em .08em;margin-left:.06em;background:linear-gradient(var(--red),var(--red)) no-repeat left/0% 100%;transition:background-size .4s cubic-bezier(.7,0,.2,1),color .25s .1s}
+.logo:hover .lk,.logo:focus-visible .lk{background-size:100% 100%;color:var(--on)}
 .links{display:flex;justify-content:center;gap:30px;overflow-x:auto;scrollbar-width:none}
 .links a{position:relative;color:var(--ink);text-decoration:none;font-weight:500;flex:none;padding:10px 0;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s}
 .links a:hover,.links a.on{color:var(--red)!important}
@@ -76,7 +76,7 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 </style>
 <nav>
   <div class="wrap bar">
-    <a class="logo" href="#top">RUDRA KUSH</a>
+    <a class="logo" href="#top">RUDRA<span class="lk">KUSH</span></a>
     <div class="links" id="navLinks">
       <a href="#releases">Music</a><a href="#sets">Sets</a><a href="#about">Biography</a><a href="#packs">Shop</a><a href="#tutorials">Tutorials</a><a href="#gallery">Gallery</a><a href="#book">Booking</a>
     </div>
