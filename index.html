@@ -637,7 +637,7 @@ form.addEventListener('input', () => { if (msg.classList.contains('ok')) { msg.t
 }
 
 // Hero alignment: R, K, the role line, the paragraph and the buttons all start on one edge,
-// and the role line ends exactly where the last letter of KUSH ends. Measures real letter shapes.
+// and the role line is half the width of the name (ends halfway to the last letter of KUSH). Measures real letter shapes.
 (function alignHero(){
   const h1 = document.querySelector('.hero h1'), role = document.getElementById('heroRole');
   if (!h1 || !role) return;
@@ -659,7 +659,7 @@ form.addEventListener('input', () => { if (msg.classList.contains('ok')) { msg.t
     const rt = role.textContent.trim().toUpperCase(), ls = parseFloat(getComputedStyle(role).letterSpacing) || 0;
     const f = ink(role, rt[0]), l = ink(role, rt[rt.length - 1]);
     const w20 = role.scrollWidth - ls - (l.adv - l.right) - f.left;
-    const size = Math.max(10, 20 * (kushInkRight - edge) / w20);
+    const size = Math.max(9, 0.5 * 20 * (kushInkRight - edge) / w20); // role line = half the width of the name
     role.style.fontSize = size + 'px';
     ml(role, -f.left * size / 20);
   };
