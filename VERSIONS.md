@@ -29,3 +29,10 @@ Dots in the role line (DJ · Producer · Sound designer), sized to end where KUS
 hero paragraph; torn paper strip (inline SVG `.tear`) at the top of the hero; "Also plays" removed
 from Booking; booking form now sends directly through FormSubmit (formsubmit.co) to rudrakush09@gmail.com
 and shows a success message, then clears.
+
+### Press kit test, round 3 (20 Dec 2026, not final)
+
+Hero: R, K, the role line, the paragraph and the buttons share one left edge (measured from the real
+letter shapes), and the role line ends exactly where the H of KUSH ends. Torn paper strip is now an
+image (tear.png, made by tools/make_tear.py) with paper grain, a fibrous white torn edge and a soft shadow.
+Booking: "Or email" line removed.
