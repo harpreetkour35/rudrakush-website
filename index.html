@@ -37,8 +37,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 /* scroll reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-h2{transition:text-shadow .3s}
-section:hover h2{text-shadow:0 0 28px rgba(255,42,42,.35)}
+
 a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .head p{margin:0;color:var(--dim)}
@@ -54,8 +53,9 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,se
 nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
 nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:68px}
-.logo{font-family:var(--head);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:1px;justify-self:start;transition:letter-spacing .35s,color .25s}
-.logo:hover{letter-spacing:3px;color:var(--red)}
+.logo{display:inline-block;font-family:var(--head);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:1px;justify-self:start;transition:letter-spacing .35s,color .25s}
+.logo:hover{letter-spacing:3px;color:var(--red);animation:nudge .5s ease}
+@keyframes nudge{0%{transform:translateX(0)}30%{transform:translateX(3px) skewX(-6deg)}60%{transform:translateX(-2px) skewX(3deg)}100%{transform:none}}
 .links{display:flex;justify-content:center;gap:30px;overflow-x:auto;scrollbar-width:none}
 .links a{position:relative;color:var(--dim);text-decoration:none;font-weight:600;flex:none;padding:10px 0;font-size:15px;transition:color .25s}
 .links a::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:2px;background:var(--red);box-shadow:0 0 10px var(--red);transition:left .3s ease,right .3s ease}
@@ -78,10 +78,11 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 <!-- ============ HERO ============ -->
 <style>
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;padding:64px 0 64px;overflow:hidden;border:0}
+.hero .wrap > *{max-width:min(560px,100%)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;width:100%}
 .hero .kick{color:var(--red);font-weight:700;margin:0 0 12px}
-.hero h1{font-size:clamp(56px,10vw,118px);text-shadow:0 0 40px rgba(255,42,42,.55)}
+.hero h1{font-size:clamp(56px,10vw,118px);color:#fff;text-shadow:none}
 .hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
@@ -89,6 +90,11 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Dark red tint over the video so the name stays readable. Adjust the numbers to make it lighter or darker. */
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 55%,#050505 100%),linear-gradient(90deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.45) 45%,rgba(5,5,5,.12) 100%)}
+/* Computers: video sits on the right two-thirds so he appears to the right of the text */
+@media(min-width:901px){
+  .hero .bgm{left:auto;right:0;width:68%}
+  .shade{background:linear-gradient(180deg,rgba(5,5,5,0) 60%,#050505 100%),linear-gradient(90deg,#050505 0%,#050505 32%,rgba(5,5,5,.55) 46%,rgba(5,5,5,.1) 70%,rgba(5,5,5,0) 100%)}
+}
 @media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(5,5,5,.15) 0%,rgba(5,5,5,.35) 35%,rgba(5,5,5,.8) 70%,#050505 100%)}}
 </style>
 <header class="hero" id="top">
@@ -120,31 +126,33 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 
 <!-- ============ RELEASES ============ -->
 <style>
-.rels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.rel{display:flex;gap:16px;align-items:center;padding:14px}
-.art{width:110px;height:110px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}
-.art img{width:100%;height:100%;object-fit:cover}
-.song{color:var(--ink);text-decoration:none}.song:hover{color:var(--red);text-decoration:underline}
-a.rel{text-decoration:none;color:var(--ink);transition:border-color .2s,background .2s}
-a.rel:hover{border-color:var(--red);background:#1c0808}
-.art{display:block;transition:transform .2s}a.rel:hover .art{transform:scale(1.04)}
-.rtxt{flex:1;display:flex;flex-direction:column}.rel .tag{display:block}
-.listen{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #4a1a1a;display:grid;place-items:center;color:var(--dim);transition:all .2s}
-.listen svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on)}
-.rel h3{font-family:inherit;text-transform:none;font-weight:800;font-size:19px;line-height:1.25}
-.moreRow{margin-top:20px;text-align:center}
-.rels .rel.feature{grid-column:1/-1;padding:20px;gap:28px;background:linear-gradient(90deg,#1c0606,var(--card))}
-.rel.feature .art{width:min(220px,38vw);height:min(220px,38vw);box-shadow:0 18px 50px rgba(255,42,42,.25)}
-.rel.feature h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(36px,6vw,64px);line-height:.95;margin:4px 0 6px}
-.rel.feature .listen{width:56px;height:56px;background:var(--red);border-color:var(--red);color:var(--on)}
-@media(max-width:560px){.rels .rel.feature{flex-direction:column;align-items:flex-start;gap:16px}.rel.feature .art{width:100%;height:auto;aspect-ratio:1}.rel.feature .listen{display:none}}
-.rels .rel.extra{display:none}.rels.all .rel.extra{display:flex}
-.rel .what{color:var(--dim);font-size:14px;margin-bottom:6px}
+/* Releases: artwork gallery. Hover shows a play button; each tile opens the song page */
+.rels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.rels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.tile{display:block;text-decoration:none;color:var(--ink)}
+.tart{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease,box-shadow .35s ease}
+.tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .35s}
+.tart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.65));opacity:0;transition:opacity .35s}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,42,42,.6);opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.play svg{width:24px;height:24px;margin-left:3px;fill:currentColor}
+.tile:hover .tart,.tile:focus-visible .tart{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 0 1px var(--red),0 12px 40px rgba(255,42,42,.25)}
+.tile:hover .tart img{transform:scale(1.07);filter:brightness(.75)}
+.tile:hover .tart::after{opacity:1}
+.tile:hover .play,.tile:focus-visible .play{opacity:1;transform:scale(1);animation:pulse 1.6s ease-out .3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,42,42,.55)}100%{box-shadow:0 0 0 18px rgba(255,42,42,0)}}
+.badge2{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:var(--on);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:3px}
+.tcap{display:block;padding:12px 2px 0}
+.tcap b{display:block;font-size:17px;font-weight:800;line-height:1.25;transition:color .25s}
+.tile:hover .tcap b{color:var(--red)}
+.tcap small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+@media(hover:none){.play{opacity:1;transform:scale(.7);left:auto;top:auto;right:8px;bottom:8px;margin:0}}
+.moreRow{margin-top:24px;text-align:center}
+.rels .tile.extra{display:none}.rels.all .tile.extra{display:block}
 </style>
 <section id="releases">
   <div class="wrap">
-    <div class="head"><h2>Music</h2><p>Out now on all platforms.</p></div>
+    <div class="head"><h2>Latest releases</h2><p>Tap a cover to listen on any platform.</p></div>
     <div class="rels" id="relList"></div>
     <div class="moreRow"><button class="btn" type="button" id="relMore" hidden></button></div>
   </div>
@@ -475,16 +483,16 @@ lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
 // Releases: each card opens that song's own page (releases/<slug>/)
 const RELEASES = window.RELEASES || [];
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const SHOW_FIRST = 4; // newest one large, then 3 more before "Show all"
+const SHOW_FIRST = 8; // how many releases show before "Show all"
+const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
 $('relList').innerHTML = RELEASES.map((r, i) => `
-  <a class="card rel${i === 0 ? ' feature' : ''}${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/">
-    <span class="art">${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}</span>
-    <span class="rtxt">
-      <span class="tag">${esc(r.label)}</span>
-      <h3>${esc(r.title)}</h3>
-      <span class="what">${esc([r.type, r.genre].filter(Boolean).join(' · '))}</span>
+  <a class="tile${i >= SHOW_FIRST ? ' extra' : ''}" href="releases/${encodeURIComponent(r.slug)}/" aria-label="${esc(r.title)}: listen">
+    <span class="tart">
+      ${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.title)} cover" loading="lazy" onerror="this.remove()">` : ''}
+      ${i === 0 ? '<span class="badge2">NEW</span>' : ''}
+      <span class="play">${playIcon}</span>
     </span>
-    <span class="listen" aria-hidden="true">${arrow}</span>
+    <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
 if (RELEASES[0]) $('heroListen').href = `releases/${encodeURIComponent(RELEASES[0].slug)}/`;
 if (RELEASES.length > SHOW_FIRST) {
