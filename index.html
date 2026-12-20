@@ -145,14 +145,29 @@ nav.scrolled{background:#0f0e0cf5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 <!-- ============ RELEASES ============ -->
 <style>
 /* Releases: artwork gallery. Hover shows a play button; each tile opens the song page */
-.rels{overflow:hidden;padding:12px 0 6px;margin:-12px 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.rtrack{display:flex;width:max-content;animation:relslide var(--dur,60s) linear infinite}
-.rels:hover .rtrack,.rels:focus-within .rtrack,.rels.hold .rtrack{animation-play-state:paused}
-.rset{display:flex;gap:22px;padding-right:22px}
-.rset .tile{width:260px;flex:none}
-@keyframes relslide{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
-@media(max-width:600px){.rset{gap:14px;padding-right:14px}.rset .tile{width:180px}}
-@media (prefers-reduced-motion:reduce){.rels{overflow-x:auto}.rtrack{animation:none}}
+.rels{position:relative}
+/* the strip: swipe, scroll sideways, drag with the mouse, or use the arrows */
+.rscroll{--fl:0px;--fr:60px;display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px 0 26px;margin:-14px 0 -20px;cursor:grab;outline:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+.rscroll::-webkit-scrollbar{display:none}
+.rscroll.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.rscroll.drag .tile{pointer-events:none}
+.rscroll .tile{width:260px;flex:none;scroll-snap-align:start}
+.rscroll:focus-visible{box-shadow:inset 0 0 0 2px var(--red);border-radius:6px}
+@media(max-width:600px){.rscroll{gap:14px}.rscroll .tile{width:180px}}
+@media (prefers-reduced-motion:reduce){.rscroll{scroll-behavior:auto}}
+/* controls under the strip: progress bar + arrows */
+.rctl{display:flex;align-items:center;gap:18px;margin-top:26px}
+.rbar{position:relative;flex:1;height:22px;cursor:pointer}
+.rbar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line);border-radius:2px}
+.rthumb{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--red);box-shadow:0 0 12px rgba(179,18,31,.7);transition:left .12s linear}
+.rcount{color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.12em;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.rarr{width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid var(--red);background:transparent;color:var(--red);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,opacity .25s,transform .2s}
+.rarr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rarr:hover:not(:disabled),.rarr:focus-visible{background:var(--red);color:var(--on)}
+.rarr:active:not(:disabled){transform:scale(.92)}
+.rarr:disabled{opacity:.25;cursor:default}
+.rarr.prev svg{transform:rotate(180deg)}
+@media(max-width:600px){.rarr{width:42px;height:42px}.rcount{display:none}}
 .tile{display:block;text-decoration:none;color:var(--ink)}
 .tart{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e0453b,#b3121f 40%,#120605 78%);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease,box-shadow .35s ease}
 .tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .35s}
@@ -529,28 +544,75 @@ const relTiles = (copy) => RELEASES.map((r, i) => `
     </span>
     <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.recordLabel, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
-// Releases slide slowly right to left, forever. Speed in pixels per second:
-const REL_SPEED = 75;
+// Releases carousel: visitors slide it themselves (swipe, trackpad, mouse drag, arrows, keyboard)
 function buildRels() {
   const list = $('relList');
   if (!RELEASES.length) { list.innerHTML = ''; return; }
-  list.innerHTML = `<div class="rtrack"><div class="rset">${relTiles(false)}</div></div>`;
-  const track = list.firstChild, set = track.firstChild;
-  const w = set.getBoundingClientRect().width;
-  // repeat the set so the strip always fills the screen
-  let html = set.outerHTML;
-  const copies = Math.max(1, Math.ceil(list.clientWidth / w)) + 1;
-  for (let k = 0; k < copies; k++) html += `<div class="rset" aria-hidden="true">${relTiles(true)}</div>`;
-  track.innerHTML = html;
-  track.style.setProperty('--shift', w + 'px');
-  track.style.setProperty('--dur', (w / REL_SPEED) + 's');
+  list.innerHTML = `
+    <div class="rscroll" id="relScroll" tabindex="0" role="region" aria-label="Latest releases. Use the arrow keys to slide.">${relTiles(false)}</div>
+    <div class="rctl">
+      <div class="rbar" id="relBar" aria-hidden="true"><span class="rthumb" id="relThumb"></span></div>
+      <span class="rcount" id="relCount"></span>
+      <button class="rarr prev" id="relPrev" type="button" aria-label="Previous releases">${arrow}</button>
+      <button class="rarr next" id="relNext" type="button" aria-label="Next releases">${arrow}</button>
+    </div>`;
+  const sc = $('relScroll'), thumb = $('relThumb'), bar = $('relBar'), prev = $('relPrev'), next = $('relNext'), count = $('relCount');
+  const tiles = [...sc.querySelectorAll('.tile')];
+  const stepW = () => tiles.length > 1 ? tiles[1].offsetLeft - tiles[0].offsetLeft : sc.clientWidth;
+  const perView = () => Math.max(1, Math.floor((sc.clientWidth + 4) / stepW()));
+  const maxSL = () => Math.max(0, sc.scrollWidth - sc.clientWidth);
+  function update() {
+    const max = maxSL(), sl = sc.scrollLeft;
+    const frac = sc.scrollWidth ? sc.clientWidth / sc.scrollWidth : 1;
+    const w = Math.max(8, frac * 100);
+    thumb.style.width = w + '%';
+    thumb.style.left = (max ? sl / max : 0) * (100 - w) + '%';
+    prev.disabled = sl <= 2; next.disabled = sl >= max - 2;
+    sc.style.setProperty('--fl', sl > 2 ? '60px' : '0px');
+    sc.style.setProperty('--fr', sl < max - 2 ? '60px' : '0px');
+    const first = Math.min(tiles.length, Math.round(sl / stepW()) + 1);
+    const last = Math.min(tiles.length, first + perView() - 1);
+    count.textContent = `${String(first).padStart(2, '0')}–${String(last).padStart(2, '0')} / ${String(tiles.length).padStart(2, '0')}`;
+    $('relList').parentElement.querySelector('.rctl').style.display = max ? '' : 'none';
+  }
+  const go = dir => sc.scrollBy({ left: dir * perView() * stepW() });
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  sc.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  sc.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); sc.scrollBy({ left: stepW() }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); sc.scrollBy({ left: -stepW() }); }
+  });
+  // click anywhere on the bar to jump there
+  bar.addEventListener('click', e => {
+    const r = bar.getBoundingClientRect();
+    sc.scrollTo({ left: (e.clientX - r.left) / r.width * maxSL() });
+  });
+  // drag with the mouse (phones and trackpads already swipe natively)
+  let down = false, moved = false, x0 = 0, sl0 = 0;
+  sc.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; moved = false; x0 = e.clientX; sl0 = sc.scrollLeft;
+  });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) { moved = true; sc.classList.add('drag'); }
+    if (moved) sc.scrollLeft = sl0 - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return; down = false;
+    if (!moved) return;
+    const target = Math.round(sc.scrollLeft / stepW()) * stepW();
+    sc.classList.remove('drag');
+    sc.scrollTo({ left: Math.min(target, maxSL()) });
+  });
+  // a drag should not count as a click on a song
+  sc.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sc.addEventListener('dragstart', e => e.preventDefault());
+  addEventListener('resize', update);
+  update();
 }
 buildRels();
-let relW = innerWidth;
-addEventListener('resize', () => { if (Math.abs(innerWidth - relW) > 40) { relW = innerWidth; buildRels(); } });
-// on phones: pause while a finger is on it
-$('relList').addEventListener('touchstart', () => $('relList').classList.add('hold'), { passive: true });
-addEventListener('touchend', () => $('relList').classList.remove('hold'), { passive: true });
 if (RELEASES[0]) {
   const r0 = RELEASES[0];
   $('heroListen').href = `releases/${encodeURIComponent(r0.slug)}/`;
