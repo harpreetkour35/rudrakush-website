@@ -145,7 +145,7 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .rels:hover .rtrack,.rels:focus-within .rtrack,.rels.hold .rtrack{animation-play-state:paused}
 .rset{display:flex;gap:22px;padding-right:22px}
 .rset .tile{width:260px;flex:none}
-@keyframes relslide{from{transform:translateX(calc(-1 * var(--shift,0px)))}to{transform:translateX(0)}}
+@keyframes relslide{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
 @media(max-width:600px){.rset{gap:14px;padding-right:14px}.rset .tile{width:180px}}
 @media (prefers-reduced-motion:reduce){.rels{overflow-x:auto}.rtrack{animation:none}}
 .tile{display:block;text-decoration:none;color:var(--ink)}
@@ -510,7 +510,7 @@ const relTiles = (copy) => RELEASES.map((r, i) => `
     </span>
     <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
-// Releases slide slowly left to right, forever. Speed in pixels per second:
+// Releases slide slowly right to left, forever. Speed in pixels per second:
 const REL_SPEED = 30;
 function buildRels() {
   const list = $('relList');
