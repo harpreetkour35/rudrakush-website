@@ -157,6 +157,10 @@ a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on
 .bio p{color:var(--dim);font-size:18px;margin:0 0 16px}
 .bio p:first-of-type{color:var(--ink);font-size:21px;line-height:1.5}
 .bio p strong{color:var(--red);font-weight:700}
+.labels{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.ltitle{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.labels ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px}
+.labels li{font-size:14px;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:var(--ink)}
 @media(max-width:760px){.about{grid-template-columns:1fr;gap:28px}.pic{max-width:420px}.bio p{font-size:17px}.bio p:first-of-type{font-size:19px}}
 </style>
 <section id="about">
@@ -165,7 +169,8 @@ a.rel:hover .listen{background:var(--red);border-color:var(--red);color:var(--on
     <div class="bio">
       <h2>About</h2>
       <p><strong>Rudra Kush</strong> is a Toronto-based producer and DJ known for melancholic melodies and emotionally driven melodic techno and progressive house.</p>
-      <p>Inspired by the underground rave scene, his music blends emotive melodies, pulsing rhythms and deep atmospheric textures, heard on releases like <em>Apocalyptic</em>, <em>Obsidian</em> and <em>Arrival</em>. Beyond the studio, he shares his process with producers through YouTube tutorials and Ableton project templates, and has worked with brands including The Producers School, SoundPhat, Audimee and Sekora Music.</p>
+      <p>Inspired by the underground rave scene, his music blends emotive melodies, pulsing rhythms and deep atmospheric textures, heard on releases like <em>Apocalyptic</em>, <em>Obsidian</em> and <em>Arrival</em> and on labels including Addictive Sounds, Déjà Vu Culture, Infinite Resistance and Progressive Vibes Music. Beyond the studio, he shares his process with producers through YouTube tutorials and Ableton project templates, and has worked with brands including The Producers School, SoundPhat, Audimee and Sekora Music.</p>
+      <div class="labels"><span class="ltitle">Released on</span><ul id="labelList"></ul></div>
     </div>
   </div>
 </section>
@@ -252,6 +257,11 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
 <style>
 .book{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
 .book p{color:var(--dim)}
+.ainfo{margin:22px 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.ainfo div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ainfo dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);padding-top:3px}
+.ainfo dd{margin:0;color:var(--ink)}
+@media(max-width:420px){.ainfo div{grid-template-columns:1fr;gap:2px}}
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .full{grid-column:1/-1}
@@ -265,7 +275,8 @@ textarea{min-height:130px;resize:vertical}
   <div class="wrap book">
     <div>
       <h2>Booking</h2>
-      <p>DJ sets, events, brand deals and collaborations. Send the details and you'll hear back soon.</p>
+      <p>For DJ bookings, brand deals and collaborations, send the details and you'll hear back soon.</p>
+      <dl class="ainfo" id="artistInfo"></dl>
       <p>Or email: <a id="mail" href="#"></a></p>
     </div>
     <form id="bookForm">
@@ -327,6 +338,17 @@ const PACKS = [
   { name: 'Melodic Techno Template (Afterlife style)', info: 'Ableton Live 12 · 2024',                             price: 'CA$14.99', tag: '',    cover: 'Afterlife\nStyle',     image: 'covers/melodic-afterlife.jpg', buy: 'https://rudrakush.gumroad.com/l/dtnzlj' },
 ];
 const STORE_URL = 'https://rudrakush.gumroad.com/';
+
+// LABELS he has released on (shown under the bio)
+const LABELS = ['Addictive Sounds', 'Déjà Vu Culture', 'Infinite Resistance', 'Progressive Vibes Music'];
+
+// ARTIST INFO for promoters (shown in the Booking section)
+const ARTIST_INFO = [
+  ['Available for', 'DJ sets for clubs, events and afterhours · opening or closing sets'],
+  ['Main genres', 'Melodic techno, progressive house'],
+  ['Also plays', 'Deep house, techno, tech house, deep tech'],
+  ['Set length', '60–90 minutes or more, flexible to the event'],
+];
 
 // GALLERY photos: put image files in the gallery folder, add a line per photo
 const GALLERY = [
@@ -409,6 +431,10 @@ $('packList').innerHTML = PACKS.map((p, i) => `
       <div class="row"><span class="price">${esc(p.price)}</span><a class="btn solid" href="${esc(p.buy)}" target="_blank" rel="noopener">Buy</a></div>
     </div>
   </article>`).join('');
+
+// Labels and artist info
+$('labelList').innerHTML = LABELS.map(l => `<li>${esc(l)}</li>`).join('');
+$('artistInfo').innerHTML = ARTIST_INFO.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
 
 // Gallery with full-size view
 $('galList').innerHTML = GALLERY.map((g, i) => `<button class="shot" type="button" data-i="${i}" aria-label="View photo: ${esc(g.alt)}"><img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"></button>`).join('');
