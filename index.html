@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Red Rave theme. Change colours here. */
-:root{color-scheme:dark;--bg:#050505;--card:#120606;--line:#2a0d0d;--ink:#f5f0f0;--dim:#b9a3a3;--red:#ff2a2a;--orange:#ff7a1a;--on:#0a0000;--head:'Anton',Impact,'Arial Narrow',sans-serif}
+:root{color-scheme:dark;--bg:#070707;--card:#101010;--line:#1e1e1e;--ink:#f5f5f5;--dim:#a9a9a9;--red:#c2f65c;--orange:#e4ffa8;--on:#070707;--head:'Anton',Impact,'Arial Narrow',sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
@@ -21,18 +21,18 @@ h2{font-size:clamp(40px,7vw,64px)}
 a{color:var(--red)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 section{padding:72px 0;border-top:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:800;text-decoration:none;border:1.5px solid var(--red);color:var(--red);background:transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px!important;text-decoration:none;border:1.5px solid var(--red);color:var(--red);background:transparent;cursor:pointer;font-size:16px;font-family:inherit}
 .btn.solid{background:var(--red);color:var(--on)}
 .btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,background .25s,border-color .25s,color .25s}
 .btn::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease}
-.btn:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 10px 26px rgba(255,42,42,.35)}
+.btn:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 10px 26px rgba(194,246,92,.35)}
 .btn:hover::before{left:130%}
 .btn:active{transform:translateY(0)}
 .btn.solid:hover{background:var(--orange)}
-.btn:not(.solid):hover{background:rgba(255,42,42,.1)}
+.btn:not(.solid):hover{background:rgba(194,246,92,.1)}
 /* cards lift and glow on hover */
 .card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
-.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,42,42,.25),0 10px 40px rgba(255,42,42,.18)}
+.card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(194,246,92,.25),0 10px 40px rgba(194,246,92,.18)}
 .vid .frame{overflow:hidden}
 /* scroll reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
@@ -50,14 +50,15 @@ a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,se
 
 <!-- ============ NAV ============ -->
 <style>
-nav{position:sticky;top:0;z-index:10;background:#050505e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
-nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+nav{position:sticky;top:0;z-index:10;background:#070707e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .3s,box-shadow .3s}
+nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:68px}
 .logo{display:inline-block;font-family:var(--head);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:1px;justify-self:start;transition:letter-spacing .35s,color .25s}
 .logo:hover{letter-spacing:3px;color:var(--red);animation:nudge .5s ease}
 @keyframes nudge{0%{transform:translateX(0)}30%{transform:translateX(3px) skewX(-6deg)}60%{transform:translateX(-2px) skewX(3deg)}100%{transform:none}}
 .links{display:flex;justify-content:center;gap:30px;overflow-x:auto;scrollbar-width:none}
-.links a{position:relative;color:var(--dim);text-decoration:none;font-weight:600;flex:none;padding:10px 0;font-size:15px;transition:color .25s}
+.links a{position:relative;color:var(--ink);text-decoration:none;font-weight:500;flex:none;padding:10px 0;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:color .25s}
+.links a:hover,.links a.on{color:var(--red)!important}
 .links a::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:2px;background:var(--red);box-shadow:0 0 10px var(--red);transition:left .3s ease,right .3s ease}
 .links a:hover,.links a.on{color:var(--ink)}
 .links a:hover::after,.links a.on::after{left:0;right:0}
@@ -77,36 +78,52 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 
 <!-- ============ HERO ============ -->
 <style>
-.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;padding:64px 0 64px;overflow:hidden;border:0}
+.hero{position:relative;min-height:min(92vh,860px);display:grid;align-items:center;padding:72px 0 64px;overflow:hidden;border:0}
 .hero .wrap > *{max-width:min(560px,100%)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;width:100%}
 .hero .kick{color:var(--red);font-weight:700;margin:0 0 12px}
-.hero h1{font-size:clamp(56px,10vw,118px);color:#fff;text-shadow:none}
+.hero h1{font-size:clamp(64px,10.5vw,170px);line-height:.86;color:var(--ink);text-shadow:none;display:flex;flex-direction:column;align-items:flex-start;letter-spacing:-.01em}
+.hero h1 .hl{background:var(--red);color:var(--on);padding:.02em .12em 0 .06em;margin-top:.04em;margin-left:-.06em}
+.hero .wrap > *{max-width:min(620px,100%)}
+.hero .lede{font-size:clamp(17px,1.6vw,21px)!important;color:var(--ink)!important;line-height:1.55;margin:26px 0 30px!important}
+.hero mark{background:var(--red);color:var(--on);padding:0 .25em;font-weight:600}
+.now{display:inline-flex;align-items:center;gap:0;text-decoration:none;color:var(--ink);margin-bottom:28px}
+.ncov{position:relative;z-index:1;width:76px;height:76px;flex:none;border-radius:50%;border:3px solid var(--red);overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#e4ffa8,#c2f65c 40%,#0e1404 78%);transition:transform .4s}
+.ncov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:spin 12s linear infinite}
+.ncov svg{position:relative;width:22px;height:22px;fill:#fff;margin-left:3px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ntxt{display:flex;align-items:baseline;gap:12px;margin-left:-14px;padding:14px 22px 14px 30px;border:1.5px solid var(--ink);border-left:0;font-weight:800;transition:border-color .3s,background .3s}
+.ntxt small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.now:hover .ncov{transform:scale(1.08) rotate(-8deg)}
+.now:hover .ntxt{border-color:var(--red);background:rgba(194,246,92,.08)}
+.tags{display:flex;flex-wrap:wrap;gap:10px 44px}
+@media(max-width:560px){.ntxt{flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px 12px 28px}}
+.tags span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:500}
 .hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
 @keyframes flicker{from{opacity:.55}to{opacity:1}}
 .bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* Dark red tint over the video so the name stays readable. Adjust the numbers to make it lighter or darker. */
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 55%,#050505 100%),linear-gradient(90deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.45) 45%,rgba(5,5,5,.12) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,0) 55%,#070707 100%),linear-gradient(90deg,rgba(7,7,7,.78) 0%,rgba(7,7,7,.45) 45%,rgba(7,7,7,.12) 100%)}
 /* Computers: video sits on the right two-thirds so he appears to the right of the text */
 @media(min-width:901px){
   .hero .bgm{left:auto;right:0;width:68%}
-  .shade{background:linear-gradient(180deg,rgba(5,5,5,0) 60%,#050505 100%),linear-gradient(90deg,#050505 0%,#050505 32%,rgba(5,5,5,.55) 46%,rgba(5,5,5,.1) 70%,rgba(5,5,5,0) 100%)}
+  .shade{background:linear-gradient(180deg,rgba(7,7,7,0) 60%,#070707 100%),linear-gradient(90deg,#070707 0%,#070707 32%,rgba(7,7,7,.55) 46%,rgba(7,7,7,.1) 70%,rgba(7,7,7,0) 100%)}
 }
-@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(5,5,5,.15) 0%,rgba(5,5,5,.35) 35%,rgba(5,5,5,.8) 70%,#050505 100%)}}
+@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(7,7,7,.15) 0%,rgba(7,7,7,.35) 35%,rgba(7,7,7,.8) 70%,#070707 100%)}}
 </style>
 <header class="hero" id="top">
   <!-- Stage-light art. Later you can swap this for a full-screen photo of him. -->
   <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#050505" stop-opacity="0"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>
-    <rect width="1200" height="800" fill="#050505"/>
-    <polygon class="beam" points="0,0 260,0 1200,800 900,800" fill="#ff2a2a" opacity=".3"/>
-    <polygon class="beam b" points="1200,0 940,0 0,800 300,800" fill="#ff2a2a" opacity=".2"/>
-    <polygon class="beam" points="560,0 640,0 760,800 440,800" fill="#ff7a1a" opacity=".14"/>
-    <circle cx="600" cy="40" r="150" fill="#ff2a2a" opacity=".35"/>
-    <g stroke="#ff2a2a" opacity=".22"><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="400" x2="1200" y2="400"/></g>
+    <defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#070707" stop-opacity="0"/><stop offset="1" stop-color="#070707"/></linearGradient></defs>
+    <rect width="1200" height="800" fill="#070707"/>
+    <polygon class="beam" points="0,0 260,0 1200,800 900,800" fill="#c2f65c" opacity=".3"/>
+    <polygon class="beam b" points="1200,0 940,0 0,800 300,800" fill="#c2f65c" opacity=".2"/>
+    <polygon class="beam" points="560,0 640,0 760,800 440,800" fill="#e4ffa8" opacity=".14"/>
+    <circle cx="600" cy="40" r="150" fill="#c2f65c" opacity=".35"/>
+    <g stroke="#c2f65c" opacity=".22"><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="400" x2="1200" y2="400"/></g>
     <rect width="1200" height="800" fill="url(#fd)"/>
   </svg>
   <!-- Background video or GIF: set HERO_MEDIA in the script at the bottom -->
@@ -114,13 +131,13 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   <img id="heroGif" class="bgm" alt="" hidden>
   <div class="shade" id="heroShade" hidden></div>
   <div class="wrap">
-    <p class="kick">Producer · DJ · Toronto</p>
-    <h1>Rudra<br>Kush</h1>
-    <p class="lede">Melancholic melodies and emotionally driven melodic techno and progressive house.</p>
-    <div class="cta">
-      <a class="btn solid" id="heroListen" href="#releases">Listen to the new release</a>
-      <a class="btn" href="#book">Book Rudra</a>
-    </div>
+    <h1><span>Rudra</span><span class="hl">Kush.</span></h1>
+    <p class="lede">Toronto-based producer and DJ. Melancholic melodies and emotionally driven <mark>melodic techno</mark> and <mark>progressive house</mark>, inspired by the underground rave scene.</p>
+    <a class="now" id="heroListen" href="#releases">
+      <span class="ncov"><img id="nowImg" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+      <span class="ntxt"><b id="nowTitle">Latest release</b><small>Out now</small></span>
+    </a>
+    <div class="tags"><span>Producer</span><span>DJ</span><span>Toronto</span></div>
   </div>
 </header>
 
@@ -131,16 +148,16 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 @media(max-width:900px){.rels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.rels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .tile{display:block;text-decoration:none;color:var(--ink)}
-.tart{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease,box-shadow .35s ease}
+.tart{position:relative;display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e4ffa8,#c2f65c 40%,#0e1404 78%);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s ease,box-shadow .35s ease}
 .tart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .35s}
 .tart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.65));opacity:0;transition:opacity .35s}
-.play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,42,42,.6);opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(194,246,92,.6);opacity:0;transform:scale(.6);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
 .play svg{width:24px;height:24px;margin-left:3px;fill:currentColor}
-.tile:hover .tart,.tile:focus-visible .tart{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 0 1px var(--red),0 12px 40px rgba(255,42,42,.25)}
+.tile:hover .tart,.tile:focus-visible .tart{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.6),0 0 0 1px var(--red),0 12px 40px rgba(194,246,92,.25)}
 .tile:hover .tart img{transform:scale(1.07);filter:brightness(.75)}
 .tile:hover .tart::after{opacity:1}
 .tile:hover .play,.tile:focus-visible .play{opacity:1;transform:scale(1);animation:pulse 1.6s ease-out .3s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,42,42,.55)}100%{box-shadow:0 0 0 18px rgba(255,42,42,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,246,92,.55)}100%{box-shadow:0 0 0 18px rgba(194,246,92,0)}}
 .badge2{position:absolute;top:10px;left:10px;z-index:2;background:var(--red);color:var(--on);font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:3px}
 .tcap{display:block;padding:12px 2px 0}
 .tcap b{display:block;font-size:17px;font-weight:800;line-height:1.25;transition:color .25s}
@@ -164,7 +181,7 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .sub h3{font-size:30px;color:var(--red)}
 .sub span{color:var(--dim);font-size:14px}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:36px}
-.frame{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#3a0606,#0a0000)}
+.frame{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,#1a240a,#070707)}
 .frame iframe{display:block;width:100%;height:100%;border:0}
 .yt{width:64px;height:44px;border-radius:10px;background:var(--red);display:grid;place-items:center}
 .vid h4{margin:0;padding:12px 16px 16px;font-size:16px;line-height:1.3}
@@ -211,13 +228,13 @@ nav.scrolled{background:#050505f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .shot{display:block;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--card);cursor:zoom-in}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.shot{transition:transform .3s,box-shadow .3s,border-color .3s}.shot:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px rgba(255,42,42,.18)}
+.shot{transition:transform .3s,box-shadow .3s,border-color .3s}.shot:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 18px 40px rgba(194,246,92,.18)}
 .shot:hover img{transform:scale(1.06)}
 .shot:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 dialog.lb{padding:0;border:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh}
 dialog.lb::backdrop{background:rgba(0,0,0,.88)}
 dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:auto;margin:0 auto;border-radius:4px}
-.lbx{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #4a1a1a;background:#050505;color:var(--ink);font:700 22px Inter,sans-serif;cursor:pointer}
+.lbx{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #34382a;background:#070707;color:var(--ink);font:700 22px Inter,sans-serif;cursor:pointer}
 .lbx:hover{border-color:var(--red);color:var(--red)}
 </style>
 <section id="gallery">
@@ -268,7 +285,8 @@ dialog.lb img{display:block;max-width:100%;max-height:88vh;width:auto;height:aut
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover b{position:relative;font-family:var(--head);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:.95;text-transform:uppercase;color:#fff;white-space:pre-line}
 .cover .badge{position:absolute;top:10px;left:10px;background:#000b;color:var(--orange);font-size:11px;font-weight:800;padding:3px 8px;border-radius:3px}
-.pack{display:flex;flex-direction:column}.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
+.pack{display:flex;flex-direction:column}.song{color:var(--ink);text-decoration:none;transition:color .25s}.song:hover{color:var(--red)}
+.pack .info{padding:12px 14px 14px;flex:1;display:flex;flex-direction:column}.pack .row{margin-top:auto;padding-top:10px}
 .pack h3{font-family:inherit;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
 .pack .what{color:var(--dim);font-size:14px}
 .pack .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
@@ -329,8 +347,8 @@ textarea{min-height:130px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:36px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 .social{display:flex;flex-wrap:wrap;gap:6px}
-.social a{color:var(--dim);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #4a1a1a;transition:color .25s,border-color .25s,transform .25s,box-shadow .25s}
-.social a:hover{color:var(--red);border-color:var(--red);transform:translateY(-3px) scale(1.08);box-shadow:0 0 18px rgba(255,42,42,.35)}
+.social a{color:var(--dim);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #34382a;transition:color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.social a:hover{color:var(--red);border-color:var(--red);transform:translateY(-3px) scale(1.08);box-shadow:0 0 18px rgba(194,246,92,.35)}
 .social a svg{transition:transform .35s}.social a:hover svg{transform:rotate(-8deg)}
 .social svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 footer small{color:var(--dim)}
@@ -429,7 +447,7 @@ const FORM_ENDPOINT = '';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
-const covers = ['linear-gradient(160deg,#ff2a2a,#3a0000)','linear-gradient(160deg,#ff7a1a,#3a0a00)','linear-gradient(200deg,#7a0000,#120000)','linear-gradient(160deg,#2a0606,#ff2a2a)'];
+const covers = ['linear-gradient(160deg,#c2f65c,#1a2608)','linear-gradient(160deg,#e4ffa8,#1e2a08)','linear-gradient(200deg,#3d5a12,#0a0f03)','linear-gradient(160deg,#141c08,#c2f65c)'];
 const play = fill => `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="${fill}"/></svg>`;
 
 // Hero background video / GIF
@@ -494,7 +512,12 @@ $('relList').innerHTML = RELEASES.map((r, i) => `
     </span>
     <span class="tcap"><b>${esc(r.title)}</b><small>${esc([r.type, r.genre, (r.date || '').split(', ')[1]].filter(Boolean).join(' · '))}</small></span>
   </a>`).join('');
-if (RELEASES[0]) $('heroListen').href = `releases/${encodeURIComponent(RELEASES[0].slug)}/`;
+if (RELEASES[0]) {
+  const r0 = RELEASES[0];
+  $('heroListen').href = `releases/${encodeURIComponent(r0.slug)}/`;
+  $('nowTitle').textContent = `Rudra Kush - ${r0.title}`;
+  if (r0.image) { const im = $('nowImg'); im.src = r0.image; im.hidden = false; im.onerror = () => im.remove(); }
+}
 if (RELEASES.length > SHOW_FIRST) {
   const mb = $('relMore'), list = $('relList');
   const label = () => mb.textContent = list.classList.contains('all') ? 'Show less' : `Show all releases (${RELEASES.length})`;
@@ -510,7 +533,7 @@ const vid = v => `
   <article class="card vid">
     <div class="frame">${v.id
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}" loading="lazy" allowfullscreen title="${esc(v.title || 'YouTube video')}"></iframe>`
-      : `<div class="yt">${play('#0a0000')}</div>`}</div>
+      : `<div class="yt">${play('#070707')}</div>`}</div>
     ${v.title ? `<h4>${esc(v.title)}</h4>` : ''}
   </article>`;
 $('setList').innerHTML = DJ_SETS.map(vid).join('');

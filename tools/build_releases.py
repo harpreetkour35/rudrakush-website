@@ -94,44 +94,44 @@ def page(r, others):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:dark;--bg:#050505;--card:#120606;--line:#2a0d0d;--ink:#f5f0f0;--dim:#b9a3a3;--red:#ff2a2a;--orange:#ff7a1a;--on:#0a0000;--head:'Anton',Impact,'Arial Narrow',sans-serif}}
+:root{{color-scheme:dark;--bg:#070707;--card:#101010;--line:#1e1e1e;--ink:#f5f5f5;--dim:#a9a9a9;--red:#c2f65c;--orange:#e4ffa8;--on:#070707;--head:'Anton',Impact,'Arial Narrow',sans-serif}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;overflow-x:clip}}
 a{{color:inherit}}
 a:focus-visible{{outline:2px solid var(--orange);outline-offset:3px}}
-.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 50% 0,#5a0000,transparent 60%),var(--bg)}}
+.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 50% 0,#22300c,transparent 60%),var(--bg)}}
 .bg img{{width:100%;height:100%;object-fit:cover;filter:blur(40px) saturate(1.3);opacity:.45;transform:scale(1.1)}}
-.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.35),rgba(5,5,5,.85) 60%,#050505)}}
+.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.35),rgba(7,7,7,.85) 60%,#070707)}}
 nav{{max-width:1100px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
 .logo{{font-family:var(--head);font-size:22px;letter-spacing:1px;text-decoration:none}}
 .back{{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}}
 .back:hover{{color:var(--red)}}
 .back svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}}
 main{{max-width:1100px;margin:0 auto;padding:24px 20px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}}
-.cover{{aspect-ratio:1;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%);box-shadow:0 30px 80px rgba(255,42,42,.25),0 10px 30px rgba(0,0,0,.6)}}
+.cover{{aspect-ratio:1;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e4ffa8,#c2f65c 40%,#0e1404 78%);box-shadow:0 30px 80px rgba(194,246,92,.25),0 10px 30px rgba(0,0,0,.6)}}
 .cover img{{width:100%;height:100%;object-fit:cover;display:block}}
 .tag{{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.04em}}
-h1{{margin:6px 0 4px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(52px,8vw,96px);line-height:.95;text-shadow:0 0 36px rgba(255,42,42,.45)}}
+h1{{margin:6px 0 4px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(52px,8vw,96px);line-height:.95;text-shadow:0 0 36px rgba(194,246,92,.45)}}
 .by{{font-weight:700;font-size:18px}}
 .meta{{color:var(--dim);margin:2px 0 26px}}
 .plats{{display:grid;gap:10px}}
-.plat{{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 12px 10px 16px;background:rgba(18,6,6,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;transition:border-color .2s,background .2s}}
-.plat:hover{{border-color:var(--red);background:rgba(40,8,8,.9)}}
+.plat{{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 12px 10px 16px;background:rgba(16,16,16,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;transition:border-color .2s,background .2s}}
+.plat:hover{{border-color:var(--red);background:rgba(28,34,18,.9)}}
 .ic{{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
 .pn{{flex:1;font-weight:700;display:flex;flex-direction:column;line-height:1.25}}
 .pn small{{color:var(--dim);font-weight:500;font-size:13px}}
 .go{{flex:none;min-width:86px;text-align:center;padding:9px 14px;border-radius:4px;background:var(--red);color:var(--on);font-weight:800;font-size:14px}}
-.go.soft{{background:transparent;border:1.5px solid #4a1a1a;color:var(--dim)}}
+.go.soft{{background:transparent;border:1.5px solid #34382a;color:var(--dim)}}
 .plat:hover .go.soft{{border-color:var(--red);color:var(--red)}}
 .share{{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--dim);font-size:14px}}
-.share button{{font:700 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1.5px solid #4a1a1a;border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}}
+.share button{{font:700 14px Inter,sans-serif;color:var(--ink);background:transparent;border:1.5px solid #34382a;border-radius:4px;min-height:44px;padding:0 16px;cursor:pointer}}
 .share button:hover{{border-color:var(--red);color:var(--red)}}
 .more{{max-width:1100px;margin:0 auto;padding:0 20px 56px}}
 .more h2{{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:30px;margin:0 0 14px}}
 .minis{{display:flex;gap:14px;flex-wrap:wrap}}
-.mini{{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:rgba(18,6,6,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}}
+.mini{{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;background:rgba(16,16,16,.82);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:700}}
 .mini:hover{{border-color:var(--red)}}
-.mart{{width:52px;height:52px;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#ff7a1a,#ff2a2a 40%,#1a0000 78%)}}
+.mart{{width:52px;height:52px;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e4ffa8,#c2f65c 40%,#0e1404 78%)}}
 .mart img{{width:100%;height:100%;object-fit:cover}}
 footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
 @media(max-width:800px){{main{{grid-template-columns:1fr;gap:28px;padding-top:8px}}.cover{{max-width:380px;width:100%;margin:0 auto}}.info{{text-align:center}}.plat{{text-align:left}}.share{{justify-content:center}}}}
