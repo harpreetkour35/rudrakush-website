@@ -94,53 +94,55 @@ def page(r, all_rel):
 <link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png?v=parrot">
 <link rel="icon" type="image/png" sizes="192x192" href="../../icons/icon-192.png?v=parrot">
 <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png?v=parrot">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#0f0e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:dark;--bg:#070707;--card:#101010;--line:#1e1e1e;--ink:#f5f5f5;--dim:#a9a9a9;--red:#50d95d;--orange:#9bf0a4;--on:#070707;--head:'Anton',Impact,'Arial Narrow',sans-serif}}
+@font-face{{font-family:'Unbounded';src:url('../../fonts/unbounded.woff2') format('woff2');font-weight:200 900;font-display:swap}}
+
+:root{{color-scheme:dark;--bg:#0f0e0c;--card:#171512;--line:#26221d;--ink:#f2eee6;--dim:#a59d92;--red:#b3121f;--orange:#e0453b;--on:#ffffff;--head:'Unbounded','Arial Black',sans-serif}}
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;overflow-x:clip}}
 a{{color:inherit}}
 a:focus-visible,button:focus-visible{{outline:2px solid var(--orange);outline-offset:3px}}
-.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 30% 0,#1d3a1c,transparent 60%),var(--bg)}}
+.bg{{position:fixed;inset:-40px;z-index:-1;background:radial-gradient(circle at 30% 0,#3a1610,transparent 60%),var(--bg)}}
 .bg img{{width:100%;height:100%;object-fit:cover;filter:blur(60px) saturate(1.3);opacity:.35;transform:scale(1.15)}}
-.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.3),rgba(7,7,7,.85) 65%,#070707)}}
+.bg::after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.3),rgba(15,14,12,.85) 65%,#0f0e0c)}}
 nav{{max-width:1240px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
 .logo{{font-family:var(--head);font-size:22px;letter-spacing:1px;text-decoration:none}}
 .back{{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase}}
 .back:hover{{color:var(--red)}}
 .back svg{{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg)}}
 main{{max-width:1240px;margin:0 auto;padding:16px 20px 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start}}
-.cover{{aspect-ratio:1;max-width:460px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);box-shadow:0 30px 80px rgba(80,217,93,.22),0 10px 30px rgba(0,0,0,.6)}}
+.cover{{aspect-ratio:1;max-width:460px;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e0453b,#b3121f 40%,#120605 78%);box-shadow:0 30px 80px rgba(179,18,31,.22),0 10px 30px rgba(0,0,0,.6)}}
 .cover img{{width:100%;height:100%;object-fit:cover;display:block}}
 .tag{{display:block;margin-top:26px;color:var(--red);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}}
-h1{{margin:6px 0 6px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(48px,6.5vw,88px);line-height:.95}}
+h1{{margin:6px 0 6px;font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(28px,6.4vw,64px);line-height:1.02;overflow-wrap:anywhere}}
 .meta{{color:var(--dim);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0}}
 .note{{color:var(--dim);font-size:15px;margin:4px 0 0}}
 .player{{margin:22px 0 0;max-width:560px;min-height:152px;border-radius:12px;overflow:hidden;background:var(--card)}}
 .player iframe{{display:block;width:100%;height:152px;border:0}}
 .plats{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}
-.pl{{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid #2a3a2c;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);background:rgba(16,16,16,.7);transition:border-color .2s,color .2s,transform .2s}}
+.pl{{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid #2e2723;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);background:rgba(16,16,16,.7);transition:border-color .2s,color .2s,transform .2s}}
 .pl:hover{{border-color:var(--red);color:var(--red);transform:translateY(-2px)}}
 .pl.soft{{color:var(--dim)}}
 .ic{{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
-.list h2{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,48px);line-height:1}}
-.list h2 small{{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.16em;color:var(--dim)}}
+.list h2{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:clamp(22px,3vw,34px);line-height:1}}
+.list h2 small{{font-family:Roboto,Inter,sans-serif;font-size:13px;letter-spacing:.16em;color:var(--dim)}}
 .its{{border-top:1px solid var(--line)}}
 .it{{position:relative;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,transform .3s cubic-bezier(.2,1.2,.4,1),box-shadow .3s}}
 .it::before{{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transition:transform .3s ease}}
-.it:hover,.it:focus-visible{{background:rgba(80,217,93,.14);transform:translateX(6px);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(80,217,93,.35)}}
+.it:hover,.it:focus-visible{{background:rgba(179,18,31,.14);transform:translateX(6px);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(179,18,31,.35)}}
 .it:hover::before,.it:focus-visible::before,.it.on::before{{transform:scaleY(1)}}
-.it.on{{background:rgba(80,217,93,.12)}}
-.th{{position:relative;width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);transition:box-shadow .3s}}
+.it.on{{background:rgba(179,18,31,.12)}}
+.th{{position:relative;width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#e0453b,#b3121f 40%,#120605 78%);transition:box-shadow .3s}}
 .th img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}}
 .th::after{{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23070707'/%3E%3C/svg%3E") 55% 50%/16px no-repeat;opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}}
-.it:hover .th,.it:focus-visible .th{{box-shadow:0 0 0 2px var(--red),0 6px 18px rgba(80,217,93,.3)}}
+.it:hover .th,.it:focus-visible .th{{box-shadow:0 0 0 2px var(--red),0 6px 18px rgba(179,18,31,.3)}}
 .it:hover .th img,.it:focus-visible .th img{{transform:scale(1.1);filter:brightness(.6)}}
 .it:hover .th::after,.it:focus-visible .th::after{{opacity:1;transform:scale(1);animation:pulse 1.6s ease-out .3s infinite}}
-@keyframes pulse{{0%{{box-shadow:0 0 0 0 rgba(80,217,93,.55)}}100%{{box-shadow:0 0 0 12px rgba(80,217,93,0)}}}}
+@keyframes pulse{{0%{{box-shadow:0 0 0 0 rgba(179,18,31,.55)}}100%{{box-shadow:0 0 0 12px rgba(179,18,31,0)}}}}
 .tx{{flex:1;display:flex;flex-direction:column;line-height:1.3}}
 .tx b{{font-size:17px;font-weight:700;transition:color .25s}}
 .it:hover .tx b,.it:focus-visible .tx b{{color:var(--red)}}

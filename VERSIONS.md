@@ -15,3 +15,10 @@ git checkout master
 git reset --hard v1.0-final
 git push --force origin master
 ```
+
+## Press kit test (20 Dec 2026, not final)
+
+Mood taken from the press kit PDF: warm charcoal background, rust-red glow, film grain,
+torn paper corner, wide heavy headings (Unbounded, self-hosted in fonts/), Roboto body text,
+deep red accent #b3121f, black-and-white hero video. The theme layer is the
+`<style id="presskit">` block at the end of index.html. To undo everything, restore version 1.0.
