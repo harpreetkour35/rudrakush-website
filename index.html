@@ -92,8 +92,10 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .hero .wrap > *{max-width:min(620px,100%)}
 .hero .lede{font-size:clamp(17px,1.6vw,21px)!important;color:var(--dim)!important;line-height:1.55;margin:26px 0 30px!important}
 .hero .cta{margin-bottom:30px}
-.tagline{margin:0 0 22px!important;font-size:13px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:14px}
-.tagline::before{content:"";width:34px;height:2px;background:var(--red);flex:none}
+.hero h1 .hl{background:var(--red);color:var(--on);padding:.04em .14em 0 .08em;margin-top:.06em;margin-left:-.08em}
+.hero .tagline2{text-wrap:balance;max-width:16em!important;font-family:var(--head);text-transform:uppercase;font-size:clamp(24px,2.6vw,38px)!important;line-height:1.05!important;letter-spacing:.02em;color:var(--ink)!important;margin:28px 0 32px!important}
+.tags{display:flex;flex-wrap:wrap;gap:10px 44px}
+.tags span{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:500}
 .hero .lede{max-width:520px;color:var(--dim);font-size:18px;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .beam{animation:flicker 5s ease-in-out infinite alternate}.beam.b{animation-duration:7s}
@@ -125,13 +127,13 @@ nav.scrolled{background:#070707f5;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   <img id="heroGif" class="bgm" alt="" hidden>
   <div class="shade" id="heroShade" hidden></div>
   <div class="wrap">
-    <p class="tagline">On an endless journey through sound</p>
-    <h1><span>Rudra</span><span>Kush</span></h1>
-    <p class="lede">Toronto-based producer and DJ. Melancholic melodies and emotionally driven melodic techno and progressive house, inspired by the underground rave scene.</p>
+    <h1><span>Rudra</span><span class="hl">Kush</span></h1>
+    <p class="lede tagline2">On an endless journey through sound</p>
     <div class="cta">
       <a class="btn solid" id="heroListen" href="#releases">Listen to the new release</a>
       <a class="btn" href="#book">Book Rudra</a>
     </div>
+    <div class="tags"><span>Producer</span><span>DJ</span><span>Toronto</span></div>
   </div>
 </header>
 
