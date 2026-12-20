@@ -126,28 +126,34 @@ h1{{margin:6px 0 6px;font-family:var(--head);font-weight:400;text-transform:uppe
 .pl:hover{{border-color:var(--red);color:var(--red);transform:translateY(-2px)}}
 .pl.soft{{color:var(--dim)}}
 .ic{{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
-.share{{margin-top:10px;display:flex;gap:10px;align-items:center;color:var(--dim);font-size:14px}}
-.share button{{font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:transparent;border:0;min-height:44px;padding:0;cursor:pointer}}
-.share button:hover{{color:var(--red)}}
 .list h2{{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,48px);line-height:1}}
 .list h2 small{{font-family:Inter,sans-serif;font-size:13px;letter-spacing:.16em;color:var(--dim)}}
 .its{{border-top:1px solid var(--line)}}
-.it{{display:flex;align-items:center;gap:16px;padding:12px 14px 12px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}}
-.it:hover{{background:rgba(80,217,93,.07)}}
+.it{{position:relative;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 10px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,transform .3s cubic-bezier(.2,1.2,.4,1),box-shadow .3s}}
+.it::before{{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transition:transform .3s ease}}
+.it:hover,.it:focus-visible{{background:rgba(80,217,93,.14);transform:translateX(6px);box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1px rgba(80,217,93,.35)}}
+.it:hover::before,.it:focus-visible::before,.it.on::before{{transform:scaleY(1)}}
 .it.on{{background:rgba(80,217,93,.12)}}
-.th{{width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%)}}
-.th img{{width:100%;height:100%;object-fit:cover;display:block}}
+.th{{position:relative;width:64px;height:64px;flex:none;border-radius:4px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#9bf0a4,#50d95d 40%,#0e1404 78%);transition:box-shadow .3s}}
+.th img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,filter .3s}}
+.th::after{{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23070707'/%3E%3C/svg%3E") 55% 50%/16px no-repeat;opacity:0;transform:scale(.5);transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}}
+.it:hover .th,.it:focus-visible .th{{box-shadow:0 0 0 2px var(--red),0 6px 18px rgba(80,217,93,.3)}}
+.it:hover .th img,.it:focus-visible .th img{{transform:scale(1.1);filter:brightness(.6)}}
+.it:hover .th::after,.it:focus-visible .th::after{{opacity:1;transform:scale(1);animation:pulse 1.6s ease-out .3s infinite}}
+@keyframes pulse{{0%{{box-shadow:0 0 0 0 rgba(80,217,93,.55)}}100%{{box-shadow:0 0 0 12px rgba(80,217,93,0)}}}}
 .tx{{flex:1;display:flex;flex-direction:column;line-height:1.3}}
-.tx b{{font-size:17px;font-weight:700}}
+.tx b{{font-size:17px;font-weight:700;transition:color .25s}}
+.it:hover .tx b,.it:focus-visible .tx b{{color:var(--red)}}
 .tx small{{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}}
 .pp{{flex:none;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}}
-.it:hover .go{{color:var(--red)}}
+.go{{display:inline-block;transition:color .25s,transform .25s}}
+.it:hover .go,.it:focus-visible .go{{color:var(--red);transform:translateX(-4px)}}
 .np{{display:none;color:var(--red)}}
 .it.on .np{{display:inline}}.it.on .go{{display:none}}
 footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
 @media(max-width:900px){{main{{grid-template-columns:1fr;gap:44px}}.cover{{max-width:420px}}}}
 @media(max-width:480px){{.pp{{display:none}}.th{{width:56px;height:56px}}}}
-@media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
+@media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}.it:hover,.it:focus-visible{{transform:none}}}}
 </style>
 </head>
 <body>
@@ -165,7 +171,6 @@ footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
     <p class="note" id="note"{'' if r.get('note') else ' hidden'}>{e(r.get('note'))}</p>
     <div class="player"><div id="sp"><iframe src="https://open.spotify.com/embed/{e(r['spotify'])}?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Play {title} on Spotify"></iframe></div></div>
     <div class="plats" id="plats">{plat_links(r)}</div>
-    <div class="share"><button type="button" id="copy">Copy link</button><span id="msg" role="status"></span></div>
   </div>
   <aside class="list">
     <h2>All releases <small>{len(all_rel)} releases</small></h2>
@@ -204,11 +209,6 @@ $('its').addEventListener('click', ev => {{
   if (innerWidth < 900) document.querySelector('.now').scrollIntoView({{ behavior: 'smooth' }});
 }});
 addEventListener('popstate', () => {{ const m = location.pathname.match(/releases[/]([^/]+)/); if (m) show(m[1], false); }});
-const msg = $('msg');
-$('copy').addEventListener('click', async () => {{
-  try {{ await navigator.clipboard.writeText(location.href); msg.textContent = 'Link copied'; }}
-  catch {{ msg.textContent = location.href; }}
-}});
 }}
 </script>
 </body>
