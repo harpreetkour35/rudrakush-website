@@ -161,8 +161,8 @@ footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
 <body>
 <div class="bg" aria-hidden="true"><img id="bgImg" src="{img}" alt="" onerror="this.remove()"></div>
 <nav>
-  <a class="logo" href="../../">RUDRA KUSH</a>
-  <a class="back" href="../../#releases">{icon(ARROW, '')}Back to site</a>
+  <a class="logo" href="../../artist/">RUDRA KUSH</a>
+  <a class="back" href="../../artist/#releases">{icon(ARROW, '')}Back to site</a>
 </nav>
 <main>
   <div class="now">
@@ -179,7 +179,7 @@ footer{{text-align:center;color:var(--dim);font-size:13px;padding:0 20px 32px}}
     <div class="its" id="its">{items}</div>
   </aside>
 </main>
-<footer>© <span id="yr"></span> Rudra Kush · <a href="../../">rudrakush.com</a></footer>
+<footer>© <span id="yr"></span> Rudra Kush · <a href="../../artist/">rudrakush.com</a></footer>
 <script>
 {{
 const REL = {data};

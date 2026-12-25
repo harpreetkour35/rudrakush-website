@@ -1,5 +1,18 @@
 # Saved versions of rudrakush.com
 
+## Rudrakush Academy (25 Dec 2026, live)
+
+The home page is now the Rudrakush Academy store. The artist site moved to `artist/`, and the song pages
+stay at `releases/`. The store pages are built files: change the source and build again, rather than editing them here.
+
+To put the artist site back on the home page, restore the branch **artist-site-backup**:
+
+```
+git checkout master
+git reset --hard artist-site-backup
+git push --force origin master
+```
+
 ## Version 1.0 (finalized 20 Dec 2026)
 
 - Commit: `88e9fd746eebee577e361ab3c3668e2e9500c58c` ("Hero paragraph: lighter weight (Inter 300)")
