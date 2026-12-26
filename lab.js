@@ -13,7 +13,7 @@ const mf=n=>440*Math.pow(2,(n-69)/12);
 let ac,master,delay,noiseBuf,analyser;
 // fixed four-on-the-floor drums
 const DRUMS={
-  kick:{hit:s=>s%4==0,play:(t,s,d)=>{V.kick(t,d,{f:165,e:43,dec:.48,v:1});V.noise(t,d,{f:2500,v:.12,dec:.008});duck(t)}},
+  kick:{hit:s=>s%4==0,play:(t,s,d)=>{if(kickBuf){const k=ac.createBufferSource();k.buffer=kickBuf;k.connect(d);k.start(t)}else{V.kick(t,d,{f:165,e:43,dec:.48,v:1});V.noise(t,d,{f:2500,v:.12,dec:.008})}duck(t)}},
   hats:{hit:s=>true,play:(t,s,d)=>V.noise(t,d,{f:8500,v:[.035,.08,.16,.09][s%4],dec:.035})},
   offhat:{hit:s=>s%4==2,play:(t,s,d)=>V.noise(t,d,{f:6500,v:.2,dec:.15})},
   snare:{hit:s=>s%8==4,play:(t,s,d)=>{V.noise(t,d,{type:'bandpass',f:1900,q:.8,v:.4,dec:.17});V.tone(t,d,{f:200,f2:150,v:.25,dec:.09})}}
@@ -46,10 +46,14 @@ function initAudio(){
   const fb=ac.createGain(),dl=ac.createBiquadFilter();fb.gain.value=.38;dl.type='lowpass';dl.frequency.value=2600;
   delay.connect(dl);dl.connect(fb);fb.connect(delay);dl.connect(master);
   noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const ch=noiseBuf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
+  loadKick();
   for(const l of LANES){l.g=ac.createGain();l.g.gain.value=l.muted?0:1;l.g.connect(master);const snd=ac.createGain();snd.gain.value={snare:.08}[l.id]||0;l.g.connect(snd);snd.connect(delay)}
 }
 
 // ---- loop files ----
+// the kick is Rudra's own sample (loops/kick.wav); the built-in kick plays only until it has loaded
+let kickBuf=null,kickRaw=fetch('/loops/kick.wav').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+function loadKick(){kickRaw.then(ab=>ab&&ac.decodeAudioData(ab.slice(0),b=>kickBuf=b,()=>{}))}
 const bufs={},loading={};
 function fetchLoop(id){if(!loading[id])loading[id]=fetch(LOOP_URL+id+'.mp3').then(r=>{if(!r.ok)throw new Error('missing');return r.arrayBuffer()}).catch(e=>{delete loading[id];throw e});return loading[id]}
 async function loadLoop(id){
@@ -129,7 +133,7 @@ function laneHTML(l){
   const id=state.pending[l.id]||state.lanes[l.id],lp=l.fixed?DRUMS[l.id]:id&&byId[id];
   const cells=Array.from({length:STEPS},(_,s)=>{if(!lp)return '<span></span>';if(l.fixed)return `<span${lp.hit(s)?' class="h"':''}></span>`;const v=+lp.e[half*32+s];return v>=2?`<span class="h" style="opacity:${(.12+v*.085).toFixed(2)}"></span>`:'<span></span>'}).join('');
   return `<b><i></i>${l.name}</b>
-   <div class="slot">${l.fixed?`<div class="name">${{kick:'Deep punchy kick',hats:'16th hats, pumping',offhat:'Open hat on the offbeat',snare:'Snare on 2 and 4'}[l.id]}<small>Built in</small></div>`:lp?`<div class="name">${esc(lp.name)}<small>Key ${esc(lp.key)} · ${esc(PACK.name)}</small></div>`:`<div class="empty">Drag a bassline here</div>`}<div class="cells">${cells}</div></div>
+   <div class="slot">${l.fixed?`<div class="name">${{kick:'Signature kick',hats:'16th hats, pumping',offhat:'Open hat on the offbeat',snare:'Snare on 2 and 4'}[l.id]}<small>Built in</small></div>`:lp?`<div class="name">${esc(lp.name)}<small>Key ${esc(lp.key)} · ${esc(PACK.name)}</small></div>`:`<div class="empty">Drag a bassline here</div>`}<div class="cells">${cells}</div></div>
    <div class="gltools">${lp?`<button type="button" data-mute="${l.id}" aria-pressed="${!!l.muted}" aria-label="Mute ${l.name}">M</button>${l.fixed?'':`<button type="button" data-del="${l.id}" aria-label="Remove the bassline">✕</button>`}`:''}</div>`;
 }
 function renderRack(){
