@@ -64,8 +64,8 @@ const views = {
  <div class="wrap">
   <div class="intro">
     <h1 id="glh1">Try the basslines before you buy</h1>
-    <p>The drums are ready. Drag any bassline from Afterhours Vol 1 onto the tracks and hear it in a house and techno groove.</p>
-    <ol class="how"><li><i>1</i>Press play</li><li><i>2</i>Drag a bassline onto the tracks, or tap it</li><li><i>3</i>Like what you hear? Get the pack</li></ol>
+    <p>Afterhours Vol 1 is a pack of 50 bassline loops. Drag any of them onto the Bassline track and hear it with our built-in drums.</p>
+    <ol class="how"><li><i>1</i>Press play</li><li><i>2</i>Drag a bassline onto the Bassline track, or tap it</li><li><i>3</i>Like what you hear? Get the pack</li></ol>
     <p class="glnote">Previews are the first 4 bars of each loop. The pack has all 50 loops in full, with MIDI. <span class="silent">On a phone, turn silent mode off to hear it.</span></p>
   </div>
 
@@ -81,7 +81,7 @@ const views = {
 
    <div class="labbody">
    <aside class="side" aria-label="Loops and sounds">
-   <h2 class="sidehead">Sounds in this pack</h2>
+   <h2 class="sidehead">The pack: 50 basslines</h2>
    <div class="packs" id="packs-tabs" role="group" aria-label="Sample packs"></div>
    <div class="lib" id="lib" aria-label="Loops in this pack"></div>
    </aside>

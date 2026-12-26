@@ -2,11 +2,11 @@
 {
 const BPM=127, STEP=60/BPM/4, STEPS=32, BAR=STEP*16, LOOP_URL='/loops/afterhours/';
 const LANES=[
-  {id:'kick',name:'Kick',c:'#ff3b4e',fixed:true},
-  {id:'hats',name:'16th hats',c:'#f5e6e8',fixed:true},
-  {id:'offhat',name:'Off hat',c:'#ffd23f',fixed:true},
-  {id:'snare',name:'Snare',c:'#ffa53c',fixed:true},
-  {id:'bass',name:'Bassline',c:'#ff6f91'}
+  {id:'bass',name:'Bassline',c:'#FF5425'},
+  {id:'kick',name:'Kick',c:'#c9c5bc',fixed:true},
+  {id:'hats',name:'16th hats',c:'#c9c5bc',fixed:true},
+  {id:'offhat',name:'Off hat',c:'#c9c5bc',fixed:true},
+  {id:'snare',name:'Snare',c:'#c9c5bc',fixed:true}
 ];
 const PACK={name:'Afterhours Vol 1',price:'CA$14.99',url:'https://rudrakush.gumroad.com/l/hvqvvw',blurb:'50 bassline loops for deep house, progressive house, techno and melodic techno. MIDI included.'};
 const mf=n=>440*Math.pow(2,(n-69)/12);
@@ -132,12 +132,12 @@ function renderLib(){
 function laneHTML(l){
   const id=state.pending[l.id]||state.lanes[l.id],lp=l.fixed?DRUMS[l.id]:id&&byId[id];
   const cells=Array.from({length:STEPS},(_,s)=>{if(!lp)return '<span></span>';if(l.fixed)return `<span${lp.hit(s)?' class="h"':''}></span>`;const v=+lp.e[half*32+s];return v>=2?`<span class="h" style="opacity:${(.12+v*.085).toFixed(2)}"></span>`:'<span></span>'}).join('');
-  return `<b><i></i>${l.name}</b>
-   <div class="slot">${l.fixed?`<div class="name">${{kick:'Signature kick',hats:'16th hats, pumping',offhat:'Open hat on the offbeat',snare:'Snare on 2 and 4'}[l.id]}<small>Built in</small></div>`:lp?`<div class="name">${esc(lp.name)}<small>Key ${esc(lp.key)} · ${esc(PACK.name)}</small></div>`:`<div class="empty">Drag a bassline here</div>`}<div class="cells">${cells}</div></div>
+  return `<b><i></i>${l.name}${l.fixed?'':'<span class="badge">The pack</span>'}</b>
+   <div class="slot">${l.fixed?`<div class="name">${{kick:'Signature kick',hats:'16th hats, pumping',offhat:'Open hat on the offbeat',snare:'Snare on 2 and 4'}[l.id]}<small>Built in</small></div>`:lp?`<div class="name">${esc(lp.name)}<small>Key ${esc(lp.key)} · ${esc(PACK.name)}</small></div>`:`<div class="empty">Drag a bassline from the pack here</div>`}<div class="cells">${cells}</div></div>
    <div class="gltools">${lp?`<button type="button" data-mute="${l.id}" aria-pressed="${!!l.muted}" aria-label="Mute ${l.name}">M</button>${l.fixed?'':`<button type="button" data-del="${l.id}" aria-label="Remove the bassline">✕</button>`}`:''}</div>`;
 }
 function renderRack(){
-  $('rack').innerHTML=LANES.map(l=>`<div class="lane${l.fixed?' fixed':''}${l.muted?' muted':''}${state.pending[l.id]?' pending':''}" id="lane-${l.id}" style="--c:${l.c}">${laneHTML(l)}</div>`).join('');
+  $('rack').innerHTML=LANES.map(l=>(l.id=='kick'?`<p class="drumhead"><b>Built-in drums</b><span>The same in every groove. Only the bassline changes.</span></p>`:'')+`<div class="lane${l.fixed?' fixed':''}${l.muted?' muted':''}${state.pending[l.id]?' pending':''}" id="lane-${l.id}" style="--c:${l.c}">${laneHTML(l)}</div>`).join('');
   renderLib();
 }
 function renderLane(k){const l=laneOf[k],el=$('lane-'+k);if(!el)return;el.className='lane'+(l.fixed?' fixed':'')+(l.muted?' muted':'')+(state.pending[k]?' pending':'');el.innerHTML=laneHTML(l);renderLib();shownStep=-1;update()}
@@ -159,8 +159,8 @@ function frame(){
   }
   mx.clearRect(0,0,mc.width,mc.height);
   const n=24,w=mc.width/n;
-  if(analyser&&playing){const d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d);for(let i=0;i<n;i++){const v=d[Math.floor(i*1.8)]/255,h=Math.max(3,v*mc.height);mx.fillStyle=v>.75?'#ff4d5a':'#b3121f';mx.fillRect(i*w+1,mc.height-h,w-3,h)}}
-  else for(let i=0;i<n;i++){mx.fillStyle='#3a2e30';mx.fillRect(i*w+1,mc.height-3,w-3,3)}
+  if(analyser&&playing){const d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d);for(let i=0;i<n;i++){const v=d[Math.floor(i*1.8)]/255,h=Math.max(3,v*mc.height);mx.fillStyle=v>.75?'#FF5425':'#F12D24';mx.fillRect(i*w+1,mc.height-h,w-3,h)}}
+  else for(let i=0;i<n;i++){mx.fillStyle='#2f3235';mx.fillRect(i*w+1,mc.height-3,w-3,3)}
   requestAnimationFrame(frame);
 }
 
