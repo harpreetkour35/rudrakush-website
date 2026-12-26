@@ -66,4 +66,21 @@ ${FONTS}
 </head>
 <body data-page="not-found">
 ` + body('not-found', nf.html));
-console.log('built', site.pages.length + 1, 'pages');
+// rudrakush.com/test/: the groove lab (tools/lab.html, lab.css, lab.js), hidden from search engines
+write('test/index.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groove lab | ${esc(S.name)}</title>
+<meta name="robots" content="noindex">
+${ICONS}
+${FONTS}
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body data-page="test">
+${site.top('test')}
+<main id="main" tabindex="-1">${fs.readFileSync('tools/lab.html', 'utf8')}</main>
+${site.bottom}
+${tail.replace('<script src="/app.js"></script>', '<script src="/app.js"></script>\n<script src="/lab.js"></script>')}`);
+console.log('built', site.pages.length + 2, 'pages');

@@ -2,6 +2,12 @@
 
 
 
+
+## Groove lab test page (26 Dec 2026)
+
+The groove lab lives at rudrakush.com/test/ (not linked from the menu, hidden from search engines).
+Files: `lab.css`, `lab.js`, `loops/` and the markup in `tools/lab.html`; `node tools/build_store.js` rebuilds it.
+
 ## Afterhours Vol 1 in the shop (26 Dec 2026)
 
 The sample pack has its own page at `products/afterhours-vol-1/`, is first in the shop and on the home page,

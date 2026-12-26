@@ -1,0 +1,145 @@
+/* Groove lab: the try-the-basslines section at the top of the home page */
+.gl .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.gl button{font:inherit;color:inherit;cursor:pointer}
+.gl{background:radial-gradient(60% 70% at 100% 0%,rgba(241,45,36,.28) 0%,transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(255,84,37,.16) 0%,transparent 70%),var(--black);color:#fff;padding:40px 0 56px}
+.gl .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.gl .intro{padding-top:8px}
+.gl .intro h1{font-size:clamp(28px,4.3vw,60px);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-wrap:nowrap}
+@media(max-width:700px){.gl .intro h1{white-space:normal;text-wrap:balance;font-size:clamp(28px,8vw,40px)}}
+.gl .intro p{color:#a9a59d;margin-top:16px;max-width:40ch;font-size:17px}
+.gl .how{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px}
+.gl .how li{display:flex;gap:12px;align-items:center;color:#F2F0EB}
+.gl .how i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #4a2c24;font-style:normal;font-weight:700;font-size:14px;color:#ff8a65}
+.gl .glnote{font-size:13px;color:#8f8b84;margin-top:22px;max-width:44ch}
+.gl .silent{display:none}
+@media(hover:none){.gl .silent{display:block}
+}
+@media(max-width:860px){.gl .intro{grid-template-columns:minmax(0,1fr)}
+.gl .intro h1{grid-row:auto}
+.gl .how{display:none}
+}
+.gl .lab{background:#17191B;border:1px solid #2b2e31;border-radius:10px;padding:16px;box-shadow:0 30px 80px #000a}
+.gl .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-bottom:14px;border-bottom:1px solid #2b2e31}
+.gl .play{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--red);color:#fff}
+.gl .play:hover{background:#FF5425}
+.gl .play svg{width:22px;height:22px;fill:currentColor}
+.gl .readout{display:flex;flex-direction:column;line-height:1.2}
+.gl .readout b{font-family:var(--sub);font-size:18px;font-weight:700}
+.gl .readout small{color:#8f8b84;font-size:13px}
+.gl .pos{display:flex;gap:4px}
+.gl .pos span{width:10px;height:10px;border-radius:2px;background:#2f3235}
+.gl .pos span.on{background:#FF5425;box-shadow:0 0 10px #FF5425}
+.gl #meter{flex:1 1 240px;height:52px;margin-left:12px;border-radius:6px;background:#0f1011;border:1px solid #2b2e31}
+.gl .ghostbtn{min-height:44px;padding:0 14px;border:1px solid #2f3235;border-radius:4px;background:none;color:#F2F0EB;font-weight:500}
+.gl .ghostbtn:hover{border-color:#FF5425;color:#fff}
+@media(max-width:560px){.gl #meter{flex-basis:100%;margin-left:0;height:44px}
+.gl .bar .ghostbtn{flex:1}
+}
+.gl .packs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}
+.gl .packs button{flex:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 6px;border:1px solid #2b2e31;border-radius:6px;background:#1c1e21;text-align:left;line-height:1.2}
+.gl .packs button[aria-pressed=true]{border-color:#FF5425;background:#2a1512}
+.gl .packs .glart{width:40px;height:40px;border-radius:4px;flex:none}
+.gl .packs b{display:block;font-size:14px}
+.gl .packs small{color:#8f8b84;font-size:13px}
+.gl .lib{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 16px}
+.gl .chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 14px 0 10px;border:1px solid #2f3235;border-radius:999px;background:#1f2124;color:#F2F0EB;font-weight:500;touch-action:none;user-select:none;-webkit-user-select:none;transition:border-color .15s,background .15s,transform .15s}
+.gl .chip:hover{border-color:var(--c);background:#222528;transform:translateY(-1px)}
+.gl .chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.gl .chip small{color:#8f8b84;font-size:13px}
+@media(max-width:560px){.gl .chip{padding:0 12px 0 10px;font-size:15px}
+.gl .chip small{display:none}
+}
+.gl .chip.inuse{border-color:var(--c)}
+.gl .chip.inuse::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;margin-left:2px}
+.gl .ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;margin:-22px 0 0 -40px;box-shadow:0 12px 30px #000c;border-color:var(--c);background:#222528}
+.gl.dragging,.gl.dragging *{cursor:grabbing!important}
+.gl .pk{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid #FF5425;border-radius:6px;background:#2a1512;line-height:1.2}
+.gl .pk img.glart{object-fit:cover}
+.gl .pk .glart{width:44px;height:44px;border-radius:4px;flex:none;background:linear-gradient(150deg,#F12D24,#3a0d0a 70%)}
+.gl .pk b{display:block;font-size:14px}
+.gl .pk small{color:#a9a59d;font-size:13px}
+.gl .more50{color:#8f8b84;font-size:13px;padding:4px 2px}
+.gl .lane.fixed{background:#141617}
+.gl .lane.fixed .name small{color:#77736d}
+.gl .lane#lane-bass{background:#24130f;outline:1px solid #4a2c24}
+.gl .labbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:14px}
+.gl .main{grid-column:1;grid-row:1}
+.gl .side{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:8px;background:#0f1011;border:1px solid #2b2e31}
+.gl .sidehead{font-family:var(--sub);font-weight:700;font-size:14px;letter-spacing:0;color:#fff}
+.gl .side .packs{flex-direction:column;overflow:visible;padding:0}
+.gl .side .packs button{width:100%}
+.gl .side .lib{flex-direction:column;flex-wrap:nowrap;padding:0;max-height:352px;overflow-y:auto}
+.gl .side .chip{justify-content:flex-start;border-radius:6px;width:100%;flex:none}
+.gl .side .chip small{margin-left:auto}
+@media(max-width:860px){.gl .labbody{grid-template-columns:minmax(0,1fr)}
+.gl .side,.gl .main{grid-column:1;grid-row:auto}
+.gl .side .packs{flex-direction:row;overflow-x:auto}
+.gl .side .packs button{width:auto}
+.gl .side .lib{flex-direction:row;flex-wrap:wrap;max-height:none}
+.gl .side .chip{width:auto}
+.gl .side .chip small{margin-left:0}
+}
+.gl .rack{display:grid;gap:6px;padding:10px;border:1px dashed #2f3235;border-radius:8px;background:#0f1011;transition:border-color .15s,background .15s}
+.gl .rack.over{border-color:#FF5425;background:#1d1311}
+.gl .lane{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-radius:6px;background:#17191B}
+.gl .lane.target{outline:2px solid var(--c);background:#21201f}
+.gl .lane>b{font-size:13px;font-weight:700;color:#c9c5bc;display:flex;align-items:center;gap:8px}
+.gl .lane>b i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.gl .slot{display:grid;gap:5px}
+.gl .slot .name{font-size:14px;line-height:1.2;display:flex;flex-wrap:wrap;gap:0 8px}
+.gl .slot .name small{color:#8f8b84;font-size:13px}
+.gl .slot .empty{color:#6b6862;font-size:14px}
+.gl .cells{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+.gl .cells span{height:12px;border-radius:2px;background:#222528}
+.gl .cells span:nth-child(4n+1){background:#2a2d30}
+.gl .cells span.h{background:var(--c);opacity:.55}
+.gl .cells span.now{outline:1px solid #fff}
+.gl .cells span.h.now{opacity:1;box-shadow:0 0 10px var(--c)}
+.gl .lane.muted .cells span.h{opacity:.15}
+.gl .lane.pending .name::after{content:"starts on the next bar";color:#ff8a65;font-size:13px;animation:glblink 1s steps(2) infinite}
+@keyframes glblink{50%{opacity:.3}}
+.gl .gltools{display:flex;gap:4px}
+.gl .gltools button{width:44px;height:44px;border:1px solid #2b2e31;border-radius:4px;background:none;color:#c9c5bc;font-weight:700;font-size:13px}
+.gl .gltools button:hover{border-color:#FF5425;color:#fff}
+.gl .gltools button[aria-pressed=true]{background:#FF542522;border-color:#FF5425;color:#ff8a65}
+@media(max-width:560px){.gl .lane{grid-template-columns:minmax(0,1fr) auto}
+.gl .lane>b{grid-column:1/-1;font-size:12px}
+.gl .slot{grid-column:1;grid-row:2}
+.gl .gltools{grid-row:2}
+.gl .cells span{height:10px}
+}
+.gl .glbuy{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px;border-radius:8px;background:#1f2124}
+.gl .glbuy p{flex:1 1 220px;color:#a9a59d;font-size:15px}
+.gl .glbuy p b{color:#fff}
+.gl .glbuy .glrow{display:flex;flex-wrap:wrap;gap:8px}
+.gl .glbuy .sep{display:block;margin-top:6px;font-size:13px;color:#8f8b84}
+.gl .glbuy .sep a{color:#F2F0EB}
+
+
+@media(max-width:860px){.gl .side .lib{max-height:236px;overflow-y:auto;padding-right:4px}}
+
+/* drums are built in and stay in the background; the bassline (the pack) is the star */
+.gl .drumhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:10px 2px 2px;font-size:13px;color:#8f8b84}
+.gl .drumhead b{font-family:var(--sub);font-weight:700;color:#c9c5bc;letter-spacing:.01em}
+.gl .lane.fixed{min-height:40px;padding:4px 8px;background:#141617;opacity:.82}
+.gl .lane.fixed>b{font-weight:500;color:#8f8b84}
+.gl .lane.fixed .slot .name{font-size:13px;color:#a9a59d}
+.gl .lane.fixed .cells span{height:7px}
+.gl .lane.fixed .gltools button{width:40px;height:36px;font-size:12px}
+.gl .lane.fixed .cells span.h.now{box-shadow:none}
+.gl #lane-bass{position:relative;min-height:92px;padding:14px 12px;border-radius:8px;background:linear-gradient(100deg,rgba(241,45,36,.22),rgba(255,84,37,.08) 60%,#17191B);outline:2px solid #F12D24;box-shadow:0 0 0 4px rgba(241,45,36,.12),0 14px 40px rgba(241,45,36,.22)}
+.gl #lane-bass>b{flex-direction:column;align-items:flex-start;gap:6px;color:#F2F0EB;font-family:var(--sub);font-size:15px}
+.gl #lane-bass>b i{display:none}
+.gl #lane-bass .badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#F12D24;color:#F2F0EB;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.gl #lane-bass .slot .name{font-family:var(--sub);font-size:19px;font-weight:700}
+.gl #lane-bass .slot .name small{font-family:'Inter',sans-serif;font-weight:400;font-size:13px}
+.gl #lane-bass .slot .empty{font-family:var(--sub);font-size:17px;color:#F2F0EB}
+.gl #lane-bass .cells span{height:18px}
+.gl #lane-bass .cells span.h{background:#FF5425}
+.gl #lane-bass.target{outline-width:3px;outline-color:#FF5425}
+.gl .rack.over #lane-bass{box-shadow:0 0 0 6px rgba(255,84,37,.3),0 14px 40px rgba(241,45,36,.35)}
+@media(max-width:560px){.gl #lane-bass>b{flex-direction:row;align-items:center;flex-wrap:wrap}.gl #lane-bass .slot .name{font-size:17px}.gl .lane.fixed .gltools button{width:40px;height:40px}}
+
+.gl .lane.fixed{min-height:36px}
+.gl .lane.fixed .slot{align-self:center}
+.gl .rack #lane-kick{margin-top:6px}
