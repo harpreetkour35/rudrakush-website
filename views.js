@@ -13,7 +13,7 @@ const free = P.find(p => p.type === 'Free pack'), featured = packs.find(p => p.a
 const has = { packs: packs.some(p => p.type === 'Sample pack'), templates: packs.some(p => p.type === 'Template'), courses: !!courses.length, bundles: !!bundles.length, free: !!free, policies: !!S.policiesConfirmed || preview };
 const packsName = has.packs && has.templates ? 'Packs and templates' : has.packs ? 'Sample packs' : 'Ableton templates';
 const genres = [...new Set(packs.map(p => p.genre.toLowerCase()))].sort().join(' and ');
-const headline = `${has.packs ? 'Sample packs' : 'Ableton templates'}${has.courses ? ' and courses' : ''} for ${genres}`;
+const headline = `${has.packs && has.templates ? 'Sample packs and Ableton templates' : has.packs ? 'Sample packs' : 'Ableton templates'}${has.courses ? ' and courses' : ''} for ${genres}`;
 const types = ['All', ...new Set(packs.map(p => p.type))].filter((t, i, l) => l.length > 2 || i === 0);
 const faq = FAQ.filter(([, , need]) => !need || has[need]);
 const worth = b => b.items.reduce((t, i) => t + by[i].price, 0);
@@ -128,7 +128,7 @@ const top = id => `<a class="skip" href="#main">Skip to content</a>
 ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not exist yet, and visitors will not see them. The three Ableton templates are your real products.</p>' : ''}
 <header class="top"><a class="logo" href="${L('home')}" aria-label="${esc(S.name)}, home">${logo}</a>
   <nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <a class="btn cta" href="${L(has.free ? 'free-pack' : 'packs')}">${has.free ? 'Get the free pack' : 'Browse templates'}</a>
+  <a class="btn cta" href="${L(has.free ? 'free-pack' : 'packs')}">${has.free ? 'Get the free pack' : has.packs ? 'Browse packs' : 'Browse templates'}</a>
   <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>`;
 const column = (h, l) => `<div><h3>${h}</h3><ul>${l.filter(Boolean).map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 const bottom = `<footer id="foot"><div><a class="logo" href="${L('home')}">${logo}</a><p style="margin-top:14px;max-width:34ch;color:#c9c0c1">${esc(headline)}.</p></div>
