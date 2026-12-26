@@ -1,5 +1,14 @@
 # Saved versions of rudrakush.com
 
+
+## Groove lab on the home page (26 Dec 2026, live)
+
+The top of the home page is now the groove lab: built-in drums (deep kick, pumping 16th hats, off hat,
+snare) and Afterhours Vol 1 basslines that visitors drag onto the tracks. Files: `lab.css`, `lab.js`,
+and the `<section class="gl">` markup in `index.html` (also copied into the home view in `views.js`).
+The basslines are browser-made stand-ins until the real loop previews are added.
+To take it off, put back the previous hero from commit bea3823.
+
 ## Rudrakush Academy (25 Dec 2026, live)
 
 The home page is now the Rudrakush Academy store. The artist site moved to `artist/`, and the song pages

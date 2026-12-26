@@ -60,11 +60,41 @@ const maker = h => `<section class="maker"><img src="${A}img/booth.jpg" alt="${e
 /* ---------- views ---------- */
 const views = {
   home: () => { const f = featured, both = has.packs && has.courses; return ['', `
-    <section class="hero"><img class="shot" src="${A}img/portrait.jpg" alt="${esc(S.artist)}" fetchpriority="high">
-      <div class="herotext"><h1>${esc(headline)}</h1>
-      <p>Made by ${esc(S.artist)}. ${has.packs ? 'Download the sounds, open the projects and learn how the tracks are built.' : 'Open finished projects in Ableton Live and see how the tracks are built.'}</p>
-      <div class="row"><a class="btn w" href="${L('packs')}">Browse ${has.packs ? 'packs' : 'templates'}</a>${has.courses ? `<a class="btn o" href="${L('courses')}">See courses</a>` : `<a class="btn o" href="${S.youtube}">Watch free lessons</a>`}</div></div>
-      ${f ? `<div class="audition"><img src="${A}${f.img}" alt="">${playBtn(f)}<div><b><a href="${L(f.id)}">${esc(f.name)}</a></b><small>${f.placeholder ? 'Placeholder demo' : 'Demo'}, ${f.bpm} BPM</small></div>${wave(f)}<a class="btn w" href="${L(f.id)}">View pack</a></div>` : ''}</section>
+    <section class="gl" aria-labelledby="glh1">
+ <div class="wrap">
+  <div class="intro">
+    <h1 id="glh1">Try the basslines before you buy</h1>
+    <p>The drums are already playing. Drag any bassline from Afterhours Vol 1 onto the tracks and hear it in a real house and techno groove.</p>
+    <ol class="how"><li><i>1</i>Press play</li><li><i>2</i>Drag a bassline onto the tracks, or tap it</li><li><i>3</i>Like what you hear? Get the pack</li></ol>
+    <p class="glnote">Demo sounds: until the real loops are added, the basslines here are made in your browser to show how the lab works. <span class="silent">On a phone, turn silent mode off to hear it.</span></p>
+  </div>
+
+  <div class="lab" id="lab" aria-label="Groove lab">
+   <div class="bar">
+     <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+     <div class="readout"><b>124 BPM</b><small>Four on the floor · 2-bar loop</small></div>
+     <div class="pos" id="pos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+     <canvas id="meter" width="240" height="72" aria-hidden="true"></canvas>
+     <button class="ghostbtn" id="surprise" type="button">Random bassline</button>
+     <button class="ghostbtn" id="clear" type="button">Remove bass</button>
+   </div>
+
+   <div class="labbody">
+   <aside class="side" aria-label="Loops and sounds">
+   <h2 class="sidehead">Sounds in this pack</h2>
+   <div class="packs" id="packs-tabs" role="group" aria-label="Sample packs"></div>
+   <div class="lib" id="lib" aria-label="Loops in this pack"></div>
+   </aside>
+   <div class="main">
+
+   <div class="rack" id="rack" aria-label="Tracks"></div>
+
+   <div class="glbuy" id="buy" aria-live="polite"></div>
+   </div>
+   </div>
+  </div>
+ </div>
+</section>
     <section class="band"><div class="sechead"><div><h2>${packsName}</h2><p>${f ? 'Press play to hear a pack before you buy it.' : 'Full Ableton Live 12 projects to open, take apart and learn from.'}</p></div><a class="more" href="${L('packs')}">See all</a></div>
       ${grid(packs.slice(0, 4))}</section>
     ${has.courses ? `<section class="band dark"><div class="sechead"><div><h2>Learn by finishing a track</h2><p>Follow one track from first kick to final master, and keep the project file.</p></div></div>${courseList()}</section>` : ''}

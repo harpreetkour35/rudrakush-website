@@ -18,6 +18,7 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/lab.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Rudrakush Academy","url":"https://rudrakush.com/","logo":"https://rudrakush.com/img/icon-180.png","sameAs":["https://www.youtube.com/@rudrakush09","https://www.instagram.com/rudrakush09","https://soundcloud.com/rudra-kush","https://open.spotify.com/artist/2EPdU5MCgn3RY2vnLAAjYG"]}</script>
 </head>
 <body data-page="home">
@@ -28,11 +29,41 @@
   <a class="btn cta" href="/packs/">Browse templates</a>
   <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>
 <main id="main" tabindex="-1">
-    <section class="hero"><img class="shot" src="/img/portrait.jpg" alt="Rudra Kush" fetchpriority="high">
-      <div class="herotext"><h1>Ableton templates for melodic techno and progressive house</h1>
-      <p>Made by Rudra Kush. Open finished projects in Ableton Live and see how the tracks are built.</p>
-      <div class="row"><a class="btn w" href="/packs/">Browse templates</a><a class="btn o" href="https://www.youtube.com/@rudrakush09">Watch free lessons</a></div></div>
-      </section>
+    <section class="gl" aria-labelledby="glh1">
+ <div class="wrap">
+  <div class="intro">
+    <h1 id="glh1">Try the basslines before you buy</h1>
+    <p>The drums are already playing. Drag any bassline from Afterhours Vol 1 onto the tracks and hear it in a real house and techno groove.</p>
+    <ol class="how"><li><i>1</i>Press play</li><li><i>2</i>Drag a bassline onto the tracks, or tap it</li><li><i>3</i>Like what you hear? Get the pack</li></ol>
+    <p class="glnote">Demo sounds: until the real loops are added, the basslines here are made in your browser to show how the lab works. <span class="silent">On a phone, turn silent mode off to hear it.</span></p>
+  </div>
+
+  <div class="lab" id="lab" aria-label="Groove lab">
+   <div class="bar">
+     <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+     <div class="readout"><b>124 BPM</b><small>Four on the floor · 2-bar loop</small></div>
+     <div class="pos" id="pos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+     <canvas id="meter" width="240" height="72" aria-hidden="true"></canvas>
+     <button class="ghostbtn" id="surprise" type="button">Random bassline</button>
+     <button class="ghostbtn" id="clear" type="button">Remove bass</button>
+   </div>
+
+   <div class="labbody">
+   <aside class="side" aria-label="Loops and sounds">
+   <h2 class="sidehead">Sounds in this pack</h2>
+   <div class="packs" id="packs-tabs" role="group" aria-label="Sample packs"></div>
+   <div class="lib" id="lib" aria-label="Loops in this pack"></div>
+   </aside>
+   <div class="main">
+
+   <div class="rack" id="rack" aria-label="Tracks"></div>
+
+   <div class="glbuy" id="buy" aria-live="polite"></div>
+   </div>
+   </div>
+  </div>
+ </div>
+</section>
     <section class="band"><div class="sechead"><div><h2>Ableton templates</h2><p>Full Ableton Live 12 projects to open, take apart and learn from.</p></div><a class="more" href="/packs/">See all</a></div>
       <ul class="grid three"><li class="card"><div class="art"><a href="/products/deep-progressive-house-template-02/" tabindex="-1" aria-hidden="true"><img src="/img/deep-prog-02.jpg" alt="" loading="lazy" width="800" height="800"></a></div>
   <h3><a href="/products/deep-progressive-house-template-02/">Deep Progressive House Template 02</a></h3><p class="meta">Template, progressive house</p>
@@ -60,5 +91,6 @@
 <script src="/peaks.js"></script>
 <script src="/views.js"></script>
 <script src="/app.js"></script>
+<script src="/lab.js"></script>
 </body>
 </html>
