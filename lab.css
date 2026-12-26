@@ -3,10 +3,9 @@
 .gl button{font:inherit;color:inherit;cursor:pointer}
 .gl{background:radial-gradient(60% 70% at 100% 0%,rgba(241,45,36,.28) 0%,transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(255,84,37,.16) 0%,transparent 70%),var(--black);color:#fff;padding:40px 0 56px}
 .gl .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.gl .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 48px;align-items:end;padding-top:12px}
-.gl .intro h1{grid-row:span 3}
-.gl .intro p{margin-top:0!important}
-.gl .intro h1{font-size:clamp(30px,3.6vw,48px)}
+.gl .intro{padding-top:8px}
+.gl .intro h1{font-size:clamp(28px,4.3vw,60px);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-wrap:nowrap}
+@media(max-width:700px){.gl .intro h1{white-space:normal;text-wrap:balance;font-size:clamp(28px,8vw,40px)}}
 .gl .intro p{color:#a9a59d;margin-top:16px;max-width:40ch;font-size:17px}
 .gl .how{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px}
 .gl .how li{display:flex;gap:12px;align-items:center;color:#F2F0EB}
@@ -30,10 +29,10 @@
 .gl .pos{display:flex;gap:4px}
 .gl .pos span{width:10px;height:10px;border-radius:2px;background:#2f3235}
 .gl .pos span.on{background:#FF5425;box-shadow:0 0 10px #FF5425}
-.gl #meter{width:120px;height:36px;margin-left:auto}
+.gl #meter{flex:1 1 240px;height:52px;margin-left:12px;border-radius:6px;background:#0f1011;border:1px solid #2b2e31}
 .gl .ghostbtn{min-height:44px;padding:0 14px;border:1px solid #2f3235;border-radius:4px;background:none;color:#F2F0EB;font-weight:500}
 .gl .ghostbtn:hover{border-color:#FF5425;color:#fff}
-@media(max-width:560px){.gl #meter{display:none}
+@media(max-width:560px){.gl #meter{flex-basis:100%;margin-left:0;height:44px}
 .gl .bar .ghostbtn{flex:1}
 }
 .gl .packs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:none}

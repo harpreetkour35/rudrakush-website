@@ -40,7 +40,7 @@ function initAudio(){
   ac=new (window.AudioContext||window.webkitAudioContext)();
   const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;
   master=ac.createGain();master.gain.value=.75;
-  analyser=ac.createAnalyser();analyser.fftSize=128;
+  analyser=ac.createAnalyser();analyser.fftSize=2048;
   master.connect(comp);comp.connect(analyser);analyser.connect(ac.destination);
   delay=ac.createDelay(1);delay.delayTime.value=STEP*3;
   const fb=ac.createGain(),dl=ac.createBiquadFilter();fb.gain.value=.38;dl.type='lowpass';dl.frequency.value=2600;
@@ -148,7 +148,7 @@ function update(){
   $('buy').innerHTML=`<p>${lp?`Playing <b>${esc(lp.name)}</b> from <b>${esc(PACK.name)}</b>. Like it? Get all 50 loops with MIDI.`:`Drag a bassline from <b>${esc(PACK.name)}</b> onto the tracks to hear it with the drums.`}</p><div class="glrow"><a class="btn" href="${PACK.url}" target="_blank" rel="noopener">Get ${esc(PACK.name)} · ${PACK.price}</a></div>`;
 }
 function clearNow(){document.querySelectorAll('.cells .now').forEach(e=>e.classList.remove('now'))}
-function drawPos(s){const p=$('pos').children,b=s<0?-1:Math.floor(s/4);for(let i=0;i<p.length;i++)p[i].classList.toggle('glon',i==b)}
+function drawPos(s){const P=$('pos');if(!P)return;const p=P.children,b=s<0?-1:Math.floor(s/4);for(let i=0;i<p.length;i++)p[i].classList.toggle('glon',i==b)}
 
 // visual loop: step lights and meter
 const mc=$('meter'),mx=mc.getContext('2d');
@@ -158,10 +158,18 @@ function frame(){
     if(ab>=0){const h=Math.floor((ab%64)/32);if(h!==half){half=h;renderLane('bass')}}
     if(cur>=0&&cur!==shownStep){shownStep=cur;clearNow();document.querySelectorAll('.cells').forEach(c=>c.children[cur]&&c.children[cur].classList.add('now'));drawPos(cur)}
   }
+  // waveform of what is playing
+  const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(mc.clientWidth*dpr),H=Math.round(mc.clientHeight*dpr);
+  if(W&&H&&(mc.width!==W||mc.height!==H)){mc.width=W;mc.height=H}
   mx.clearRect(0,0,mc.width,mc.height);
-  const n=24,w=mc.width/n;
-  if(analyser&&playing){const d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d);for(let i=0;i<n;i++){const v=d[Math.floor(i*1.8)]/255,h=Math.max(3,v*mc.height);mx.fillStyle=v>.75?'#FF5425':'#F12D24';mx.fillRect(i*w+1,mc.height-h,w-3,h)}}
-  else for(let i=0;i<n;i++){mx.fillStyle='#2f3235';mx.fillRect(i*w+1,mc.height-3,w-3,3)}
+  const mid=mc.height/2;
+  mx.lineWidth=2*dpr;mx.lineJoin='round';
+  if(analyser&&playing){
+    const d=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(d);
+    mx.strokeStyle='#FF5425';mx.shadowColor='rgba(255,84,37,.7)';mx.shadowBlur=8*dpr;mx.beginPath();
+    for(let x=0;x<mc.width;x++){const v=(d[Math.floor(x/mc.width*d.length)]-128)/128,y=mid-v*mid*.9;x?mx.lineTo(x,y):mx.moveTo(x,y)}
+    mx.stroke();mx.shadowBlur=0;
+  }else{mx.strokeStyle='#2f3235';mx.beginPath();mx.moveTo(0,mid);mx.lineTo(mc.width,mid);mx.stroke()}
   requestAnimationFrame(frame);
 }
 
@@ -195,17 +203,22 @@ rack.addEventListener('click',e=>{
   if(x)removeLane(x.dataset.del);
 });
 $('play').addEventListener('click',()=>{if(playing)stop();else start()});
-$('clear').addEventListener('click',()=>{if(playing&&state.lanes.bass)state.pending.bass=null;else{delete state.lanes.bass;delete state.pending.bass}renderLane('bass');update();say('Bassline removed')});
+$('clear')&&$('clear').addEventListener('click',()=>{if(playing&&state.lanes.bass)state.pending.bass=null;else{delete state.lanes.bass;delete state.pending.bass}renderLane('bass');update();say('Bassline removed')});
 function surprise(silent){
   const cur=state.pending.bass||state.lanes.bass,opts=LOOPS.filter(l=>l.id!==cur),id=opts[Math.floor(Math.random()*opts.length)].id;
   if(playing&&state.lanes.bass)state.pending.bass=id;else state.lanes.bass=id;
   renderLane('bass');update();if(!silent)say(byId[id].name+' loaded');
 }
-$('surprise').addEventListener('click',()=>{initAudio();surprise();start()});
+$('surprise')&&$('surprise').addEventListener('click',()=>{initAudio();surprise();start()});
 $('cards')&&$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-try]');if(!b)return;document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'})});
 addEventListener('keydown',e=>{if(e.code=='Space'&&e.target===document.body){e.preventDefault();$('play').click()}});
 
 // start with a groove loaded (not playing) so the lab looks alive
 state.lanes={bass:'hypnotic'};fetchLoop('hypnotic').catch(()=>{});
 renderPacks();renderRack();update();requestAnimationFrame(frame);
+// the heading fills the full width in one line on computers (phones let it wrap)
+function fitTitle(){const h=$('glh1');if(!h)return;h.style.fontSize='';if(innerWidth<=700)return;
+  h.style.display='inline-block';const w=h.getBoundingClientRect().width,fs=parseFloat(getComputedStyle(h).fontSize);h.style.display='';
+  const room=h.parentElement.clientWidth;if(w>0)h.style.fontSize=Math.min(96,fs*room/w*0.995)+'px'}
+fitTitle();document.fonts&&document.fonts.ready.then(fitTitle);addEventListener('resize',fitTitle);
 }
