@@ -1,13 +1,17 @@
 # Saved versions of rudrakush.com
 
 
-## Groove lab on the home page (26 Dec 2026, live)
+## Today's work, saved (26 Dec 2026)
 
-The top of the home page is now the groove lab: built-in drums (deep kick, pumping 16th hats, off hat,
-snare) and Afterhours Vol 1 basslines that visitors drag onto the tracks. Files: `lab.css`, `lab.js`,
-and the `<section class="gl">` markup in `index.html` (also copied into the home view in `views.js`).
-Bassline previews: the first 4 bars of each real loop (127 BPM), 128 kbps MP3 in `loops/afterhours/`; cover in `img/afterhours.jpg`.
-To take it off, put back the previous hero from commit bea3823.
+The groove lab, Rudra Kush Sounds name, new fonts and brand palette were taken off the live site on
+26 Dec 2026 and the site went back to how it was that morning. All of that work is saved on the
+branch **groove-lab-2026-12-26**. To bring it back:
+
+```
+git checkout master
+git reset --hard groove-lab-2026-12-26
+git push --force origin master
+```
 
 ## Rudrakush Academy (25 Dec 2026, live)
 
