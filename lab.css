@@ -55,6 +55,7 @@
 .gl .ghost{position:fixed;left:0;top:0;z-index:99;pointer-events:none;margin:-22px 0 0 -40px;box-shadow:0 12px 30px #000c;border-color:var(--c);background:#2a2022}
 .gl.dragging,.gl.dragging *{cursor:grabbing!important}
 .gl .pk{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid #ff4d5a;border-radius:6px;background:#2a1416;line-height:1.2}
+.gl .pk img.glart{object-fit:cover}
 .gl .pk .glart{width:44px;height:44px;border-radius:4px;flex:none;background:linear-gradient(150deg,#b3121f,#2a0609 70%)}
 .gl .pk b{display:block;font-size:14px}
 .gl .pk small{color:#c9c0c1;font-size:13px}

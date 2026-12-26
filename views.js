@@ -64,15 +64,15 @@ const views = {
  <div class="wrap">
   <div class="intro">
     <h1 id="glh1">Try the basslines before you buy</h1>
-    <p>The drums are already playing. Drag any bassline from Afterhours Vol 1 onto the tracks and hear it in a real house and techno groove.</p>
+    <p>The drums are ready. Drag any bassline from Afterhours Vol 1 onto the tracks and hear it in a house and techno groove.</p>
     <ol class="how"><li><i>1</i>Press play</li><li><i>2</i>Drag a bassline onto the tracks, or tap it</li><li><i>3</i>Like what you hear? Get the pack</li></ol>
-    <p class="glnote">Demo sounds: until the real loops are added, the basslines here are made in your browser to show how the lab works. <span class="silent">On a phone, turn silent mode off to hear it.</span></p>
+    <p class="glnote">Previews are the first 4 bars of each loop. The pack has all 50 loops in full, with MIDI. <span class="silent">On a phone, turn silent mode off to hear it.</span></p>
   </div>
 
   <div class="lab" id="lab" aria-label="Groove lab">
    <div class="bar">
      <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
-     <div class="readout"><b>124 BPM</b><small>Four on the floor · 2-bar loop</small></div>
+     <div class="readout"><b>127 BPM</b><small>Four on the floor · 2-bar loop</small></div>
      <div class="pos" id="pos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
      <canvas id="meter" width="240" height="72" aria-hidden="true"></canvas>
      <button class="ghostbtn" id="surprise" type="button">Random bassline</button>
