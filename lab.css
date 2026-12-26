@@ -139,3 +139,7 @@
 .gl #lane-bass.target{outline-width:3px;outline-color:#FF5425}
 .gl .rack.over #lane-bass{box-shadow:0 0 0 6px rgba(255,84,37,.3),0 14px 40px rgba(241,45,36,.35)}
 @media(max-width:560px){.gl #lane-bass>b{flex-direction:row;align-items:center;flex-wrap:wrap}.gl #lane-bass .slot .name{font-size:17px}.gl .lane.fixed .gltools button{width:40px;height:40px}}
+
+.gl .lane.fixed{min-height:36px}
+.gl .lane.fixed .slot{align-self:center}
+.gl .rack #lane-kick{margin-top:6px}
