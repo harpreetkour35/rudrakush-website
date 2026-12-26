@@ -116,3 +116,5 @@
 .gl .glbuy .sep{display:block;margin-top:6px;font-size:13px;color:#9d9293}
 .gl .glbuy .sep a{color:#e9e2e3}
 
+
+@media(max-width:860px){.gl .side .lib{max-height:236px;overflow-y:auto;padding-right:4px}}
