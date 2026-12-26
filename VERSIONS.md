@@ -5,7 +5,8 @@
 
 The groove lab, Rudra Kush Sounds name, new fonts and brand palette were taken off the live site on
 26 Dec 2026 and the site went back to how it was that morning. All of that work is saved on the
-branch **groove-lab-2026-12-26**. To bring it back:
+branch **groove-lab-2026-12-26**. Later the same day the name, fonts and palette were put back on
+the live site (without the groove lab). To bring it back:
 
 ```
 git checkout master
