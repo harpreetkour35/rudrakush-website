@@ -10,7 +10,7 @@ const packs = P.filter(p => ['Sample pack', 'Template'].includes(p.type));
 const courses = P.filter(p => p.type === 'Course'), bundles = P.filter(p => p.type === 'Bundle');
 const courseBundles = bundles.filter(b => b.items.some(i => by[i].type === 'Course'));
 const free = P.find(p => p.type === 'Free pack'), featured = packs.find(p => p.audio);
-const has = { packs: packs.some(p => p.type === 'Sample pack'), templates: packs.some(p => p.type === 'Template'), courses: !!courses.length, bundles: !!bundles.length, free: !!free, policies: !!S.policiesConfirmed || preview };
+const has = { packs: packs.some(p => p.type === 'Sample pack'), templates: packs.some(p => p.type === 'Template'), courses: !!courses.length, bundles: !!bundles.length, free: !!free, policies: !!S.policiesConfirmed || preview, refunds: !!S.refundsConfirmed || !!S.policiesConfirmed || preview };
 const packsName = has.packs && has.templates ? 'Packs and templates' : has.packs ? 'Sample packs' : 'Ableton templates';
 const genres = [...new Set(packs.map(p => p.genre.toLowerCase()))].sort().join(' and ');
 const headline = `${has.packs && has.templates ? 'Sample packs and Ableton templates' : has.packs ? 'Sample packs' : 'Ableton templates'}${has.courses ? ' and courses' : ''} for ${genres}`;
@@ -54,7 +54,7 @@ const grid = l => `<ul class="grid${l.length === 3 ? ' three' : ''}">${l.map(car
 const legal = (t, d, s) => [t, `<section class="band page"><div class="legal"><h1>${t}</h1><p>${d}</p>${preview ? '<p><b>Draft wording. Read and confirm it before launch.</b></p>' : ''}
     ${s.filter(Boolean).map(([h, p]) => `<h2>${h}</h2><p>${esc(p)}</p>`).join('')}</div></section>`, d];
 const lessonsBand = `<section class="band mist"><div class="lessons"><div><h2>Learn for free first</h2><p style="margin-top:12px;max-width:56ch">Production walkthroughs are on YouTube. Follow a few before you decide what to buy.</p></div><a class="btn" href="${S.youtube}">Open the YouTube channel</a></div></section>`;
-const labels = `<section class="band labels"><h2>Music released on</h2><ul>${S.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
+const labels = `<section class="band labels"><h2>Labels that released his music</h2><ul>${S.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
 // Home page: the person behind the sounds. Photo on red, like his Spotify playlist.
 const thisIs = `<section class="thisis"><div class="band"><a class="cover" href="${S.spotifyPlaylist}" tabindex="-1" aria-hidden="true"><img src="${A}img/rudra-spotify.jpg" alt="" width="840" height="840" loading="lazy"></a>
   <div><p class="kick">The producer behind the sounds</p><h2>Made by ${esc(S.artist)}</h2>
@@ -87,7 +87,7 @@ const views = {
     ${courseBundles.length ? `<section class="band mist"><div class="sechead"><h2>Add the matching sounds</h2></div>${courseBundles.map(bundleBox).join('')}</section>` : ''}`, 'Video courses in Ableton Live, with the project files to follow along.'],
   bundles: () => ['Bundles', `<section class="band mist page"><h1>Bundles</h1><p>Pay less than buying each part.</p><div style="margin-top:36px">${bundles.map(bundleBox).join('')}</div></section>`, `Packs${has.courses ? ', templates and courses' : ' and templates'} together for less than buying each part.`],
   'free-pack': () => ['Free pack', freeBand('h1'), free ? free.line : ''],
-  help: () => ['Help', `<section class="band page"><div class="faq"><div><h1>Help</h1><p>Email <a href="mailto:${S.email}">${S.email}</a></p><p style="margin-top:12px"><a class="more" href="${L('licence')}">Read the licence</a>${has.policies ? `<br><a class="more" href="${L('refunds')}">Read the refund policy</a>` : ''}</p></div><div>${faqList()}</div></div></section>`, 'Answers about downloads, licences, software and refunds, and how to get in touch.'],
+  help: () => ['Help', `<section class="band page"><div class="faq"><div><h1>Help</h1><p>Email <a href="mailto:${S.email}">${S.email}</a></p><p style="margin-top:12px"><a class="more" href="${L('licence')}">Read the licence</a>${has.refunds ? `<br><a class="more" href="${L('refunds')}">Read the refund policy</a>` : ''}</p></div><div>${faqList()}</div></div></section>`, 'Answers about downloads, licences, software and refunds, and how to get in touch.'],
   licence: () => legal('Licence', 'What you may do with the files you buy.', [
     has.packs && ['Sample packs and presets', 'You may use the sounds in your own commercial music without paying royalties. You may not resell, share or repackage them as sounds, or use them in another sample library.'],
     ['Ableton templates', 'Templates are for learning. You may study them, change them and reuse the techniques. You may not publish the template track, upload it to streaming services or submit it to labels.'],
@@ -150,14 +150,14 @@ ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not e
 const column = (h, l) => `<div><h3>${h}</h3><ul>${l.filter(Boolean).map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 const bottom = `<footer id="foot"><div><a class="logo" href="${L('home')}">${logo}</a><p style="margin-top:14px;max-width:34ch;color:#c9c0c1">${esc(headline)}.</p></div>
   ${column('Shop', [[packsName, L('packs')], has.courses && ['Courses', L('courses')], has.bundles && ['Bundles', L('bundles')], has.free && ['Free pack', L('free-pack')]])}
-  ${column('Support', [['Help', L('help')], ['Licence', L('licence')], has.policies && ['Refunds', L('refunds')], ['Privacy', L('privacy')], has.policies && ['Terms', L('terms')]])}
+  ${column('Support', [['Help', L('help')], ['Licence', L('licence')], has.refunds && ['Refunds', L('refunds')], ['Privacy', L('privacy')], has.policies && ['Terms', L('terms')]])}
   ${column('Follow', [['YouTube', S.youtube], ['Instagram', S.instagram], ['SoundCloud', S.soundcloud], ['Spotify', S.spotify]])}
   <small>© ${new Date().getFullYear()} ${esc(S.name)}</small></footer>
 <div class="player" id="player" hidden role="region" aria-label="Audio preview"><button class="pp" id="pPlay" type="button" aria-label="Play">${ICON.play}</button><a id="pName" href="${L('home')}"></a>
   <div class="wave" id="pWave" role="slider" tabindex="0" aria-label="Position in preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><span id="pTime">0:00</span><button class="x" id="pClose" type="button" aria-label="Close player">×</button></div>
 <p class="sr" id="live" role="status"></p>`;
 
-const pages = ['home', 'packs', has.courses && 'courses', has.bundles && 'bundles', has.free && 'free-pack', 'help', 'licence', has.policies && 'refunds', 'privacy', has.policies && 'terms', ...P.filter(p => p !== free).map(p => p.id)].filter(Boolean);
+const pages = ['home', 'packs', has.courses && 'courses', has.bundles && 'bundles', has.free && 'free-pack', 'help', 'licence', has.refunds && 'refunds', 'privacy', has.policies && 'terms', ...P.filter(p => p !== free).map(p => p.id)].filter(Boolean);
 // Returns { title, html, description } for one page id.
 const page = id => { const [title, html, description] = !pages.includes(id) && id !== 'not-found' ? views['not-found']() : by[id] ? product(by[id]) : views[id](); return { title: title ? `${title} | ${S.name}` : `${S.name} | ${headline}`, html, description }; };
 return { S, P, by, packs, free, has, pages, page, top, bottom, nav, section, card, buyLink, money, esc, ICON, headline };
