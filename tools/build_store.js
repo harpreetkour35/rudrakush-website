@@ -14,8 +14,8 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${v('site.css')}">`;
 const ICONS = `<meta name="theme-color" content="#0B0C0D">
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/icon-180.png">`;
+<link rel="icon" href="${v('img/icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${v('img/icon-180.png')}">`;
 const LABCSS = `<link rel="stylesheet" href="${v('lab.css')}">`, LABJS = `<script src="${v('lab.js')}"></script>`;
 const tail = `<script src="${v('store.js')}"></script>
 <script src="${v('peaks.js')}"></script>

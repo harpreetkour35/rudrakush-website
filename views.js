@@ -150,7 +150,7 @@ const top = id => `<a class="skip" href="#main">Skip to content</a>
 ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not exist yet, and visitors will not see them. The three Ableton templates are your real products.</p>' : ''}
 <header class="top"><a class="mark" href="${L('home')}" tabindex="-1" aria-hidden="true"><img src="${A}img/logo-rks.svg" alt="" width="72" height="72"></a>
   <a class="logo" href="${L('home')}" aria-label="${esc(S.name)}, home">${logo}</a>
-  <div class="topend"><nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="topend"><nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${i === 'about' ? S.artistSite : L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <a class="btn cta" href="${L(has.free ? 'free-pack' : 'packs')}">${has.free ? 'Get the free pack' : has.packs ? 'Browse packs' : 'Browse templates'}</a>
   <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
 const column = (h, l) => `<div><h3>${h}</h3><ul>${l.filter(Boolean).map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
