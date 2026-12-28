@@ -233,3 +233,6 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 .thisis .btn{gap:10px}.thisis .btn svg{width:18px;height:18px;fill:currentColor}
 .thisis :focus-visible{outline-color:#fff}
 @media(max-width:760px){.thisis .band{grid-template-columns:minmax(0,1fr)}.thisis .cover{max-width:380px}}
+/* product page: prices stay on one line and the old price starts at the left edge */
+.sub li span{flex:none}.sub li a{flex:1}
+.prod .big+.was{margin-left:0}
