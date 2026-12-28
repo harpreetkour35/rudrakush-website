@@ -160,7 +160,7 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 #pTime{font-variant-numeric:tabular-nums;width:4ch}
 .x{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;flex:none}
 
-@media(max-width:1240px){
+@media(max-width:1000px){
  .menubtn{display:block}
  .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--black);flex-direction:column;padding:8px var(--g) 20px;margin:0;border-top:1px solid var(--line)}
  .top nav.open{display:flex}.top nav a{font-size:20px;padding:11px 0;border:0}
@@ -210,15 +210,13 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 .logo span,.top .cta{white-space:nowrap}
 @media(max-width:600px){.top .logo{font-size:11.5px}}
 
-/* header: logo left, name in the middle, menu right */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;min-height:96px}
-.mark{justify-self:start;display:block}.mark img{width:72px;height:72px}
-.top .logo{font-size:20px;text-align:center;white-space:nowrap}.top .logo span{display:inline}.top .logo span+span::before{content:' '}
+/* header: logo and name together on the left, menu on the right */
+.top{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;min-height:96px}
+.mark{display:block}.mark img{width:72px;height:72px}
+.top .logo{font-size:18px}.logo span+span{color:var(--red)}
 .topend{justify-self:end;display:flex;align-items:center;gap:20px}.top nav{margin:0}
-@media(max-width:1240px){.topend{gap:12px}}
-@media(max-width:760px){.top{min-height:76px;gap:10px}.mark img{width:56px;height:56px}.top .cta{display:none}.top .logo{font-size:15px}.top .logo span{display:block}.top .logo span+span::before{content:none}}
-@media(min-width:1400px){.top .logo{font-size:18px}}
-@media(min-width:761px) and (max-width:1399px){.top .logo{font-size:18px}.top .logo span{display:block}.top .logo span+span::before{content:none}}
+@media(max-width:1000px){.topend{gap:12px}}
+@media(max-width:760px){.top{min-height:76px;gap:12px}.mark img{width:56px;height:56px}.top .cta{display:none}.top .logo{font-size:15px}}
 /* demo: the six basslines sit under their part of the waveform */
 .hero.pack .audition{align-items:start}.hero.pack .audition>.pp,.hero.pack .audition>div:not(.demo){align-self:start}
 .hero.pack .audition>div:not(.demo){min-height:52px;display:flex;flex-direction:column;justify-content:center}

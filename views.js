@@ -17,7 +17,7 @@ const headline = `${has.packs && has.templates ? 'Sample packs and Ableton templ
 const types = ['All', ...new Set(packs.map(p => p.type))].filter((t, i, l) => l.length > 2 || i === 0);
 const faq = FAQ.filter(([, , need]) => !need || has[need]);
 const worth = b => b.items.reduce((t, i) => t + by[i].price, 0);
-const nav = [['packs', has.packs ? 'Packs' : 'Templates'], has.courses && ['courses', 'Courses'], has.bundles && ['bundles', 'Bundles'], ['about', 'About'], ['help', 'Help']].filter(Boolean);
+const nav = [['packs', has.packs ? 'Packs' : 'Templates'], has.courses && ['courses', 'Courses'], has.bundles && ['bundles', 'Bundles'], ['about', 'Artist'], ['help', 'Help']].filter(Boolean);
 const section = id => by[id] ? { Course: 'courses', Bundle: 'bundles', 'Free pack': 'free-pack' }[by[id].type] || 'packs' : id;
 
 /* ---------- pieces ---------- */
@@ -148,7 +148,7 @@ const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includ
 const logo = S.logo.map(l => `<span>${esc(l)}</span>`).join('');
 const top = id => `<a class="skip" href="#main">Skip to content</a>
 ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not exist yet, and visitors will not see them. The three Ableton templates are your real products.</p>' : ''}
-<header class="top"><a class="mark" href="${L('home')}" tabindex="-1" aria-hidden="true"><img src="${A}img/logo-rks.svg" alt="" width="72" height="72"></a>
+<header class="top"><a class="mark" href="${L('home')}" tabindex="-1" aria-hidden="true"><img src="${A}img/logo-rks.svg?v=2" alt="" width="72" height="72"></a>
   <a class="logo" href="${L('home')}" aria-label="${esc(S.name)}, home">${logo}</a>
   <div class="topend"><nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${i === 'about' ? S.artistSite : L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <a class="btn cta" href="${L(has.free ? 'free-pack' : 'packs')}">${has.free ? 'Get the free pack' : has.packs ? 'Browse packs' : 'Browse templates'}</a>
@@ -156,7 +156,7 @@ ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not e
 const column = (h, l) => `<div><h3>${h}</h3><ul>${l.filter(Boolean).map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 const bottom = `<footer id="foot"><div><a class="logo" href="${L('home')}">${logo}</a><p style="margin-top:14px;max-width:34ch;color:#c9c0c1">${esc(headline)}.</p></div>
   ${column('Shop', [[packsName, L('packs')], has.courses && ['Courses', L('courses')], has.bundles && ['Bundles', L('bundles')], has.free && ['Free pack', L('free-pack')]])}
-  ${column('Support', [['Help', L('help')], ['Licence', L('licence')], has.policies && ['Refunds', L('refunds')], ['Privacy', L('privacy')], has.policies && ['Terms', L('terms')], ['About', L('about')]])}
+  ${column('Support', [['Help', L('help')], ['Licence', L('licence')], has.policies && ['Refunds', L('refunds')], ['Privacy', L('privacy')], has.policies && ['Terms', L('terms')], ['Artist', S.artistSite]])}
   ${column('Follow', [['YouTube', S.youtube], ['Instagram', S.instagram], ['SoundCloud', S.soundcloud], ['Spotify', S.spotify]])}
   <small>© ${new Date().getFullYear()} ${esc(S.name)}</small></footer>
 <div class="player" id="player" hidden role="region" aria-label="Audio preview"><button class="pp" id="pPlay" type="button" aria-label="Play">${ICON.play}</button><a id="pName" href="${L('home')}"></a>
