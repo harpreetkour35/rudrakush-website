@@ -3,30 +3,35 @@
 const fs = require('fs'), path = require('path');
 global.window = global;
 for (const f of ['store.js', 'peaks.js', 'views.js']) require(path.resolve(f));
-const site = makeSite({ SITE, PRODUCTS, FAQ, PEAKS, link: PAGE_LINK, assets: '/', preview: false });
+const LAB = fs.readFileSync('tools/lab.html', 'utf8');
+// ?v= changes whenever a file changes, so returning visitors never get an old copy
+const v = f => `/${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`;
+const site = makeSite({ LAB, SITE, PRODUCTS, FAQ, PEAKS, link: PAGE_LINK, assets: '/', preview: false });
 const { S, by, esc } = site, D = S.domain.replace(/\/$/, '');
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wght@900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/site.css">`;
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap">
+<link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${v('site.css')}">`;
 const ICONS = `<meta name="theme-color" content="#0B0C0D">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">`;
-const tail = `<script src="/store.js"></script>
-<script src="/peaks.js"></script>
-<script src="/views.js"></script>
-<script src="/app.js"></script>
+const LABCSS = `<link rel="stylesheet" href="${v('lab.css')}">`, LABJS = `<script src="${v('lab.js')}"></script>`;
+const tail = `<script src="${v('store.js')}"></script>
+<script src="${v('peaks.js')}"></script>
+<script src="${v('views.js')}"></script>
+<script src="${v('app.js')}"></script>
 </body>
 </html>
 `;
 const body = (id, html) => `${site.top(id)}
 <main id="main" tabindex="-1">${html}</main>
 ${site.bottom}
-${tail}`;
+${by[id] && by[id].lab ? tail.replace('</body>', LABJS + '\n</body>') : tail}`;
 function write(file, text) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }
 for (const id of site.pages) {
   const p = site.page(id), url = D + PAGE_LINK(id), prod = by[id];
-  const img = D + '/' + (prod ? prod.img : 'img/share.jpg');
+  const img = D + '/' + (prod ? prod.img : 'img/share-afterhour.jpg');
   const ld = id === 'home'
     ? { '@context': 'https://schema.org', '@type': 'Organization', name: S.name, url: D + '/', logo: D + '/img/icon-180.png', sameAs: [S.youtube, S.instagram, S.soundcloud, S.spotify] }
     : prod ? { '@context': 'https://schema.org', '@type': 'Product', name: prod.name, description: prod.line, category: prod.type, brand: { '@type': 'Brand', name: S.name }, image: img, offers: { '@type': 'Offer', price: prod.price.toFixed(2), priceCurrency: 'CAD', availability: 'https://schema.org/InStock', url } } : null;
@@ -47,7 +52,7 @@ for (const id of site.pages) {
 <meta name="twitter:card" content="summary_large_image">
 ${ICONS}
 ${FONTS}
-${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}</head>
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n` : ''}${prod && prod.lab ? LABCSS + '\n' : ''}</head>
 <body data-page="${id}">
 `;
   write(id === 'home' ? 'index.html' : PAGE_LINK(id).slice(1) + 'index.html', head + body(id, p.html));
@@ -76,11 +81,11 @@ write('test/index.html', `<!DOCTYPE html>
 <meta name="robots" content="noindex">
 ${ICONS}
 ${FONTS}
-<link rel="stylesheet" href="/lab.css">
+${LABCSS}
 </head>
 <body data-page="test">
 ${site.top('test')}
-<main id="main" tabindex="-1">${fs.readFileSync('tools/lab.html', 'utf8')}</main>
+<main id="main" tabindex="-1">${LAB}</main>
 ${site.bottom}
-${tail.replace('<script src="/app.js"></script>', '<script src="/app.js"></script>\n<script src="/lab.js"></script>')}`);
+${tail.replace('</body>', LABJS + '\n</body>')}`);
 console.log('built', site.pages.length + 2, 'pages');

@@ -99,6 +99,7 @@ function start(){
   if('bass' in state.pending){if(state.pending.bass)state.lanes.bass=state.pending.bass;else delete state.lanes.bass;delete state.pending.bass}
   if(state.lanes.bass)loadLoop(state.lanes.bass).catch(()=>say('That loop could not load'));
   renderRack();
+  dispatchEvent(new Event('lab-play'));
   playing=true;step=0;abs=0;bassNow=null;queue=[];nextT=ac.currentTime+.08;schedule();timer=setInterval(schedule,25);
   setPlayBtn();
 }
@@ -202,6 +203,7 @@ rack.addEventListener('click',e=>{
   if(m){const l=laneOf[m.dataset.mute];l.muted=!l.muted;if(l.g)l.g.gain.setTargetAtTime(l.muted?0:1,ac.currentTime,.01);renderLane(l.id)}
   if(x)removeLane(x.dataset.del);
 });
+addEventListener('demo-play',()=>{if(playing)stop()});
 $('play').addEventListener('click',()=>{if(playing)stop();else start()});
 $('clear')&&$('clear').addEventListener('click',()=>{if(playing&&state.lanes.bass)state.pending.bass=null;else{delete state.lanes.bass;delete state.pending.bass}renderLane('bass');update();say('Bassline removed')});
 function surprise(silent){

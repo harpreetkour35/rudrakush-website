@@ -49,7 +49,8 @@ function play(id) {
   $('player').hidden = false; $('pName').textContent = p.name; $('pName').href = link(id);
   $('pWave').innerHTML = PEAKS[p.audio].map(h => `<i style="height:${Math.max(6, h)}%"></i>`).join(''); start();
 }
-function start() { au.play().catch(e => { if (e.name !== 'AbortError') say('This preview could not play.'); }); }
+addEventListener('lab-play', () => au.pause());
+function start() { dispatchEvent(new Event('demo-play')); au.play().catch(e => { if (e.name !== 'AbortError') say('This preview could not play.'); }); }
 function seek(f) { if (au.duration) { au.currentTime = Math.max(0, Math.min(.999, f)) * au.duration; paint(); } }
 for (const e of ['play', 'pause', 'timeupdate', 'ended']) au.addEventListener(e, paint);
 

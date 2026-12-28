@@ -1,7 +1,7 @@
 // Draws every page from store.js. Used by the preview in the browser and by build.js when it writes the real site.
 // env.link turns a page id into an address. env.preview shows placeholders and draft notes.
 (typeof window === 'object' ? window : globalThis).makeSite = env => {
-const { SITE: S, PRODUCTS: P, FAQ, PEAKS, link: L, assets: A = '', preview = false } = env;
+const { LAB = '', SITE: S, PRODUCTS: P, FAQ, PEAKS, link: L, assets: A = '', preview = false } = env;
 const by = Object.fromEntries(P.map(p => [p.id, p]));
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const money = n => n ? S.currency + (n % 1 ? n.toFixed(2) : n) : 'Free';
@@ -24,11 +24,13 @@ const section = id => by[id] ? { Course: 'courses', Bundle: 'bundles', 'Free pac
 const tag = (p, inline) => p.placeholder ? `<span class="tag${inline ? ' in' : ''}">Placeholder</span>` : '';
 const playBtn = p => p.audio ? `<button class="pp" type="button" data-play="${p.id}" aria-label="Play ${esc(p.name)} preview">${ICON.play}</button>` : '';
 const wave = p => `<div class="wave" data-wave="${p.id}" aria-hidden="true">${PEAKS[p.audio].map(h => `<i style="height:${Math.max(6, h)}%"></i>`).join('')}</div>`;
-const cover = (p, sq) => p.items && p.img ? `<img src="${A}${sq && p.square || p.img}" alt="" loading="lazy">` : p.items ? `<div class="stack3${p.items.length === 2 ? ' two' : ''}">${p.items.map(i => `<img src="${A}${by[i].img}" alt="">`).join('')}</div>` : `<img src="${A}${p.img}" alt="" loading="lazy" width="800" height="800">`;
+const cover = (p, sq) => p.items && p.img ? `<img src="${A}${sq && p.square || p.img}" alt="" loading="lazy">` : p.items ? `<div class="stack3${p.items.length === 2 ? ' two' : ''}">${p.items.map(i => `<img src="${A}${by[i].img}" alt="">`).join('')}</div>` : `<img src="${A}${p.img}" alt="" loading="lazy">`;
+// Cards are 16:9 so template artwork shows in full. A square cover sits whole on a blurred copy of itself.
+const cardArt = p => p.items || p.wide ? cover(p) : `<img class="blur" src="${A}${p.img}" alt="" loading="lazy"><img class="whole" src="${A}${p.img}" alt="" loading="lazy">`;
 const buyLink = (p, c, t) => `<a class="${c}" href="${p.buy}" target="_blank" rel="noopener" aria-label="${t} ${esc(p.name)} on Gumroad">${t}</a>`;
 const cardBtn = p => p.buy ? buyLink(p, 'add', 'Buy') : `<a class="add" href="${L(p.id)}" aria-label="View ${esc(p.name)}">View</a>`;
 const mainBtn = p => p.buy ? buyLink(p, 'btn', 'Buy now') : '<span class="soon">Coming soon</span>';
-const card = p => `<li class="card"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cover(p, 1)}</a>${tag(p)}${playBtn(p)}</div>
+const card = p => `<li class="card"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cardArt(p)}</a>${tag(p)}${playBtn(p)}</div>
   <h3><a href="${L(p.id)}">${esc(p.name)}</a></h3><p class="meta">${p.type}, ${p.genre.toLowerCase()}</p>
   <div class="buy"><span class="price">${money(p.price)}</span>${cardBtn(p)}</div></li>`;
 const courseRow = p => `<li class="course"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cover(p)}</a>${tag(p)}</div>
@@ -52,7 +54,7 @@ const grid = l => `<ul class="grid${l.length === 3 ? ' three' : ''}">${l.map(car
 const legal = (t, d, s) => [t, `<section class="band page"><div class="legal"><h1>${t}</h1><p>${d}</p>${preview ? '<p><b>Draft wording. Read and confirm it before launch.</b></p>' : ''}
     ${s.filter(Boolean).map(([h, p]) => `<h2>${h}</h2><p>${esc(p)}</p>`).join('')}</div></section>`, d];
 const lessonsBand = `<section class="band mist"><div class="lessons"><div><h2>Learn for free first</h2><p style="margin-top:12px;max-width:56ch">Production walkthroughs are on YouTube. Follow a few before you decide what to buy.</p></div><a class="btn" href="${S.youtube}">Open the YouTube channel</a></div></section>`;
-const maker = h => `<section class="maker"><img src="${A}img/booth.jpg" alt="${esc(S.artist)} playing a DJ set"><div class="band"><${h}>Made by ${esc(S.artist)}</${h}>
+const maker = (h, photo) => `<section class="maker${photo ? '' : ' plain'}">${photo ? `<img src="${A}img/booth.jpg" alt="${esc(S.artist)} playing a DJ set">` : ''}<div class="band"><${h}>Made by ${esc(S.artist)}</${h}>
   <p>${esc(S.artist)} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house, with releases on the labels below.</p>
   <div class="row"><a class="btn w" href="${S.spotify}">Listen on Spotify</a><a class="btn o" href="${S.artistSite}">Music, DJ sets and bookings</a></div></div></section>
   <div class="band labels"><b>Music released on</b>${S.labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>`;
@@ -60,13 +62,14 @@ const maker = h => `<section class="maker"><img src="${A}img/booth.jpg" alt="${e
 /* ---------- views ---------- */
 const views = {
   home: () => { const f = featured, both = has.packs && has.courses; return ['', `
-    <section class="hero"><img class="shot" src="${A}img/portrait.jpg" alt="${esc(S.artist)}" fetchpriority="high">
-      <div class="herotext"><h1>${esc(headline)}</h1>
-      <p>Made by ${esc(S.artist)}. ${has.packs ? 'Download the sounds, open the projects and learn how the tracks are built.' : 'Open finished projects in Ableton Live and see how the tracks are built.'}</p>
-      <div class="row"><a class="btn w" href="${L('packs')}">Browse ${has.packs ? 'packs' : 'templates'}</a>${has.courses ? `<a class="btn o" href="${L('courses')}">See courses</a>` : `<a class="btn o" href="${S.youtube}">Watch free lessons</a>`}</div></div>
-      ${f ? `<div class="audition"><img src="${A}${f.img}" alt="">${playBtn(f)}<div><b><a href="${L(f.id)}">${esc(f.name)}</a></b><small>${f.placeholder ? 'Placeholder demo' : 'Demo'}, ${f.bpm} BPM</small></div>${wave(f)}<a class="btn w" href="${L(f.id)}">View pack</a></div>` : ''}</section>
-    <section class="band"><div class="sechead"><div><h2>${packsName}</h2><p>${f ? 'Press play to hear a pack before you buy it.' : 'Full Ableton Live 12 projects to open, take apart and learn from.'}</p></div><a class="more" href="${L('packs')}">See all</a></div>
-      ${grid(packs.slice(0, 4))}</section>
+    ${f ? `<section class="hero pack"><div class="herogrid"><div class="herotext"><p class="kick">Latest ${f.type.toLowerCase()}</p><h1>${esc(f.name)}</h1>
+      <p>${esc(f.line)}</p><span class="big">${money(f.price)}</span>
+      <div class="row">${mainBtn(f)}<a class="btn o" href="${L(f.id)}${f.lab ? '#try' : ''}">${f.lab ? 'Try the sounds' : 'View pack'}</a></div></div>
+      <a class="heroart" href="${L(f.id)}"><img src="${A}${f.img}" alt="${esc(f.name)} artwork" width="600" height="600" fetchpriority="high"></a></div>
+      <div class="audition">${playBtn(f)}<div><b><a href="${L(f.id)}">${esc(f.name)}</a></b><small>Demo, ${f.bpm} BPM</small></div>${wave(f)}</div></section>`
+    : `<section class="hero"><div class="herotext"><h1>${esc(headline)}</h1><p>Made by ${esc(S.artist)}.</p><div class="row"><a class="btn w" href="${L('packs')}">Browse templates</a></div></div></section>`}
+    <section class="band"><div class="sechead"><div><h2>${f && has.templates ? 'Ableton templates' : packsName}</h2><p>Full Ableton Live 12 projects to open, take apart and learn from.</p></div><a class="more" href="${L('packs')}">See all</a></div>
+      ${grid(packs.filter(p => p !== f).slice(0, 4))}</section>
     ${has.courses ? `<section class="band dark"><div class="sechead"><div><h2>Learn by finishing a track</h2><p>Follow one track from first kick to final master, and keep the project file.</p></div></div>${courseList()}</section>` : ''}
     ${has.bundles ? `<section class="band mist"><div class="sechead"><div><h2>${bundles[0].items.some(i => by[i].type === 'Course') ? 'Get the course with its sounds' : 'Save with a bundle'}</h2><p>Bundles cost less than buying each part.</p></div><a class="more" href="${L('bundles')}">See all bundles</a></div>${bundleBox(bundles[0])}</section>` : ''}
     ${has.free ? freeBand('h2') : ''}${maker('h2')}${has.free ? '' : lessonsBand}
@@ -82,7 +85,7 @@ const views = {
     ${courseBundles.length ? `<section class="band mist"><div class="sechead"><h2>Add the matching sounds</h2></div>${courseBundles.map(bundleBox).join('')}</section>` : ''}`, 'Video courses in Ableton Live, with the project files to follow along.'],
   bundles: () => ['Bundles', `<section class="band mist page"><h1>Bundles</h1><p>Pay less than buying each part.</p><div style="margin-top:36px">${bundles.map(bundleBox).join('')}</div></section>`, 'Packs, templates and courses together for less than buying each part.'],
   'free-pack': () => ['Free pack', freeBand('h1'), free ? free.line : ''],
-  about: () => ['About', maker('h1') + lessonsBand, `${S.artist} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house.`],
+  about: () => ['About', maker('h1', true) + lessonsBand, `${S.artist} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house.`],
   help: () => ['Help', `<section class="band page"><div class="faq"><div><h1>Help</h1><p>Email <a href="mailto:${S.email}">${S.email}</a></p><p style="margin-top:12px"><a class="more" href="${L('licence')}">Read the licence</a>${has.policies ? `<br><a class="more" href="${L('refunds')}">Read the refund policy</a>` : ''}<br><a class="more" href="${S.artistSite}">Bookings and collaborations</a></p></div><div>${faqList()}</div></div></section>`, 'Answers about downloads, licences, software and refunds, and how to get in touch.'],
   licence: () => legal('Licence', 'What you may do with the files you buy.', [
     has.packs && ['Sample packs and presets', 'You may use the sounds in your own commercial music without paying royalties. You may not resell, share or repackage them as sounds, or use them in another sample library.'],
@@ -109,17 +112,19 @@ const views = {
   'not-found': () => ['Page not found', `<section class="band page"><h1>This page is not here</h1><p>The link may be old or mistyped.</p><p style="margin-top:24px"><a class="btn" href="${L('home')}">Go to the home page</a></p></section>`],
 };
 const versions = p => p.versions ? `<fieldset class="vers" id="vers"><legend>Choose a version</legend>${p.versions.map(v => `<label><input type="radio" name="v" value="${v.price}" data-buy="${v.buy || ''}"${v.price === p.price ? ' checked' : ''}><span><b>${esc(v.name)}</b><small>${esc(v.what)}</small></span><b>${money(v.price)}</b></label>`).join('')}</fieldset>` : '';
+const details = p => `<div class="sub"><h2>What you get</h2>${p.items ? itemList(p) : `<ul>${p.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`}</div>
+    ${p.needs ? `<div class="sub"><h2>What you need</h2><p>${esc(p.needs)}</p></div>` : ''}`;
 const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includes(p.type) ? [] : [by[p.pair], ...P.filter(o => o !== p && o !== by[p.pair] && o.genre === p.genre && o.img && o !== free), ...packs.filter(o => o !== p && o.genre !== p.genre)].filter(Boolean).filter((o, i, l) => l.indexOf(o) === i).slice(0, p.pair && by[p.pair] ? 4 : 3); return [p.name, `<section class="band page">
   <p class="crumb"><a href="${L(type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : 'packs')}">Back to ${type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : has.packs ? 'packs' : 'templates'}</a></p>
-  <div class="prod"><div><div class="art"${p.items ? ' style="aspect-ratio:' + (p.img ? '16/9' : '3/2') + '"' : ''}>${cover(p)}</div>
+  <div class="prod"><div><div class="art"${p.items ? ' style="aspect-ratio:' + (p.img ? '16/9' : '3/2') + '"' : p.wide ? ' style="aspect-ratio:16/9"' : ''}>${cover(p)}</div>
     ${p.audio ? `<div class="listen">${playBtn(p)}${wave(p)}</div>` : ''}</div>
   <div><h1>${esc(p.name)}</h1><p class="meta" style="margin-top:10px">${type}, ${p.genre.toLowerCase()}${tag(p, 1)}</p><p class="lead">${esc(p.line)}</p>
     ${p.items ? priceLine(p) + '<br>' : `<span class="big" id="price">${money(p.price)}</span>${versions(p)}`}
-    <div id="buyBox">${mainBtn(p)}</div><p class="note">${p.buy ? 'Secure checkout and instant download on Gumroad.' + (type === 'Template' ? ' For learning, not for release.' : '') : 'Not on sale yet.' + (has.free ? ` <a href="${L('free-pack')}">Get the free pack</a> and hear when it is out.` : '')}</p>
+    <div id="buyBox">${mainBtn(p)}</div>${p.lab ? '<a class="btn o try" href="#try">Try the sounds</a>' : ''}<p class="note">${p.buy ? 'Secure checkout and instant download on Gumroad.' + (type === 'Template' ? ' For learning, not for release.' : '') : 'Not on sale yet.' + (has.free ? ` <a href="${L('free-pack')}">Get the free pack</a> and hear when it is out.` : '')}</p>
     ${p.bpm || p.length ? `<dl class="specs">${[['Preview tempo', p.bpm && p.bpm + ' BPM'], ['Preview key', p.key], ['Length', p.length], ['Level', p.level]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
     ${p.lessons ? `<div class="sub"><h2>Lessons</h2><ol>${p.lessons.map(([a, b]) => `<li><span>${esc(a)}</span><span class="meta">${b}</span></li>`).join('')}</ol></div>` : ''}
-    <div class="sub"><h2>What you get</h2>${p.items ? itemList(p) : `<ul>${p.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`}</div>
-    ${p.needs ? `<div class="sub"><h2>What you need</h2><p>${esc(p.needs)}</p></div>` : ''}</div></div></section>
+    ${p.lab ? '' : details(p)}</div></div></section>
+  ${p.lab ? `${LAB}<section class="band"><div class="twocol">${details(p)}</div></section>` : ''}
   ${rel.length ? `<section class="band mist"><div class="sechead"><h2>Goes well with</h2></div>${grid(rel)}</section>` : ''}`, p.line]; };
 
 /* ---------- header and footer, shared by every page ---------- */

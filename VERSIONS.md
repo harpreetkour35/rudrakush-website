@@ -1,5 +1,11 @@
 # Saved versions of rudrakush.com
 
+## Afterhour home page and groove lab on the product page (27 Dec 2026, live)
+
+Afterhour Vol 1 leads the home page instead of the portrait, templates use their real artwork (`covers/`),
+titles use Anybody Black in its wide cut (`fonts/anybody.woff2`), and the groove lab sits on the Afterhour product page.
+The version before this is saved on the branch **before-afterhour-home-2026-12-27**.
+
 
 
 

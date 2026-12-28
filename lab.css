@@ -4,8 +4,8 @@
 .gl{background:radial-gradient(60% 70% at 100% 0%,rgba(241,45,36,.28) 0%,transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(255,84,37,.16) 0%,transparent 70%),var(--black);color:#fff;padding:40px 0 56px}
 .gl .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .gl .intro{padding-top:8px}
-.gl .intro h1{font-size:clamp(28px,4.3vw,60px);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-wrap:nowrap}
-@media(max-width:700px){.gl .intro h1{white-space:normal;text-wrap:balance;font-size:clamp(28px,8vw,40px)}}
+.gl .intro h2{font-size:clamp(28px,4.3vw,60px);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-wrap:nowrap}
+@media(max-width:700px){.gl .intro h2{white-space:normal;text-wrap:balance;font-size:clamp(28px,8vw,40px)}}
 .gl .intro p{color:#a9a59d;margin-top:16px;max-width:40ch;font-size:17px}
 .gl .how{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 24px}
 .gl .how li{display:flex;gap:12px;align-items:center;color:#F2F0EB}
@@ -15,7 +15,7 @@
 @media(hover:none){.gl .silent{display:block}
 }
 @media(max-width:860px){.gl .intro{grid-template-columns:minmax(0,1fr)}
-.gl .intro h1{grid-row:auto}
+.gl .intro h2{grid-row:auto}
 .gl .how{display:none}
 }
 .gl .lab{background:#17191B;border:1px solid #2b2e31;border-radius:10px;padding:16px;box-shadow:0 30px 80px #000a}
@@ -143,3 +143,7 @@
 .gl .lane.fixed{min-height:36px}
 .gl .lane.fixed .slot{align-self:center}
 .gl .rack #lane-kick{margin-top:6px}
+
+/* on a product page: same width and heading font as the rest of the shop */
+.gl{scroll-margin-top:68px}
+.gl .intro h2{font-family:var(--head);font-weight:900;font-stretch:150%;text-transform:uppercase}
