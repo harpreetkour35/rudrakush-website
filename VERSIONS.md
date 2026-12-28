@@ -1,5 +1,10 @@
 # Saved versions of rudrakush.com
 
+## Afterhour page: artwork left, play area right (27 Dec 2026, live)
+
+The product details and the groove lab are one section: artwork, price and Buy on the left, the play area on the right.
+The version before this is saved on the branch **before-side-by-side-2026-12-27**.
+
 ## Afterhour home page and groove lab on the product page (27 Dec 2026, live)
 
 Afterhour Vol 1 leads the home page instead of the portrait, templates use their real artwork (`covers/`),

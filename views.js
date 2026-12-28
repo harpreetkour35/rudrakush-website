@@ -114,17 +114,27 @@ const views = {
 const versions = p => p.versions ? `<fieldset class="vers" id="vers"><legend>Choose a version</legend>${p.versions.map(v => `<label><input type="radio" name="v" value="${v.price}" data-buy="${v.buy || ''}"${v.price === p.price ? ' checked' : ''}><span><b>${esc(v.name)}</b><small>${esc(v.what)}</small></span><b>${money(v.price)}</b></label>`).join('')}</fieldset>` : '';
 const details = p => `<div class="sub"><h2>What you get</h2>${p.items ? itemList(p) : `<ul>${p.inside.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`}</div>
     ${p.needs ? `<div class="sub"><h2>What you need</h2><p>${esc(p.needs)}</p></div>` : ''}`;
-const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includes(p.type) ? [] : [by[p.pair], ...P.filter(o => o !== p && o !== by[p.pair] && o.genre === p.genre && o.img && o !== free), ...packs.filter(o => o !== p && o.genre !== p.genre)].filter(Boolean).filter((o, i, l) => l.indexOf(o) === i).slice(0, p.pair && by[p.pair] ? 4 : 3); return [p.name, `<section class="band page">
+// A pack with the groove lab: artwork, price and Buy on the left, the play area on the right.
+const labBox = LAB.slice(LAB.indexOf('<div class="lab"'), LAB.lastIndexOf('</div>', LAB.lastIndexOf('</section>') - 1));
+const labProduct = p => `<section class="gl labprod"><div class="wrap">
+  <p class="crumb"><a href="${L('packs')}">Back to packs</a></p>
+  <div class="cols"><div class="info"><div class="art">${cover(p)}</div>
+    <h1>${esc(p.name)}</h1><p class="meta">${p.type}, ${p.genre.toLowerCase()}</p>
+    <span class="big" id="price">${money(p.price)}</span><div id="buyBox">${mainBtn(p)}</div>
+    <p class="note">${p.buy ? 'Secure checkout and instant download on Gumroad.' : 'Not on sale yet.'}</p></div>
+  <div class="try" id="try"><h2>Explore the sounds before you buy</h2>
+  ${labBox}</div></div></div></section>`;
+const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includes(p.type) ? [] : [by[p.pair], ...P.filter(o => o !== p && o !== by[p.pair] && o.genre === p.genre && o.img && o !== free), ...packs.filter(o => o !== p && o.genre !== p.genre)].filter(Boolean).filter((o, i, l) => l.indexOf(o) === i).slice(0, p.pair && by[p.pair] ? 4 : 3); return [p.name, `${p.lab ? labProduct(p) : `<section class="band page">
   <p class="crumb"><a href="${L(type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : 'packs')}">Back to ${type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : has.packs ? 'packs' : 'templates'}</a></p>
   <div class="prod"><div><div class="art"${p.items ? ' style="aspect-ratio:' + (p.img ? '16/9' : '3/2') + '"' : p.wide ? ' style="aspect-ratio:16/9"' : ''}>${cover(p)}</div>
     ${p.audio ? `<div class="listen">${playBtn(p)}${wave(p)}</div>` : ''}</div>
   <div><h1>${esc(p.name)}</h1><p class="meta" style="margin-top:10px">${type}, ${p.genre.toLowerCase()}${tag(p, 1)}</p><p class="lead">${esc(p.line)}</p>
     ${p.items ? priceLine(p) + '<br>' : `<span class="big" id="price">${money(p.price)}</span>${versions(p)}`}
-    <div id="buyBox">${mainBtn(p)}</div>${p.lab ? '<a class="btn o try" href="#try">Try the sounds</a>' : ''}<p class="note">${p.buy ? 'Secure checkout and instant download on Gumroad.' + (type === 'Template' ? ' For learning, not for release.' : '') : 'Not on sale yet.' + (has.free ? ` <a href="${L('free-pack')}">Get the free pack</a> and hear when it is out.` : '')}</p>
+    <div id="buyBox">${mainBtn(p)}</div><p class="note">${p.buy ? 'Secure checkout and instant download on Gumroad.' + (type === 'Template' ? ' For learning, not for release.' : '') : 'Not on sale yet.' + (has.free ? ` <a href="${L('free-pack')}">Get the free pack</a> and hear when it is out.` : '')}</p>
     ${p.bpm || p.length ? `<dl class="specs">${[['Preview tempo', p.bpm && p.bpm + ' BPM'], ['Preview key', p.key], ['Length', p.length], ['Level', p.level]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
     ${p.lessons ? `<div class="sub"><h2>Lessons</h2><ol>${p.lessons.map(([a, b]) => `<li><span>${esc(a)}</span><span class="meta">${b}</span></li>`).join('')}</ol></div>` : ''}
-    ${p.lab ? '' : details(p)}</div></div></section>
-  ${p.lab ? `${LAB}<section class="band"><div class="twocol">${details(p)}</div></section>` : ''}
+    ${details(p)}</div></div></section>`}
+  ${p.lab ? `<section class="band"><div class="twocol">${details(p)}</div></section>` : ''}
   ${rel.length ? `<section class="band mist"><div class="sechead"><h2>Goes well with</h2></div>${grid(rel)}</section>` : ''}`, p.line]; };
 
 /* ---------- header and footer, shared by every page ---------- */

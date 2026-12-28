@@ -203,7 +203,6 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 .heroart{display:block}.heroart img{width:100%;height:auto;box-shadow:0 30px 80px #000a;transition:transform .4s}.heroart:hover img{transform:scale(1.015)}
 .hero.pack .audition{grid-template-columns:56px minmax(0,220px) minmax(0,1fr)}
 .maker.plain .band>*{max-width:640px}
-.prod .try{margin-top:10px}
 .twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}.twocol .sub{margin:0}
 @media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}.heroart{order:-1;max-width:460px;width:100%}}
 @media(max-width:760px){.twocol{grid-template-columns:minmax(0,1fr)}}

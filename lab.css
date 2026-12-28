@@ -147,3 +147,29 @@
 /* on a product page: same width and heading font as the rest of the shop */
 .gl{scroll-margin-top:68px}
 .gl .intro h2{font-family:var(--head);font-weight:900;font-stretch:150%;text-transform:uppercase}
+
+/* Afterhour product page: artwork and Buy on the left, play area on the right */
+.gl.labprod{padding:28px 0 64px}
+.gl.labprod .wrap{display:block;max-width:none;padding:0 max(var(--g),calc((100% - 1240px)/2))}
+.labprod .cols{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:36px;align-items:start;margin-top:18px}
+.labprod .art{border-radius:6px}
+.labprod h1{font-size:clamp(22px,2.3vw,32px);margin-top:20px}
+.labprod .meta{margin-top:8px}
+.labprod .big{display:block;margin:14px 0}
+.labprod .info .btn{width:100%}
+.labprod .note{font-size:14px;color:var(--soft);margin-top:10px}
+.labprod .try{scroll-margin-top:80px}
+.labprod .try h2{font-size:clamp(20px,2.15vw,31px);line-height:1.1;margin-bottom:16px}
+.labprod .labbody{grid-template-columns:minmax(0,1fr)}
+.labprod .main,.labprod .side{grid-column:1;grid-row:auto}
+.labprod .side{order:2}
+.labprod .side .packs,.labprod .glbuy{display:none}
+.labprod .side .lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-height:152px;overflow-y:auto}
+.labprod .side .chip{width:auto}
+.labprod .side .chip small{margin-left:auto}
+@media(max-width:1100px){.labprod .side .lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.labprod .cols{grid-template-columns:minmax(0,1fr)}
+.labprod .side .lib{max-height:236px}}
+.labprod .info{position:relative;z-index:1}
+@media(min-width:1101px){.labprod .try h2{white-space:nowrap;font-size:min(1.72vw,23.4px)}}
+@media(max-width:860px){.labprod .try{scroll-margin-top:12px}}
