@@ -1,5 +1,11 @@
 # Saved versions of rudrakush.com
 
+## Loop clips removed from every saved version (27 Dec 2026)
+
+The 44 bassline clips that are not previews were deleted from the whole project history, on every branch, because the project is public.
+Older versions can still be restored, but only the six preview loops will play in them.
+Nothing in the shop links to `artist/` any more. The page itself stays online.
+
 ## Six preview loops, Spotify playlist, labels list (27 Dec 2026, live)
 
 Only Immersive, Dissonant, Crisp, Mesmeric, Throbbing and Vein can be previewed; the other 44 loops are off the site.
