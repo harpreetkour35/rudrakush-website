@@ -1,4 +1,4 @@
-// Builds the shop pages (home, packs, about, help, licence, privacy, 404 and one page per product)
+// Builds the shop pages (home, packs, help, licence, privacy, 404 and one page per product)
 // from store.js, peaks.js and views.js. Run from the site folder: node tools/build_store.js
 const fs = require('fs'), path = require('path');
 global.window = global;
@@ -88,4 +88,17 @@ ${site.top('test')}
 <main id="main" tabindex="-1">${LAB}</main>
 ${site.bottom}
 ${tail.replace('</body>', LABJS + '\n</body>')}`);
+// Old addresses that are no longer pages send visitors to the shop. The artist page is saved on the branch artist-page-saved-2026-12-27.
+for (const old of ['artist', 'about']) write(old + '/index.html', `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(S.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${D}/">
+<meta http-equiv="refresh" content="0; url=/">
+</head>
+<body><p><a href="/">Go to ${esc(S.name)}</a></p></body>
+</html>
+`);
 console.log('built', site.pages.length + 2, 'pages');

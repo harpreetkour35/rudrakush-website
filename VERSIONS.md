@@ -1,5 +1,11 @@
 # Saved versions of rudrakush.com
 
+## Shop only, artist page off the site (27 Dec 2026, live)
+
+The Artist menu link is gone, and `artist/` and `about/` send visitors to the home page. The full artist page is saved on the
+branch **artist-page-saved-2026-12-27**. To bring it back: `git checkout artist-page-saved-2026-12-27 -- artist/index.html`,
+then remove 'artist' from the old addresses list in `tools/build_store.js`. The song pages at `releases/` stay online.
+
 ## Logo header, six-bassline demo, This is Rudra Kush (27 Dec 2026, live)
 
 RKS logo left and the name centred in a taller header. On the Afterhour page the six previews sit to the right of the tracks.
