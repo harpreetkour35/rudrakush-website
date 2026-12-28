@@ -145,7 +145,7 @@
 .gl .rack #lane-kick{margin-top:6px}
 
 /* on a product page: same width and heading font as the rest of the shop */
-.gl{scroll-margin-top:68px}
+.gl{scroll-margin-top:96px}
 .gl .intro h2{font-family:var(--head);font-weight:900;font-stretch:150%;text-transform:uppercase}
 
 /* Afterhour product page: artwork and Buy on the left, play area on the right */
@@ -158,7 +158,7 @@
 .labprod .big{display:block;margin:14px 0}
 .labprod .info .btn{width:100%}
 .labprod .note{font-size:14px;color:var(--soft);margin-top:10px}
-.labprod .try{scroll-margin-top:80px}
+.labprod .try{scroll-margin-top:112px}
 .labprod .try h2{font-size:clamp(20px,2.15vw,31px);line-height:1.1;margin-bottom:16px}
 .labprod .labbody{grid-template-columns:minmax(0,1fr)}
 .labprod .main,.labprod .side{grid-column:1;grid-row:auto}
@@ -173,3 +173,18 @@
 .labprod .info{position:relative;z-index:1}
 @media(min-width:1101px){.labprod .try h2{white-space:nowrap;font-size:min(1.72vw,23.4px)}}
 @media(max-width:860px){.labprod .try{scroll-margin-top:12px}}
+
+/* wide screens: the six basslines sit to the right of the tracks, and both columns end on the same line */
+@media(min-width:1101px){
+.labprod .cols{grid-template-columns:minmax(0,34fr) minmax(0,66fr);align-items:stretch}
+.labprod .try{display:flex;flex-direction:column}
+.labprod .lab{flex:1;display:flex;flex-direction:column}
+.labprod .labbody{flex:1;grid-template-columns:minmax(0,1fr) 232px;gap:12px}
+.labprod .main{grid-column:1;grid-row:1;display:grid}
+.labprod .side{grid-column:2;grid-row:1;order:0;padding:10px}
+.labprod .rack{grid-template-rows:minmax(92px,1.7fr) repeat(4,minmax(40px,1fr))}
+.labprod .rack #lane-kick{margin-top:0}
+.labprod .sidehead{white-space:nowrap}
+.labprod .side .chip small{white-space:nowrap}.labprod .side .chip.inuse::after{content:none}
+.labprod .side .lib{flex:1;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(44px,1fr);max-height:none;overflow:visible}
+}

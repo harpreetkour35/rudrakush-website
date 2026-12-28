@@ -39,6 +39,7 @@ function paint() {
   const on = !au.paused, f = au.duration ? au.currentTime / au.duration : 0;
   document.querySelectorAll('[data-play]').forEach(b => { const a = on && b.dataset.play === cur; if (b.dataset.on !== String(a)) { b.dataset.on = a; b.innerHTML = a ? ICON.pause : ICON.play; b.setAttribute('aria-label', `${a ? 'Pause' : 'Play'} ${by[b.dataset.play].name} preview`); } });
   document.querySelectorAll('.wave').forEach(w => { const mine = w.id === 'pWave' || w.dataset.wave === cur, n = w.children.length; [...w.children].forEach((b, i) => b.classList.toggle('on', mine && i / n < f)); });
+  document.querySelectorAll('[data-part]').forEach(b => { const n = b.parentNode.children.length; b.classList.toggle('on', b.dataset.of === cur && (on || f > 0) && Math.min(n - 1, Math.floor(f * n)) === +b.dataset.part); });
   if (!cur) return;
   $('pPlay').innerHTML = on ? ICON.pause : ICON.play; $('pPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
   const s = Math.floor(au.currentTime); $('pTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('pWave').setAttribute('aria-valuenow', Math.round(f * 100));
@@ -51,15 +52,21 @@ function play(id) {
 }
 addEventListener('lab-play', () => au.pause());
 function start() { dispatchEvent(new Event('demo-play')); au.play().catch(e => { if (e.name !== 'AbortError') say('This preview could not play.'); }); }
+function playPart(id, i, n) {
+  const go = () => { seek(i / n + .0005); if (au.paused) start(); };
+  if (cur !== id) play(id);
+  au.readyState ? go() : au.addEventListener('loadedmetadata', go, { once: true });
+}
 function seek(f) { if (au.duration) { au.currentTime = Math.max(0, Math.min(.999, f)) * au.duration; paint(); } }
 for (const e of ['play', 'pause', 'timeupdate', 'ended']) au.addEventListener(e, paint);
 
 /* ---------- events ---------- */
 const closeMenu = () => { $('nav').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); };
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-play],[data-type],[data-wave],#reset,#nav a'); if (!t) return;
+  const t = e.target.closest('[data-part],[data-play],[data-type],[data-wave],#reset,#nav a'); if (!t) return;
   const d = t.dataset;
-  if (d.play) play(d.play);
+  if (d.part) playPart(d.of, +d.part, t.parentNode.children.length);
+  else if (d.play) play(d.play);
   else if (d.type) { F.type = d.type; results(); }
   else if (d.wave) { const r = t.getBoundingClientRect(), f = (e.clientX - r.left) / r.width; if (cur !== d.wave) play(d.wave); else seek(f); }
   else if (t.id === 'reset') { Object.assign(F, { q: '', genre: '', sort: '', type: 'All' }); $('q').value = $('genre').value = $('sort').value = ''; results(); $('q').focus(); }

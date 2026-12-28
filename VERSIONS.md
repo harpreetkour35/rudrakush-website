@@ -1,5 +1,11 @@
 # Saved versions of rudrakush.com
 
+## Logo header, six-bassline demo, This is Rudra Kush (27 Dec 2026, live)
+
+RKS logo left and the name centred in a taller header. On the Afterhour page the six previews sit to the right of the tracks.
+The home page demo is rebuilt from the six preview basslines (`python3 tools/make_demo.py`), and the Spotify section shows
+his playlist photo on red. The version before this is saved on the branch **before-header-demo-spotify-2026-12-27**.
+
 ## Loop clips removed from every saved version (27 Dec 2026)
 
 The 44 bassline clips that are not previews were deleted from the whole project history, on every branch, because the project is public.

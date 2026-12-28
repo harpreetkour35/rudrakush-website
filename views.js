@@ -54,10 +54,17 @@ const grid = l => `<ul class="grid${l.length === 3 ? ' three' : ''}">${l.map(car
 const legal = (t, d, s) => [t, `<section class="band page"><div class="legal"><h1>${t}</h1><p>${d}</p>${preview ? '<p><b>Draft wording. Read and confirm it before launch.</b></p>' : ''}
     ${s.filter(Boolean).map(([h, p]) => `<h2>${h}</h2><p>${esc(p)}</p>`).join('')}</div></section>`, d];
 const lessonsBand = `<section class="band mist"><div class="lessons"><div><h2>Learn for free first</h2><p style="margin-top:12px;max-width:56ch">Production walkthroughs are on YouTube. Follow a few before you decide what to buy.</p></div><a class="btn" href="${S.youtube}">Open the YouTube channel</a></div></section>`;
+const labels = `<section class="band labels"><h2>Music released on</h2><ul>${S.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
 const maker = (h, photo) => `<section class="maker${photo ? '' : ' plain'}">${photo ? `<img src="${A}img/booth.jpg" alt="${esc(S.artist)} playing a DJ set">` : ''}<div class="band"><${h}>Made by ${esc(S.artist)}</${h}>
   <p>${esc(S.artist)} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house, with releases on the labels below.</p>
   <div class="row"><a class="btn w" href="${S.spotifyPlaylist}">Listen on Spotify</a></div></div></section>
-  <section class="band labels"><h2>Music released on</h2><ul>${S.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
+  ${labels}`;
+
+// Home page: who Rudra is, laid out like the top of his Spotify playlist.
+const thisIs = `<section class="thisis"><div class="band"><a class="cover" href="${S.spotifyPlaylist}" tabindex="-1" aria-hidden="true"><img src="${A}img/rudra-spotify.jpg" alt="" width="840" height="840" loading="lazy"></a>
+  <div><p class="kick">Playlist on Spotify</p><h2>This is ${esc(S.artist)}</h2>
+  <p>${esc(S.artist)} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house, with releases on the labels below.</p>
+  <a class="btn w" href="${S.spotifyPlaylist}">${ICON.play}Listen on Spotify</a></div></div></section>`;
 
 /* ---------- views ---------- */
 const views = {
@@ -66,13 +73,13 @@ const views = {
       <p>${esc(f.line)}</p><span class="big">${money(f.price)}</span>
       <div class="row">${mainBtn(f)}<a class="btn o" href="${L(f.id)}${f.lab ? '#try' : ''}">${f.lab ? 'Try the sounds' : 'View pack'}</a></div></div>
       <a class="heroart" href="${L(f.id)}"><img src="${A}${f.img}" alt="${esc(f.name)} artwork" width="600" height="600" fetchpriority="high"></a></div>
-      <div class="audition">${playBtn(f)}<div><b><a href="${L(f.id)}">${esc(f.name)}</a></b><small>Demo, ${f.bpm} BPM</small></div>${wave(f)}</div></section>`
+      <div class="audition">${playBtn(f)}<div><b><a href="${L(f.id)}">${esc(f.name)}</a></b><small>Demo, ${f.bpm} BPM</small></div><div class="demo">${wave(f)}${f.loops ? `<div class="parts" role="group" aria-label="Basslines in this demo">${f.loops.map((n, i) => `<button type="button" data-part="${i}" data-of="${f.id}" aria-label="Play the demo from ${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}</div></div></section>`
     : `<section class="hero"><div class="herotext"><h1>${esc(headline)}</h1><p>Made by ${esc(S.artist)}.</p><div class="row"><a class="btn w" href="${L('packs')}">Browse templates</a></div></div></section>`}
     <section class="band"><div class="sechead"><div><h2>${f && has.templates ? 'Ableton templates' : packsName}</h2><p>Full Ableton Live 12 projects to open, take apart and learn from.</p></div><a class="more" href="${L('packs')}">See all</a></div>
       ${grid(packs.filter(p => p !== f).slice(0, 4))}</section>
     ${has.courses ? `<section class="band dark"><div class="sechead"><div><h2>Learn by finishing a track</h2><p>Follow one track from first kick to final master, and keep the project file.</p></div></div>${courseList()}</section>` : ''}
     ${has.bundles ? `<section class="band mist"><div class="sechead"><div><h2>${bundles[0].items.some(i => by[i].type === 'Course') ? 'Get the course with its sounds' : 'Save with a bundle'}</h2><p>Bundles cost less than buying each part.</p></div><a class="more" href="${L('bundles')}">See all bundles</a></div>${bundleBox(bundles[0])}</section>` : ''}
-    ${has.free ? freeBand('h2') : ''}${maker('h2')}${has.free ? '' : lessonsBand}
+    ${has.free ? freeBand('h2') : ''}${thisIs}${labels}${has.free ? '' : lessonsBand}
     <section class="band"><div class="faq"><div><h2>Before you buy</h2><p style="margin-top:14px"><a class="more" href="${L('help')}">All questions and contact</a></p></div><div>${faqList(4)}</div></div></section>`,
     `${headline}, made by ${S.artist}.`]; },
   packs: () => ['Packs', `<section class="band page"><h1>${packsName}</h1><p>${has.packs ? 'Sounds for your own tracks, and full Ableton projects to learn from.' : 'Full Ableton Live 12 projects to open, take apart and learn from.'}</p>
@@ -141,10 +148,11 @@ const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includ
 const logo = S.logo.map(l => `<span>${esc(l)}</span>`).join('');
 const top = id => `<a class="skip" href="#main">Skip to content</a>
 ${preview ? '<p class="notice"><b>Preview.</b> Items tagged Placeholder do not exist yet, and visitors will not see them. The three Ableton templates are your real products.</p>' : ''}
-<header class="top"><a class="logo" href="${L('home')}" aria-label="${esc(S.name)}, home">${logo}</a>
-  <nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+<header class="top"><a class="mark" href="${L('home')}" tabindex="-1" aria-hidden="true"><img src="${A}img/logo-rks.svg" alt="" width="72" height="72"></a>
+  <a class="logo" href="${L('home')}" aria-label="${esc(S.name)}, home">${logo}</a>
+  <div class="topend"><nav id="nav" aria-label="Main">${nav.map(([i, t]) => `<a href="${L(i)}" data-nav="${i}"${section(id) === i ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
   <a class="btn cta" href="${L(has.free ? 'free-pack' : 'packs')}">${has.free ? 'Get the free pack' : has.packs ? 'Browse packs' : 'Browse templates'}</a>
-  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>`;
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
 const column = (h, l) => `<div><h3>${h}</h3><ul>${l.filter(Boolean).map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></div>`;
 const bottom = `<footer id="foot"><div><a class="logo" href="${L('home')}">${logo}</a><p style="margin-top:14px;max-width:34ch;color:#c9c0c1">${esc(headline)}.</p></div>
   ${column('Shop', [[packsName, L('packs')], has.courses && ['Courses', L('courses')], has.bundles && ['Bundles', L('bundles')], has.free && ['Free pack', L('free-pack')]])}

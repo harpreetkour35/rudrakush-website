@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--ink:#F2F0EB;--black:#0B0C0D;--red:#F12D24;--orange:#FF5425;--deep:#17191B;--paper:#0B0C0D;--mist:#17191B;--soft:#a9a59d;--line:#2b2e31;--g:max(4vw,16px);--head:'Anybody','Arial Black',sans-serif;--sub:'Space Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:90px}
+html{scroll-padding-top:112px}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Inter',system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
@@ -160,8 +160,7 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 #pTime{font-variant-numeric:tabular-nums;width:4ch}
 .x{width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;flex:none}
 
-@media(max-width:1000px){
- .top{gap:12px}.top .logo{margin-right:auto}
+@media(max-width:1240px){
  .menubtn{display:block}
  .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--black);flex-direction:column;padding:8px var(--g) 20px;margin:0;border-top:1px solid var(--line)}
  .top nav.open{display:flex}.top nav a{font-size:20px;padding:11px 0;border:0}
@@ -196,7 +195,7 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 .card .art img.whole{position:relative;object-fit:contain}
 .card:hover .art img.blur{transform:scale(1.2)}
 /* home page: the latest pack leads */
-.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,4.5vw,64px) max(var(--g),calc((100% - 1240px)/2))}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,500px);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,4.5vw,64px) max(var(--g),calc((100% - 1240px)/2))}
 .hero.pack .herotext{padding:0}.hero.pack .herotext>*,.hero.pack .herotext p{max-width:none}
 .hero.pack h1{font-size:clamp(32px,4.9vw,68px);line-height:1}
 .hero.pack .herotext p{margin:20px 0 22px;max-width:46ch}.hero.pack .herotext .kick{margin:0 0 14px;color:var(--orange);font-weight:700;font-size:16px}
@@ -210,3 +209,29 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
 @media(max-width:600px){.hero.pack .audition{grid-template-columns:52px minmax(0,1fr)}}
 .logo span,.top .cta{white-space:nowrap}
 @media(max-width:600px){.top .logo{font-size:11.5px}}
+
+/* header: logo left, name in the middle, menu right */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;min-height:96px}
+.mark{justify-self:start;display:block}.mark img{width:72px;height:72px}
+.top .logo{font-size:20px;text-align:center;white-space:nowrap}.top .logo span{display:inline}.top .logo span+span::before{content:' '}
+.topend{justify-self:end;display:flex;align-items:center;gap:20px}.top nav{margin:0}
+@media(max-width:1240px){.topend{gap:12px}}
+@media(max-width:760px){.top{min-height:76px;gap:10px}.mark img{width:56px;height:56px}.top .cta{display:none}.top .logo{font-size:15px}.top .logo span{display:block}.top .logo span+span::before{content:none}}
+@media(min-width:1400px){.top .logo{font-size:18px}}
+@media(min-width:761px) and (max-width:1399px){.top .logo{font-size:18px}.top .logo span{display:block}.top .logo span+span::before{content:none}}
+/* demo: the six basslines sit under their part of the waveform */
+.hero.pack .audition{align-items:start}.hero.pack .audition>.pp,.hero.pack .audition>div:not(.demo){align-self:start}
+.hero.pack .audition>div:not(.demo){min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:8px}
+.parts button{min-height:44px;padding:0;border:0;border-top:2px solid var(--line);background:none;color:var(--soft);font-size:14px;font-weight:500;text-align:left}
+.parts button:hover{color:var(--ink);border-color:var(--soft)}.parts button.on{color:var(--ink);border-color:var(--orange);font-weight:700}
+@media(max-width:600px){.hero.pack .audition .demo{grid-column:1/-1}.parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}}
+/* This is Rudra Kush: photo on red, like the Spotify playlist */
+.thisis{background:linear-gradient(180deg,#c0000f 0%,#8c000b 48%,#3a0508 100%);color:#fff}
+.thisis .band{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.thisis .cover img{width:100%;height:auto;border-radius:6px;box-shadow:0 20px 60px #0009}
+.thisis h2{font-size:clamp(30px,4.6vw,64px);line-height:1}.thisis .kick{font-weight:700;margin-bottom:12px}
+.thisis h2+p{margin:20px 0 26px;font-size:18px;max-width:52ch}
+.thisis .btn{gap:10px}.thisis .btn svg{width:18px;height:18px;fill:currentColor}
+.thisis :focus-visible{outline-color:#fff}
+@media(max-width:760px){.thisis .band{grid-template-columns:minmax(0,1fr)}.thisis .cover{max-width:380px}}
