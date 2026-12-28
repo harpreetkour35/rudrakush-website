@@ -1,5 +1,11 @@
 # Saved versions of rudrakush.com
 
+## Six preview loops, Spotify playlist, labels list (27 Dec 2026, live)
+
+Only Immersive, Dissonant, Crisp, Mesmeric, Throbbing and Vein can be previewed; the other 44 loops are off the site.
+The home page Spotify button opens the "This is Rudra Kush" playlist, and the "Music, DJ sets and bookings" button is off the
+home page (the page at `artist/` stays). The version before this is saved on the branch **before-six-previews-2026-12-27**.
+
 ## Afterhour page: artwork left, play area right (27 Dec 2026, live)
 
 The product details and the groove lab are one section: artwork, price and Buy on the left, the play area on the right.

@@ -56,8 +56,8 @@ const legal = (t, d, s) => [t, `<section class="band page"><div class="legal"><h
 const lessonsBand = `<section class="band mist"><div class="lessons"><div><h2>Learn for free first</h2><p style="margin-top:12px;max-width:56ch">Production walkthroughs are on YouTube. Follow a few before you decide what to buy.</p></div><a class="btn" href="${S.youtube}">Open the YouTube channel</a></div></section>`;
 const maker = (h, photo) => `<section class="maker${photo ? '' : ' plain'}">${photo ? `<img src="${A}img/booth.jpg" alt="${esc(S.artist)} playing a DJ set">` : ''}<div class="band"><${h}>Made by ${esc(S.artist)}</${h}>
   <p>${esc(S.artist)} is a Toronto-based producer, DJ and sound designer working in melodic techno and progressive house, with releases on the labels below.</p>
-  <div class="row"><a class="btn w" href="${S.spotify}">Listen on Spotify</a><a class="btn o" href="${S.artistSite}">Music, DJ sets and bookings</a></div></div></section>
-  <div class="band labels"><b>Music released on</b>${S.labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>`;
+  <div class="row"><a class="btn w" href="${S.spotifyPlaylist}">Listen on Spotify</a>${photo ? `<a class="btn o" href="${S.artistSite}">Music, DJ sets and bookings</a>` : ''}</div></div></section>
+  <section class="band labels"><h2>Music released on</h2><ul>${S.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ul></section>`;
 
 /* ---------- views ---------- */
 const views = {
