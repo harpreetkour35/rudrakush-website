@@ -187,3 +187,5 @@ footer small{grid-column:1/-1;color:var(--soft);font-size:14px;border-top:1px so
  .player .wave{display:none}.player a{flex:1;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bundle li a{flex:1;min-width:0}.bundle li span{flex:none}

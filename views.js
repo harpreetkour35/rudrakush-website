@@ -24,11 +24,11 @@ const section = id => by[id] ? { Course: 'courses', Bundle: 'bundles', 'Free pac
 const tag = (p, inline) => p.placeholder ? `<span class="tag${inline ? ' in' : ''}">Placeholder</span>` : '';
 const playBtn = p => p.audio ? `<button class="pp" type="button" data-play="${p.id}" aria-label="Play ${esc(p.name)} preview">${ICON.play}</button>` : '';
 const wave = p => `<div class="wave" data-wave="${p.id}" aria-hidden="true">${PEAKS[p.audio].map(h => `<i style="height:${Math.max(6, h)}%"></i>`).join('')}</div>`;
-const cover = p => p.items ? `<div class="stack3${p.items.length === 2 ? ' two' : ''}">${p.items.map(i => `<img src="${A}${by[i].img}" alt="">`).join('')}</div>` : `<img src="${A}${p.img}" alt="" loading="lazy" width="800" height="800">`;
+const cover = (p, sq) => p.items && p.img ? `<img src="${A}${sq && p.square || p.img}" alt="" loading="lazy">` : p.items ? `<div class="stack3${p.items.length === 2 ? ' two' : ''}">${p.items.map(i => `<img src="${A}${by[i].img}" alt="">`).join('')}</div>` : `<img src="${A}${p.img}" alt="" loading="lazy" width="800" height="800">`;
 const buyLink = (p, c, t) => `<a class="${c}" href="${p.buy}" target="_blank" rel="noopener" aria-label="${t} ${esc(p.name)} on Gumroad">${t}</a>`;
 const cardBtn = p => p.buy ? buyLink(p, 'add', 'Buy') : `<a class="add" href="${L(p.id)}" aria-label="View ${esc(p.name)}">View</a>`;
 const mainBtn = p => p.buy ? buyLink(p, 'btn', 'Buy now') : '<span class="soon">Coming soon</span>';
-const card = p => `<li class="card"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cover(p)}</a>${tag(p)}${playBtn(p)}</div>
+const card = p => `<li class="card"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cover(p, 1)}</a>${tag(p)}${playBtn(p)}</div>
   <h3><a href="${L(p.id)}">${esc(p.name)}</a></h3><p class="meta">${p.type}, ${p.genre.toLowerCase()}</p>
   <div class="buy"><span class="price">${money(p.price)}</span>${cardBtn(p)}</div></li>`;
 const courseRow = p => `<li class="course"><div class="art"><a href="${L(p.id)}" tabindex="-1" aria-hidden="true">${cover(p)}</a>${tag(p)}</div>
@@ -41,7 +41,7 @@ const feature = p => `<div class="feat"><div class="art">${cover(p)}${tag(p)}</d
 const courseList = () => courses.length === 1 ? feature(courses[0]) : `<ul class="courses">${courses.map(courseRow).join('')}</ul>`;
 const priceLine = b => `<div><span class="big">${money(b.price)}</span><span class="was">${money(worth(b))}</span><span class="save">Save ${money(worth(b) - b.price)}</span></div>`;
 const itemList = b => `<ul>${b.items.map(i => `<li><a href="${L(i)}">${esc(by[i].name)}</a><span>${money(by[i].price)}</span></li>`).join('')}</ul>`;
-const bundleBox = b => `<article class="bundle"><div class="art" style="aspect-ratio:auto">${cover(b)}${tag(b)}</div>
+const bundleBox = b => `<article class="bundle"><div class="art" style="${b.img ? 'aspect-ratio:16/9;align-self:center;background:#0B0C0D' : 'aspect-ratio:auto'}">${cover(b)}${tag(b)}</div>
   <div class="txt"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p>${itemList(b)}${priceLine(b)}${mainBtn(b)}</div></article>`;
 const freeBand = h => `<section class="band red"><div class="free"><div><${h}>Get ${esc(free.name)}, a free starter pack</${h}>
   <p>${esc(free.line)}</p>
@@ -109,9 +109,9 @@ const views = {
   'not-found': () => ['Page not found', `<section class="band page"><h1>This page is not here</h1><p>The link may be old or mistyped.</p><p style="margin-top:24px"><a class="btn" href="${L('home')}">Go to the home page</a></p></section>`],
 };
 const versions = p => p.versions ? `<fieldset class="vers" id="vers"><legend>Choose a version</legend>${p.versions.map(v => `<label><input type="radio" name="v" value="${v.price}" data-buy="${v.buy || ''}"${v.price === p.price ? ' checked' : ''}><span><b>${esc(v.name)}</b><small>${esc(v.what)}</small></span><b>${money(v.price)}</b></label>`).join('')}</fieldset>` : '';
-const product = p => { const type = p.type, rel = p.type === 'Free pack' ? [] : [by[p.pair], ...P.filter(o => o !== p && o !== by[p.pair] && o.genre === p.genre && o.img && o !== free), ...packs.filter(o => o !== p && o.genre !== p.genre)].filter(Boolean).filter((o, i, l) => l.indexOf(o) === i).slice(0, p.pair && by[p.pair] ? 4 : 3); return [p.name, `<section class="band page">
+const product = p => { const type = p.type, rel = ['Free pack', 'Bundle'].includes(p.type) ? [] : [by[p.pair], ...P.filter(o => o !== p && o !== by[p.pair] && o.genre === p.genre && o.img && o !== free), ...packs.filter(o => o !== p && o.genre !== p.genre)].filter(Boolean).filter((o, i, l) => l.indexOf(o) === i).slice(0, p.pair && by[p.pair] ? 4 : 3); return [p.name, `<section class="band page">
   <p class="crumb"><a href="${L(type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : 'packs')}">Back to ${type === 'Course' ? 'courses' : type === 'Bundle' ? 'bundles' : has.packs ? 'packs' : 'templates'}</a></p>
-  <div class="prod"><div><div class="art"${p.items ? ' style="aspect-ratio:3/2"' : ''}>${cover(p)}</div>
+  <div class="prod"><div><div class="art"${p.items ? ' style="aspect-ratio:' + (p.img ? '16/9' : '3/2') + '"' : ''}>${cover(p)}</div>
     ${p.audio ? `<div class="listen">${playBtn(p)}${wave(p)}</div>` : ''}</div>
   <div><h1>${esc(p.name)}</h1><p class="meta" style="margin-top:10px">${type}, ${p.genre.toLowerCase()}${tag(p, 1)}</p><p class="lead">${esc(p.line)}</p>
     ${p.items ? priceLine(p) + '<br>' : `<span class="big" id="price">${money(p.price)}</span>${versions(p)}`}
